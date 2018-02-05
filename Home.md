@@ -1,6 +1,6 @@
 # HomeKit Bridge
 
-The HomeKit Bridge is a plugin for the [Indigo home automation software](http://www.indigodomo.com) (v7.0 or better) that published Indigo devices and action groups to HomeKit via a localized version of Homebridge that is packaged with the plugin.  This is a collaboration between [Colorado4Wheeler](http://forums.indigodomo.com/viewforum.php?f=192) writing the Indigo integration and RESTful API and [Webdeck](http://forums.indigodomo.com/viewforum.php?f=191) writing the Homebridge integration.
+The HomeKit Bridge is a plugin for the [Indigo home automation software](http://www.indigodomo.com) (v7.0 or better) that publishes Indigo devices and action groups to HomeKit via a localized version of Homebridge that is packaged with the plugin.  This is a collaboration between [Colorado4Wheeler](http://forums.indigodomo.com/viewforum.php?f=192) writing the Indigo integration and RESTful API and [Webdeck](http://forums.indigodomo.com/viewforum.php?f=191) writing the Homebridge integration.
 
 ## Replaces Homebridge Buddy
 
@@ -14,4 +14,4 @@ This next generation learns from the mistakes of Homebridge Buddy while also rel
 
 In HomeKit Bridge every HomeKit device will be supported and mappable to Indigo.  The result is a plugin that runs on 90% less memory, uses 1/10th of the CPU and is more stable while providing significantly more functionality.
 
-Wrappers and Aliases will no longer be a part of this plugin and will be picked up in another exiting plugin.  Details on that will be made available when the other plugin is ready for release.
+Wrappers and Aliases will no longer be a part of this plugin and will be picked up in another existing plugin.  Details on that will be made available when the other plugin is ready for release.
