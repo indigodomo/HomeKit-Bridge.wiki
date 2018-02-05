@@ -11,7 +11,7 @@ This RESTFul implementation is not based on published standards and is completel
 * serverId: the Indigo device ID for the server (passed in the config.json file for Homebridge)
 * objId: The Indigo ID for the item being controlled (Device, Action Group, Variable, etc)
 
-There may be additional query parameters for specific commands.  All RESTFul queries are GET queries.
+There may be additional query parameters for specific commands.  All RESTFul queries are GET queries.  You'll find the port for the server located in the config.json file as apiPort and you should use 127.0.0.1 as the IP address as the plugin will NOT support remote servers at this point.
 
 ***
 ## Returned JSON Data
