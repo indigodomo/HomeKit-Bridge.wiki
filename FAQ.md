@@ -2,7 +2,7 @@
 
 ### Can I run this at the same time as Homebridge Buddy and/or Homebridge-Indigo?
 
-Yes.  This program has been designed to run alongside either or both of these previous forays into HomeKit so that you can easily and gently migration your HomeKit integration to HomeKit Bridge and way from the previous generations.  To that end, you can use Wrappers and Aliases from HBB as devices for HomeKit bridge.
+Yes.  This program has been designed to run alongside either or both of these previous forays into HomeKit so that you can easily and gently migrate your current HomeKit integration to HomeKit Bridge and away from the previous generations.  To that end, you can use Wrappers and Aliases from HBB as devices for HomeKit bridge.
 
 ### What will be replacing Wrappers and Aliases from Homebridge Buddy?
 
