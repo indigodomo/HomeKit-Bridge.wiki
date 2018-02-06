@@ -27,8 +27,8 @@ You would get the following:
 	[
 		{
 			"name": "Basement Bar", 
-			"hkservice": "LightBulb", 
-			"url": "/HomeKit?cmd=setCharacteristic&objId=1010303036&serverId=1794022133", 
+			"hkservice": "Lightbulb", 
+			"url": "/HomeKit?objId=1010303036&serverId=1794022133", 
 			"hkcharacteristics": [
 				{
 					"readonly": false, 
