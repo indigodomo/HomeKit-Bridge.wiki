@@ -100,7 +100,7 @@ The command is: `http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= getInfo&objId=[INDIG
 
 Updates Indigo to reflect any change made to a HomeKit device.
 
-The command is: `http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= getInfo&objId=[INDIGO_ID_FOR_OBJECT]&serverId=[INDIGO_ID_FOR_HK_SERVER]&[CHARACTERISTIC]=[VALUE]...&[CHARACTERISTIC]=[VALUE]`
+The command is: `http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= setCharacteristic&objId=[INDIGO_ID_FOR_OBJECT]&serverId=[INDIGO_ID_FOR_HK_SERVER]&[CHARACTERISTIC]=[VALUE]...&[CHARACTERISTIC]=[VALUE]`
 
 * **INDIGO_IP**: IP address for the Indigo server, derived from the config.json
 * **API_PORT**: Port assigned to the web server running the RESTful API, derived from plugin preferences
