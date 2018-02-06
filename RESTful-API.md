@@ -57,7 +57,7 @@ You can see from the returned JSON data the following information:
 
 * **name**: The full Indigo name for the device
 * **hkservice**: The HomeKit device service that this device will be mapped to
-* **url**: The callback URL for all changes to Indigo from HomeKit
+* **url**: The callback URL for all communication between HomeKit and Indigo via the RESTful API
 * **hkcharacteristics**: Each service characteristic and the value of it for HomeKit
 * **object**: The object type for Indigo (i.e., Device, Action Group, Variable, etc)
 * **alias**: The name that HomeKit will use to reference this device and that will be seen in the UI
