@@ -62,3 +62,41 @@ When a change happens in Indigo we have to notify HomeKit of this change.  Rathe
 The only reason this is editable is that there may be a rare circumstance when **HomeKit Bridge** didn't properly detect an available port and this needs to be changed manually.  Changing this should not negatively impact your integration.
 
 ***
+
+## Including Your Indigo Objects
+
+Before you can use HomeKit you must select what Indigo objects (i.e., devices or action groups) will be passed to HomeKit.  This differs greatly from Homebridge Buddy because there is no option to blanket include everything and choose to only exclude what you don't want.  Now you select what will be controlled through HomeKit.
+
+While this section looks quite simple there is actually quite a bit of things going on behind the scene.  Just this portion of the server configuration was over 18 hours of programming!
+
+You have to primary options for adding Indigo objects, either filling up the server or selecting each one individually.  There are also nuances to the devices you select, they may require customization or another plugin in order to work.
+
+### Adding Objects Individually
+
+While this method gives you the most flexibility and control of your HomeKit devices, it also takes the longest amount of time because each object has to be "defined".  For some this is going to be the most desirable method of adding objects because you control the name and device type that it will be and you aren't bulk adding a lot of devices that you may never use in HomeKit.
+
+***Device***: The device you want to add.  If you have Homebridge Buddy installed and have used Wrappers or Aliases, those will show up on the list with a special notation so you can pick them specifically.  In a future release there will be an option to automatically migrate your HBB items into **HomeKit Bridge**.
+
+***HomeKit Name***: The name you want this device to appear as in HomeKit.  You can leave this blank and it will default to the name you use in Indigo.  However, if you are like many folks that give very descriptive names to their Indigo items, you can change that here.  Think of this as the direct replacement for Homebridge Buddy aliases where your "Front Porch Wall Sconce" could now be "Front Porch" in HomeKit.
+
+***HomeKit Type***: Under most circumstances you should leave this at the detected type.  Each type defined in **HomeKit Bridge** has been specifically mapped so that the HomeKit device can control the Indigo object properly.  In future versions you will be able to further define this but for now if you choose an incompatible type then that device won't work in HomeKit and may actually generate errors in **HomeKit Bridge**.  Some obvious exceptions would be that a Light Bulb (dimmer device) could be classified as a Switch (on/off only) or an Outlet (on/off only) if you simply wanted the HomeKit graphic to be different but the core functionality to be the same - these devices are mostly interchangeable.
+
+***Add To HomeKit***: Once you have given a name and type to your device, click this button to add it to the list of objects being sent to HomeKit.
+
+### Adding Objects In Bulk (Fill)
+
+The simplest way to get all of your Indigo devices over to HomeKit is to just use the **Fill** option.  This will add previously unassigned objects to the server until the maximum number of 99 is reached.  This is to say that if you use the **Fill** option when you have four object then it will add 96 more, while if you use it when no objects have been added it will add 99 objects.
+
+Unlike when you add devices individually, adding in bulk means that some things have to be assumed since you aren't answering questions on each addition.  For instance, the device type will always default to what **HomeKit Bridge** detects it should be for the given device, the name will always be the same as what is displayed in Indigo and any devices that cannot be automatically mapped to a HomeKit device will be added but you'll be given a warning that you need to customize those devices and they will appear on the device list with an asterisk (*) as a visual clue.
+
+Once you have added all of your devices you can use the options at the bottom of the page to edit or delete any object added.
+
+### Sorting The List
+
+Once you have added your Indigo objects to the list you may want to edit or audit what is there.  By default your list is sorted by the object name, with each object also having a prefix of the object type.  So "Action: Zed" would appear after "Device: Alpha" because Z comes after A.  You can also sort by type and then name by changing the combobox and have "Action: Zed" appear before "Device: Alpha" because "Action" comes before "Device", this will also put all objects of the same type together on the list.
+
+### Managing The List
+
+If you want to edit or delete any item on the list you simply need to highlight it, select the action you wish to take and click the ***GO*** button.  In order to edit you can only select one object, while deleting allows you to select as many objects as you wish to delete (with standard Mac controls such as CMD-A or CMD-Click available to you).
+
+You will notice that when you reach the 99 object limit that most of the Include section is grayed out, this is so you cannot add any more objects.  When you edit an object you are actually deleting it entirely and putting yourself back at the 98 object state so everything will no longer be gray, when you save it you'll get the message about the 99 object limit and it will save to the list, sorted in the manner you selected.
