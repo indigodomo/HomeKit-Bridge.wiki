@@ -2,7 +2,7 @@
 
 In HomeKit's world, each thing we consider a "device" in Indigo is called a service in HomeKit and each piece of data or action that the service can perform is a characteristic.
 
-What follows is our definition of the services and characteristics that ***HomeKit Bridge*** implements.
+What follows is our definition of the services and characteristics that **HomeKit Bridge** implements.
 
 ## Services
 
