@@ -1,0 +1,93 @@
+# Services
+
+In HomeKit's world, each thing we consider a "device" in Indigo is called a service in HomeKit and each piece of data or action that the service can perform is a characteristic.
+
+What follows is our definition of the services and characteristics that ***HomeKit Bridge*** implements.
+
+## Services
+
+## Characteristics
+
+### Active
+
+		value = 0 # inactive
+		maxValue = 1
+		minValue = 0
+		validValues = [0, 1]
+		readonly = False
+		notify = True
+
+***
+### Brightness
+
+		value = 0
+		maxValue = 100
+		minValue = 0
+		minStep = 1
+		readonly = False
+		notify = True
+
+***
+### ColorTemperature
+		value = 140
+		minValue = 140
+		maxValue = 500
+		minStep = 1	
+		readonly = False
+		notify = True	
+
+***
+### Hue
+		value = 0.0
+		maxValue = 360
+		minValue = 0
+		minStep = 1
+		readonly = False
+		notify = True
+
+***
+### LockCurrentState
+		value = 0 # Unsecured [Secured, Jammed, Unknown]
+		maxValue = 3
+		minValue = 0
+		validValues = [0, 1, 2, 3]		
+		readonly = True
+		notify = True
+
+***
+### LockTargetState
+		value = 0 # Unsecured [Secured]
+		maxValue = 1
+		minValue = 0
+		validValues = [0, 1]	
+		readonly = False
+		notify = True	
+
+***
+### Name
+		value = ""	
+		readonly = False
+		notify = False
+
+***
+### On
+		value = False
+		validValues = [True, False]
+		readonly = False
+		notify = False		
+
+***
+### OutletInUse
+		value = False
+		validValues = [True, False]	
+		readonly = True
+		notify = True		
+
+***
+### Saturation
+		value = 0.0
+		maxValue = 100
+		minValue = 0
+		minStep = 1
+		readonly = False
+		notify = True
