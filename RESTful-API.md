@@ -20,7 +20,7 @@ In each object detail there will be a URL parameter that gives you the entire pr
 
 For instance, if your Indigo server were at 10.1.200.3 and you went to the following URL for a device that you know is mapped to HomeBridge:
 
-`http://10.1.200.3:8558/HomeKit?cmd=getInfo&objId=1010303036`
+`http://10.1.200.3:8558/HomeKit?cmd=getInfo&objId=1010303036&serverId=1794022133`
 
 You would get the following:
 
@@ -93,7 +93,7 @@ The command is: `http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= getInfo&objId=[INDIG
 
 **EXAMPLE**
 
-`http://10.1.200.3:8558/HomeKit?cmd=getInfo&objId=1010303036`
+`http://10.1.200.3:8558/HomeKit?cmd=getInfo&objId=1010303036&serverId=1794022133`
 
 ***
 ## setCharacteristic
