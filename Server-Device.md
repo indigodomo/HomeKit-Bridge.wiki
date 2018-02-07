@@ -13,6 +13,8 @@ When you first create a server you will first see the server options.  You can s
 
 There isn't much to this, and that is by design.  The intent of this plugin, aside from connecting Indigo and HomeKit, is to make it as simple and as plug-and-play as possible.
 
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-options-beta.png)
+
 ### Prefix
 
 The prefix is a name that will be added to the front of your HomeKit accessories.  So if you were to give your Indigo object an alias of "Bedroom" and you have a prefix of "Cottage" then it will appear in HomeKit as "Cottage Bedroom".  
@@ -36,6 +38,8 @@ Under normal circumstances you will likely not do anything in this section, but 
 The values in this section directly impact the Homebridge service that links HomeKit to Indigo.
 
 By default all settings are automatically created.  **HomeKit Bridge** will verify that no other service on the Mac running Indigo is using the ports we want to use (and if a port is in use it will keep trying new ports until an available port is found) and that no other **HomeKit Bridge** Server nor Homebridge Buddy server is wanting to use a particular port or username.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-parameters-beta.png)
 
 ### Override Automatic Settings
 
@@ -75,6 +79,12 @@ You have to primary options for adding Indigo objects, either filling up the ser
 
 While this method gives you the most flexibility and control of your HomeKit devices, it also takes the longest amount of time because each object has to be "defined".  For some this is going to be the most desirable method of adding objects because you control the name and device type that it will be and you aren't bulk adding a lot of devices that you may never use in HomeKit.
 
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-1-beta.png)
+
+Once added it will appear in the list according to the [sort order you selected](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Server-Device/_edit#sorting-the-list).
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-2-beta.png)
+
 ***Device***: The device you want to add.  If you have Homebridge Buddy installed and have used Wrappers or Aliases, those will show up on the list with a special notation so you can pick them specifically.  In a future release there will be an option to automatically migrate your HBB items into **HomeKit Bridge**.
 
 ***HomeKit Name***: The name you want this device to appear as in HomeKit.  You can leave this blank and it will default to the name you use in Indigo.  However, if you are like many folks that give very descriptive names to their Indigo items, you can change that here.  Think of this as the direct replacement for Homebridge Buddy aliases where your "Front Porch Wall Sconce" could now be "Front Porch" in HomeKit.
@@ -91,12 +101,24 @@ Unlike when you add devices individually, adding in bulk means that some things 
 
 Once you have added all of your devices you can use the options at the bottom of the page to edit or delete any object added.
 
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-fill-1-beta.png)
+
 ### Sorting The List
 
 Once you have added your Indigo objects to the list you may want to edit or audit what is there.  By default your list is sorted by the object name, with each object also having a prefix of the object type.  So "Action: Zed" would appear after "Device: Alpha" because Z comes after A.  You can also sort by type and then name by changing the combobox and have "Action: Zed" appear before "Device: Alpha" because "Action" comes before "Device", this will also put all objects of the same type together on the list.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-3-beta.png)
 
 ### Managing The List
 
 If you want to edit or delete any item on the list you simply need to highlight it, select the action you wish to take and click the ***GO*** button.  In order to edit you can only select one object, while deleting allows you to select as many objects as you wish to delete (with standard Mac controls such as CMD-A or CMD-Click available to you).
 
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-5-beta.png)
+
 You will notice that when you reach the 99 object limit that most of the Include section is grayed out, this is so you cannot add any more objects.  When you edit an object you are actually deleting it entirely and putting yourself back at the 98 object state so everything will no longer be gray, when you save it you'll get the message about the 99 object limit and it will save to the list, sorted in the manner you selected.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-fill-2-beta.png)
+
+Once you have gotten the notice that you have reached the 99 device limit, you will be unable to add any more objects to the server.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-fill-3-beta.png)
