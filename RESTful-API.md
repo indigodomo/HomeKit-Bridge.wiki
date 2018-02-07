@@ -14,6 +14,11 @@ This RESTFul implementation is not based on published standards and is completel
 There may be additional query parameters for specific commands.  All RESTFul queries are GET queries.  You'll find the port for the server located in the config.json file as apiPort and you should use 127.0.0.1 as the IP address as the plugin will NOT support remote servers at this point.
 
 ***
+## Importance Of Server ID
+
+Every RESTful query requires a serverId field because the plugin permits the user to assign an object to multiple servers and with that ability means they can also have different definitions for each instance of the object.  On one server it may be a lightbulb while on another it could be a switch.  While this situation is likely rare it is important to always query the object for the server it is attached to so that the proper definition is retrieved.  This is why all URL fields always include the serverId with it.
+
+***
 ## Returned JSON Data
 
 In each object detail there will be a URL parameter that gives you the entire prefix of where you need to go.  All you need to do from that URL is give it a **cmd** to execute and whatever parameters are also required for that command.  
