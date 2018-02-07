@@ -6,6 +6,25 @@ What follows is our definition of the services and characteristics that ***HomeK
 
 ## Services
 
+### Lightbulb
+***Required***: [On](#on)
+
+***Optional***: [Brightness](#brightness) | [Hue](#hue) | [Saturation](#saturation) | [Name](#name) | [ColorTemperature](#colortemperature)
+
+__Default Behavior__
+
+* If device has attribute ***onState*** then Indigo on/off commands
+* If device has attribute ***brightness*** then Indigo on at 100, Indigo off at 0 and Indigo set brightness between 1 and 99
+
+__Values From__
+
+* On/Off: ***onState***
+* Brightness: ***brightness***
+* Hue: ***TBD***
+* Saturation: ***TBD***
+* ColorTemperature: ***TBD***
+
+***
 ## Characteristics
 
 ### Active
