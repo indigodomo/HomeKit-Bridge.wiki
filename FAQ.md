@@ -10,7 +10,9 @@ Eventually [Device Extensions](http://www.indigodomo.com/pluginstore/126/) will 
 
 ### Can I customize the way that Indigo devices get mapped to HomeKit devices?
 
-In the early development of this plugin you will only be able to use what has been defaulted in the plugin.  This is to say that you can specify that your Light Bulb is a Lock but if it doesn't have the proper Indigo lock states then don't expect it to work.  In a future version of the plugin you will be able to fully customize each integration to your hearts content or simply use what is built in for defaults - it'll be up to you.
+In the early development of this plugin you will only be able to use what has been defaulted in the plugin.  This is to say that you can specify that your Light Bulb is a Lock but if it doesn't have the proper Indigo lock states then don't expect it to work.  
+
+The current roadmap has a plan to ***investigate*** the possibility of adding more complex device definitions that the user can play with, but it's only a wish list item right now.  The reason is that when that time comes the decision has to be made whether or not adding the functionality will in any way compromise the core philosophy of the plugin to only be a server.  If the same can be achieved using a wrapper in a different plugin then that may be where this ends up, if it makes more sense to allow advanced users the ability to hyper tweak the device mapping then that will happen.
 
 ### How long will this be in active development before a stable release?
 
