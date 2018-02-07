@@ -1,0 +1,41 @@
+# Homebridge Buddy: A Refugee's Guide
+
+Particularly in the early phases of **HomeKit Bridge** it's entirely likely you came from Homebridge Buddy, a quite functional but also quite bulky plugin.  This plugin was written to replace HBB and eventually (far down the line in a galaxy far, far away) HBB will be put out to pasture as "that cool thing that taught us what we really needed to do with HomeKit integration".
+
+## Why Am I Upgrading?
+
+There are a number of reasons to upgrade from Homebridge Buddy to **HomeKit Bridge**.  Let's review the bigger points:
+
+### Devices, Devices, Devices (no, not objects)
+
+This is ***THE*** single biggest reason I ventured down this path.  In the current setup HBB only supports a tiny portion of the over 100 HomeKit devices that are out there.  It's OK squeezing my irrigation system into a strategic set of dimmers, it works fine, but I would rather have the actual irrigation control in HomeKit.  Same goes for fans: call me silly but that stupid graphic makes me happy and having a dimmer switch as my fan makes me sad and sadness apparently makes me code.  Wait until I'm depressed, I'll probably pop out an entire operating system.
+
+### Webdeck Is Awesome (And So Is The New Integration)
+
+When the devs asked Webdeck and I to come up with a more consolidated and easy solution it became abundantly clear that Webdeck knew NodeJS quite well.  It is thanks to him that we have Homebridge integrated and distributed with HBB and if it wasn't for Homebridge-Indigo in the first place HBB wouldn't have been built.
+
+When I thought of writing this I approached Webdeck with the idea that instead of the plugin having to translate the less-than optimal API from Indigo that I wanted to build something that allowed the plugin to define every aspect of the integration and have him pass it, somewhat generically, back to HomeKit.  Poof, he was on board and that's a testament to the kind of guy he is.
+
+Webdeck, thank you brother, for bringing HomeKit to the Indigo masses. 
+
+So another reason to upgrade is that since the Homebridge link is more generic it means that the world is our oyster, we can do all sorts of cool Indigo stuff in **HomeKit Bridge** and just sort of tell HomeKit what to do.  We can bully it into submission.  Sort of like dodge ball, but for Siri.
+
+### HomePod
+
+This is a big inspiration.  Finally, after a long wait, I get to "Hey Siri" my house again.  My voice command adventure started with putting all my old iPads and iPhones around the house so they could hear me "Hey Siri" my way through life and that changed my entire home automation mentality - and I haven't looked back.  But I found the Echo's microphone was FAR superior and it made things less frustrating and made me less likely to get hit in the head by a cast iron pan when my wife has to scream at Siri in frustration.
+
+The HomePod means it's time to kick HomeKit into high gear in my house and, in the end, my needs are what drive my plugin development.  I need this, it's my crack.
+
+So now that HomePod puts Siri squarely in your reach (and she can actually hear you now), it's time to do more than dim your lights, it's time to control everything that HomeKit can control.
+
+### Memory
+
+One of the things that inspired me to start this project from the ground up was that HBB was built to be something entirely different, but most people used it for what it morphed into: the server for HomeKit rather than the management system for Homebridge-Indigo.  The problem is that HBB was a memory hog and even developed a slight memory leak.  Up front when you start HBB it will use between 35-60MB of memory and can grow to several hundred (the reason for this is still unknown).  When I saw that I decided it would far easier to start over from what I learned than to try to manipulate HBB and likely break everything and upset a lot of folks in the meantime.
+
+### CPU
+
+Like the memory issue, HBB comes with a CPU tax.  It really isn't much, but it could be better.  In fact the latest release of HBB saw the memory usage cut by nearly 70% - which is to say we went from about 1/2 of a percent (or 1/4 of a percent on two processors) to about 1/8th of a percent.  But, again, for what HBB was designed for this made sense and was an acceptable cost but as a server it seemed high.
+
+### The Spaghetti Code
+
+If you read the intro to **HomeKit Bridge** then you see that this started out as a management plugin and morphed into a server at the request of the devs.  I was honored to have been asked but it resulted in trying to shoehorn the server aspect of Homebridge into the already abundant management code.  What ended up was a less than appealing mess of code that was becoming increasingly difficult to manage and would often lead to breaking something when something else got fixed.  So upgrading means stability.
