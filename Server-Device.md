@@ -85,7 +85,9 @@ Once added it will appear in the list according to the [sort order you selected]
 
 ![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-2-beta.png)
 
-***Device***: The device you want to add.  If you have Homebridge Buddy installed and have used Wrappers or Aliases, those will show up on the list with a special notation so you can pick them specifically.  In a future release there will be an option to automatically migrate your HBB items into **HomeKit Bridge**.
+***Device*** and ***Action***: The device or action you want to add.  If you have Homebridge Buddy installed and have used Wrappers or Aliases, those will show up on the list with a special notation so you can pick them specifically.  In a future release there will be an option to automatically migrate your HBB items into **HomeKit Bridge**.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-6-beta.png)
 
 ***HomeKit Name***: The name you want this device to appear as in HomeKit.  You can leave this blank and it will default to the name you use in Indigo.  However, if you are like many folks that give very descriptive names to their Indigo items, you can change that here.  Think of this as the direct replacement for Homebridge Buddy aliases where your "Front Porch Wall Sconce" could now be "Front Porch" in HomeKit.
 
