@@ -39,3 +39,39 @@ Like the memory issue, HBB comes with a CPU tax.  It really isn't much, but it c
 ### The Spaghetti Code
 
 If you read the intro to **HomeKit Bridge** then you see that this started out as a management plugin and morphed into a server at the request of the devs.  I was honored to have been asked but it resulted in trying to shoehorn the server aspect of Homebridge into the already abundant management code.  What ended up was a less than appealing mess of code that was becoming increasingly difficult to manage and would often lead to breaking something when something else got fixed.  So upgrading means stability.
+
+## So, What Can I Expect As A Refugee?
+
+Other than what's been pointed out above (more memory, more devices, more stable, etc), here are the other things that are totally different between the two.
+
+### No More Wrappers
+
+I love Wrappers.  I wrapped the ever loving crap out of my Indigo devices and was able to create complex sprinkler controls and camera controls out of the humble dimmer.  But I've come up with better ways to accomplish this and they are due for a ground up rewrite, but not in **HomeKit Bridge**.  **HomeKit Bridge** will be 100% server, never anything else.  I have other plugins that are better for doing wrappers and that is where they will end up.
+
+### Aliases No Longer Needed
+
+Aliases were a means to an end.  I didn't want to say "Hey Siri, turn on the front porch wall sconce to 50%", I wanted to say "Hey Siri, turn on the porch", but my Indigo is a finely tuned machine where the room name prefixes each device name so they sort logically in Indigo lists - thus aliases were created.  I hated them but there was no choice because there is no "Alias" feature in Indigo.  Now that we control our own API we added an Alias feature and no we don't need them any longer.
+
+### But Wrappers And Aliases Still Work
+
+Don't fear, young refugee, all that work you put into Wrappers and Aliases carry over.  You'll attach them to HBB but they are still devices and, as such, they can be used in **HomeKit Bridge** too.
+
+### Goodbye Treat As
+
+Because of how Indigo passes information on the API it was impossible for Webdeck to accurately determine what each device was.  That's been fixed.  While you ***can*** still "treat as" by simply specifying a different HomeKit type for your object, there isn't an unmanageable list of "treat as" items to navigate.  This will become even more of an awesome reason to upgrade in later versions of **HomeKit Bridge** when advanced device definitions will be possible.
+
+### No More Indigo Username and Password
+
+Would you believe this is probably the #2 reason why people cannot get HBB working?  They forget to add the Indigo web name and password to the config and then Homebridge can't talk to the API.  Now that there is no more Indigo API being used there is no more need for remembering to update HBB when you change your Indigo password.
+
+### No More Crazy Polling
+
+Homebridge-Indigo had no choice but to call the Indigo API and poll device lists and process.  This ended up meaning that if you had 1,000 devices that each one got polled even if only 100 of them were for HomeKit.  And if you named them weird then you got all the web server messages about something not being found.  This is gone, now HomeKit will ask the server to send the objects you have selected and it's done, because that list will contain every detail Homebridge needs to know to enable your object(s) for HomeKit.
+
+### Fairwell Complex Configs
+
+If you ever had to muck around on the config.json for Homebridge then it's understandable why your hair loss is at an all time high.  It can be confusing.  Now the configuration goes from upwards of hundreds of lines to about twenty lines is all that is needed to go from zero to fully integrated.
+
+## Conclusion
+
+There are so many things that are different that it's too much to write, but this should give you a pretty good idea of why **HomeKit Bridge** is far better than Homebridge Buddy ever was.  Don't get me wrong, HBB does what it needs to do and I've been using it exclusively (I even use it for all my Alexa integration so it's identical to HomeKit) for quite a while, but it's now time to kick it into high gear and really USE HomeKit to it's fullest potential.
