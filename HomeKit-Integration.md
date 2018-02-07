@@ -25,6 +25,52 @@ __Values From__
 * ColorTemperature: ***TBD***
 
 ***
+### Outlet
+***Required***: [On](#on) | [OutletInUse](outletinuse)
+
+***Optional***: N/A
+
+__Default Behavior__
+
+* If device has attribute ***onState*** then Indigo on/off commands
+
+__Values From__
+
+* On/Off: ***onState***
+* In Use: ***onState*** upon success
+
+***
+### LockMechanism
+***Required***: [LockCurrentState](#lockcurrentstate) | [LockTargetState](#locktargetstate)
+
+***Optional***: [Name](#name)
+
+***Auto Detect Requirement***: Must be part of the Indigo lock Zwave plugin
+
+__Default Behavior__
+
+* If device has attribute ***onState*** then Indigo on/off (lock/unlock) commands
+
+__Values From__
+
+* On/Off: ***onState***
+* Target: ***onState*** upon success
+
+***
+### Switch
+***Required***: [On](#on)
+
+***Optional***: N/A
+
+__Default Behavior__
+
+* If device has attribute ***onState*** then Indigo on/off commands
+
+__Values From__
+
+* On/Off: ***onState***
+
+***
 ## Characteristics
 
 ### Active
