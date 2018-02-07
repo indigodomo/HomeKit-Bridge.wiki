@@ -6,7 +6,9 @@
 
 The underlying driving philosophy behind ***HomeKit Bridge*** is that if it can be done in Indigo then it can be done in HomeKit.  The reason is simple: HomeKit does far less than Indigo and supports far fewer devices overall.  If, through Homebridge Buddy, we can shoehorn complex devices into a simple dimmer control in HomeKit then we can do just about anything.
 
-When you consider all of the various Homebridge add-ons that are available, they are all simply creating stock HomeKit devices with custom information.  Want to control Sonos?  It's a few Switch devices doing this task or that.  Want the weather?  It's a few temperature and humidity devices pulling from Weather Underground.  ***HomeKit Bridge*** will do the same thing when need, but most important is that if it **CAN** be done natively then it ***WILL*** be done natively - there is a fan in Indigo and there is a fan in HomeKit, that's a direct native control that can be done.
+When you consider all of the various Homebridge add-ons that are available, they are all simply creating stock HomeKit devices with custom information.  Want to control Sonos?  It's a few Switch devices doing this task or that.  Want the weather?  It's a few temperature and humidity devices pulling from Weather Underground.  ***HomeKit Bridge*** will do the same thing when needed, but the most important concept is that if it **CAN** be done natively then it ***WILL*** be done natively - there is a fan in Indigo and there is a fan in HomeKit, that's a direct native control that can be done.
+
+This is why this plugin is 100% server and nothing else.  It won't be wrappers.  It won't be aliases.  It won't be add-ons.  It will do this one task and do it well.
 
 ## What About Back Feeding?
 
