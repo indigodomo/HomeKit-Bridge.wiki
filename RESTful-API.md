@@ -74,7 +74,9 @@ You can see from the returned JSON data the following information:
 
 Retrieves a list of all devices for HomeKit that Indigo is publishing, including all of the parameters you would get if you queried an object individually.  This allows for a single call to bring in all the data needed to populate all of HomeKit without any further queries.
 
-The command is: `http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd=deviceList&serverId=[INDIGO_ID_FOR_HK_SERVER]`
+The command is: 
+
+     http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd=deviceList&serverId=[INDIGO_ID_FOR_HK_SERVER]
 
 * **INDIGO_IP**: IP address for the Indigo server, derived from the config.json
 * **API_PORT**: Port assigned to the web server running the RESTful API, derived from plugin preferences
@@ -82,14 +84,16 @@ The command is: `http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd=deviceList&serverId=[
 
 **EXAMPLE**
 
-`http://10.1.200.3:8558/HomeKit?cmd=deviceList&serverId=1794022133`
+     http://10.1.200.3:8558/HomeKit?cmd=deviceList&serverId=1794022133
 
 ***
 ## getInfo
 
 Retrieves all the information about any given object being used as a HomeKit device.
 
-The command is: `http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= getInfo&objId=[INDIGO_ID_FOR_OBJECT]&serverId=[INDIGO_ID_FOR_HK_SERVER]`
+The command is: 
+
+     http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= getInfo&objId=[INDIGO_ID_FOR_OBJECT]&serverId=[INDIGO_ID_FOR_HK_SERVER]
 
 * **INDIGO_IP**: IP address for the Indigo server, derived from the config.json
 * **API_PORT**: Port assigned to the web server running the RESTful API, derived from plugin preferences
@@ -98,14 +102,16 @@ The command is: `http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= getInfo&objId=[INDIG
 
 **EXAMPLE**
 
-`http://10.1.200.3:8558/HomeKit?cmd=getInfo&objId=1010303036&serverId=1794022133`
+     http://10.1.200.3:8558/HomeKit?cmd=getInfo&objId=1010303036&serverId=1794022133
 
 ***
 ## setCharacteristic
 
 Updates Indigo to reflect any change made to a HomeKit device.
 
-The command is: `http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= setCharacteristic&objId=[INDIGO_ID_FOR_OBJECT]&serverId=[INDIGO_ID_FOR_HK_SERVER]&[CHARACTERISTIC]=[VALUE]...&[CHARACTERISTIC]=[VALUE]`
+The command is: 
+
+     http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= setCharacteristic&objId=[INDIGO_ID_FOR_OBJECT]&serverId=[INDIGO_ID_FOR_HK_SERVER]&[CHARACTERISTIC]=[VALUE]...&[CHARACTERISTIC]=[VALUE]
 
 * **INDIGO_IP**: IP address for the Indigo server, derived from the config.json
 * **API_PORT**: Port assigned to the web server running the RESTful API, derived from plugin preferences
@@ -115,4 +121,4 @@ The command is: `http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= setCharacteristic&ob
 
 **EXAMPLE**
 
-`http://10.1.200.3:8558/HomeKit?cmd=setCharacteristic&objId=1010303036&serverId=1794022133&On=false&Brightness=0`
+     http://10.1.200.3:8558/HomeKit?cmd=setCharacteristic&objId=1010303036&serverId=1794022133&On=false&Brightness=0
