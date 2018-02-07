@@ -1,4 +1,4 @@
-# Services
+# Characteristics and Services Definitions In HomeKit Bridge
 
 In HomeKit's world, each thing we consider a "device" in Indigo is called a service in HomeKit and each piece of data or action that the service can perform is a characteristic.
 
@@ -7,6 +7,8 @@ What follows is our definition of the services and characteristics that ***HomeK
 ## Services
 
 ### Lightbulb
+***Auto Detected***: When the device supports on/off and dim
+
 ***Required***: [On](#on)
 
 ***Optional***: [Brightness](#brightness) | [Hue](#hue) | [Saturation](#saturation) | [Name](#name) | [ColorTemperature](#colortemperature)
@@ -26,6 +28,8 @@ __Values From__
 
 ***
 ### Outlet
+***Auto Detected***: Loose auto detection based on finding the word "Outlet" in model and lack of dim ability
+
 ***Required***: [On](#on) | [OutletInUse](outletinuse)
 
 ***Optional***: N/A
@@ -41,11 +45,11 @@ __Values From__
 
 ***
 ### LockMechanism
+***Auto Detected***: Device is part of the Indigo Zwave lock plugin
+
 ***Required***: [LockCurrentState](#lockcurrentstate) | [LockTargetState](#locktargetstate)
 
 ***Optional***: [Name](#name)
-
-***Auto Detect Requirement***: Must be part of the Indigo lock Zwave plugin
 
 __Default Behavior__
 
@@ -58,6 +62,8 @@ __Values From__
 
 ***
 ### Switch
+***Auto Detected***: When the device supports on/off but not dim
+
 ***Required***: [On](#on)
 
 ***Optional***: N/A
