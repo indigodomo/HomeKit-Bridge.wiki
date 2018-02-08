@@ -28,7 +28,7 @@ The current plan is to have a full release of this by May, but plans can change 
 
 ### Getting "Accessory Already Added"
 
-This can happen if something when wrong when you tried to add your Homebridge server to HomeKit or if your HomeKit database has gotten corrupt.  The easiest way to resolve this is to change one character of the username and try to add it again.  To do this follow these instructions to change one character of the Homebridge username.
+This can happen if something when wrong when you tried to add your Homebridge server to HomeKit or if your HomeKit database has gotten corrupt.  The easiest way to resolve this is to change one character of the username and try to add it again.  To do this follow [these instructions](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Server-Device#advanced-server-parameters) to change one character of the Homebridge username.
 
 ### Why does the CPU spike randomly?
 
