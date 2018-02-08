@@ -26,6 +26,10 @@ The current plan is to have a full release of this by May, but plans can change 
 * April 6, 2018: Release Candidate
 * May 4, 2018: Version 1.0.0
 
+### Getting "Accessory Already Added"
+
+This can happen if something when wrong when you tried to add your Homebridge server to HomeKit or if your HomeKit database has gotten corrupt.  The easiest way to resolve this is to change one character of the username and try to add it again.  To do this follow these instructions to change one character of the Homebridge username.
+
 ### Why does the CPU spike randomly?
 
 First off, let's define "spike".  It's unlikely that your CPU hits much more than 0.6% of CPU (0.3% actual on a dual CPU system), so in the grand scheme of things it's probably not too bad.  But it's a spike nonetheless.  Think about what **HomeKit Bridge** is doing: listening for anything from HomeKit and then updating Indigo and also listening for anything from Indigo, then checking if that action is tied to an object that is being sent to HomeKit and THEN if all that is true send an update to HomeKit.  That can take a bit of CPU to get there.
