@@ -52,6 +52,27 @@ __Values From__
 * ColorTemperature: ***TBD***
 
 ***
+### Motion Sensor
+***Auto Detected***: When sensor value is in attributes (very generic for now, will dial in with future data)
+
+***Required***: [MotionDetected](#motiondetected)
+
+***Optional***: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusTampered](#statustampered) | [Name](#name) | [StatusLowBattery](#statuslowbattery)
+
+__Default Behavior__
+
+* No actions taken as this is a read only device
+
+__Values From__
+
+* MotionDetected: ***onState***
+* StatusActive: ***TBD***
+* StatusFault: ***TBD***
+* StatusTampered: ***onState*** This currently is only mapped when using a Fibaro FGMS001 device, the plugin will find the matching Tilt/Tamper device for the motion sensor and use the ***onState*** of that device to determine the tamper state
+* Name: ***TBD***
+* StatusLowBattery: ***batteryLevel*** Only when the plugin preferences are configured for a battery level and the Indigo device being mapped reports a battery level
+
+***
 ### Outlet
 ***Auto Detected***: Loose auto detection based on finding the word "Outlet" in model and lack of dim ability
 
@@ -178,6 +199,13 @@ __Values From__
 		notify = True	
 
 ***
+### MotionDetected
+		self.value = False
+		self.validValues = [True, False]
+		self.readonly = True
+		self.notify = False		
+
+***
 ### Name
 		value = ""	
 		readonly = False
@@ -223,6 +251,40 @@ __Values From__
 		minStep = 1
 		readonly = False
 		notify = True
+		
+***
+### StatusActive
+		self.value = True
+		self.validValues = [True, False]
+		self.readonly = True
+		self.notify = False	
+
+***
+### StatusFault
+		self.value = 0 # no fault [fault]
+		self.maxValue = 1
+		self.minValue = 0
+		self.validValues = [0, 1]
+		self.readonly = True
+		self.notify = True		
+
+***
+### StatusLowBattery
+		self.value = 0 # normal [low]
+		self.maxValue = 1
+		self.minValue = 0
+		self.validValues = [0, 1]
+		self.readonly = True
+		self.notify = True	
+
+***
+### StatusTampered		
+		self.value = 0 # not tampered [tampered]
+		self.maxValue = 1
+		self.minValue = 0
+		self.validValues = [0, 1]
+		self.readonly = True
+		self.notify = True	
 		
 ***
 ### SwingMode
