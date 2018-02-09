@@ -6,6 +6,30 @@ What follows is our definition of the services and characteristics that **HomeKi
 
 ## Services
 
+### Fan Version 2
+***Auto Detected***: When speed index is present in attributes
+
+***Required***: [Active](#active)
+
+***Optional***: [CurrentFanState](#currentfanstate) | [TargetFanState](#targetfanstate) | [LockPhysicalControls](#lockphysicalcontrols) | [Name](#name) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [SwingMode](#swingmode)
+
+__Default Behavior__
+
+* If device has attribute ***onState*** then Indigo on/off commands
+* If device has attribute ***speedIndex*** then Indigo set speed value between 0 and Indigo 100
+
+__Values From__
+
+* Active: ***onState***
+* RotationSpeed: ***speedIndex***
+* CurrentFanState: ***TBD***
+* TargetFanState: ***TBD***
+* LockPhysicalControls: ***TBD***
+* LockPhysicalControls: ***TBD***
+* LockPhysicalControls: ***TBD***
+
+***
+
 ### Lightbulb
 ***Auto Detected***: When the device supports on/off and dim
 
