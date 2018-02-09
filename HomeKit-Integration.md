@@ -131,6 +131,15 @@ __Values From__
 		minStep = 1	
 		readonly = False
 		notify = True	
+		
+***
+### CurrentFanState
+		value = 0
+		maxValue = 2
+		minValue = 0
+		validValues = [0, 1, 2]
+		readonly = True
+		notify = True			
 
 ***
 ### Hue
@@ -149,6 +158,15 @@ __Values From__
 		validValues = [0, 1, 2, 3]		
 		readonly = True
 		notify = True
+		
+***
+### LockPhysicalControls
+		value = 0 # lock disabled [lock enabled]
+		maxValue = 1
+		minValue = 0
+		validValues = [0, 1]
+		readonly = False
+		notify = True			
 
 ***
 ### LockTargetState
@@ -178,6 +196,24 @@ __Values From__
 		validValues = [True, False]	
 		readonly = True
 		notify = True		
+		
+***
+### RotationDirection
+		value = 0 # clockwise [counter-clockwise]
+		maxValue = 1
+		minValue = 0
+		validValues = [0, 1]
+		readonly = False
+		notify = True		
+		
+***
+### RotationSpeed
+		value = 0.0
+		maxValue = 100
+		minValue = 0
+		minStep = 1
+		readonly = False
+		notify = True			
 
 ***
 ### Saturation
@@ -187,3 +223,21 @@ __Values From__
 		minStep = 1
 		readonly = False
 		notify = True
+		
+***
+### SwingMode
+		value = 0 # disabled [enabled]
+		maxValue = 1
+		minValue = 0
+		validValues = [0, 1]
+		readonly = False
+		notify = True			
+		
+***
+### TargetFanState
+		value = 0 # inactive
+		maxValue = 1
+		minValue = 0
+		validValues = [0, 1]
+		readonly = False
+		notify = True		
