@@ -70,7 +70,7 @@ __Values From__
 * StatusFault: ***TBD***
 * StatusTampered: ***onState*** This currently is only mapped when using a Fibaro FGMS001 device, the plugin will find the matching Tilt/Tamper device for the motion sensor and use the ***onState*** of that device to determine the tamper state
 * Name: ***TBD***
-* StatusLowBattery: ***batteryLevel*** Only when the plugin preferences are configured for a battery level and the Indigo device being mapped reports a battery level
+* StatusLowBattery: ***batteryLevel*** Only when the [plugin preferences](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Plugin-Preferences#low-battery-warning-) are configured for a battery level and the Indigo device being mapped reports a battery level
 
 ***
 ### Outlet
