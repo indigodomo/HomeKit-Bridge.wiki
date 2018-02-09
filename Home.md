@@ -1,3 +1,5 @@
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/logo-c-beta.png)
+
 # HomeKit Bridge
 
 **HomeKit Bridge** is a plugin for the [Indigo home automation software](http://www.indigodomo.com) (v7.0 or better) that publishes Indigo devices and action groups to HomeKit via a localized version of Homebridge that is packaged with the plugin.  This is a collaboration between [Colorado4Wheeler](http://forums.indigodomo.com/viewforum.php?f=192) writing the Indigo integration and RESTful API and [Webdeck](http://forums.indigodomo.com/viewforum.php?f=191) writing the Homebridge integration.
