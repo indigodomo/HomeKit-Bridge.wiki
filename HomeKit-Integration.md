@@ -22,11 +22,12 @@ __Values From__
 
 * Active: ***onState***
 * RotationSpeed: ***speedIndex***
-* CurrentFanState: ***TBD***
-* TargetFanState: ***TBD***
+* CurrentFanState: ***onState***
+* TargetFanState: ***onState***
 * LockPhysicalControls: ***TBD***
-* LockPhysicalControls: ***TBD***
-* LockPhysicalControls: ***TBD***
+* Name: ***TBD***
+* RotationDirection: ***TBD***
+* SwingMode: ***TBD***
 
 ***
 
