@@ -52,6 +52,25 @@ __Values From__
 * ColorTemperature: ***TBD***
 
 ***
+### GarageDoorOpener
+***Auto Detected***: Very manufacturer specific, IOLinc will look for the model being I/O-Linc Controller (very generic) and the myQ will see if the device is part of com.flyingdiver.indigoplugin.myq
+
+***Required***: [CurrentDoorState](#currentdoorstate) | [TargetDoorState](#targetdoorstate) | [ObstructionDetected](#obstructiondetected)
+
+***Optional***: [LockCurrentState](#lockcurrentstate) | [LockTargetState](#locktargetstate) | [Name](#name)
+
+__Default Behavior__
+
+* If device detected as I/O-Linc and has attribute ***binaryInput1*** then Indigo IO Device set binary input command
+* If device detected as myQ then plugin action
+
+__Values From__
+
+* CurrentDoorState: ***binaryInput1***
+* TargetDoorState: ***binaryInput1***
+* ObstructionDetected: ***doorStatus.Stopped*** or static 0 if I/O-Linc
+
+***
 ### Motion Sensor
 ***Auto Detected***: When sensor value is in attributes (very generic for now, will dial in with future data)
 
@@ -154,6 +173,15 @@ __Values From__
 		notify = True	
 		
 ***
+### CurrentDoorState
+		value = 0 # open [closed, opening, closing, stopped]
+		maxValue = 4
+		minValue = 0
+		validValues = [0, 1, 2, 3, 4]
+		readonly = True
+		notify = True	
+				
+***
 ### CurrentFanState
 		value = 0
 		maxValue = 2
@@ -200,16 +228,23 @@ __Values From__
 
 ***
 ### MotionDetected
-		self.value = False
-		self.validValues = [True, False]
-		self.readonly = True
-		self.notify = False		
+		value = False
+		validValues = [True, False]
+		readonly = True
+		notify = False		
 
 ***
 ### Name
 		value = ""	
 		readonly = False
 		notify = False
+		
+***
+### ObstructionDetected
+		value = False
+		validValues = [True, False]
+		readonly = True
+		notify = False			
 
 ***
 ### On
@@ -254,37 +289,37 @@ __Values From__
 		
 ***
 ### StatusActive
-		self.value = True
-		self.validValues = [True, False]
-		self.readonly = True
-		self.notify = False	
+		value = True
+		validValues = [True, False]
+		readonly = True
+		notify = False	
 
 ***
 ### StatusFault
-		self.value = 0 # no fault [fault]
-		self.maxValue = 1
-		self.minValue = 0
-		self.validValues = [0, 1]
-		self.readonly = True
-		self.notify = True		
+		value = 0 # no fault [fault]
+		maxValue = 1
+		minValue = 0
+		validValues = [0, 1]
+		readonly = True
+		notify = True		
 
 ***
 ### StatusLowBattery
-		self.value = 0 # normal [low]
-		self.maxValue = 1
-		self.minValue = 0
-		self.validValues = [0, 1]
-		self.readonly = True
-		self.notify = True	
+		value = 0 # normal [low]
+		maxValue = 1
+		minValue = 0
+		validValues = [0, 1]
+		readonly = True
+		notify = True	
 
 ***
 ### StatusTampered		
-		self.value = 0 # not tampered [tampered]
-		self.maxValue = 1
-		self.minValue = 0
-		self.validValues = [0, 1]
-		self.readonly = True
-		self.notify = True	
+		value = 0 # not tampered [tampered]
+		maxValue = 1
+		minValue = 0
+		validValues = [0, 1]
+		readonly = True
+		notify = True	
 		
 ***
 ### SwingMode
@@ -295,6 +330,15 @@ __Values From__
 		readonly = False
 		notify = True			
 		
+***
+### TargetDoorState
+		value = 0 # open [closed]
+		maxValue = 1
+		minValue = 0
+		validValues = [0, 1]
+		readonly = True
+		notify = True	
+				
 ***
 ### TargetFanState
 		value = 0 # inactive
