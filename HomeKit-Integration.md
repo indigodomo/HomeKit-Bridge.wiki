@@ -71,7 +71,7 @@ __Values From__
 * ObstructionDetected: ***doorStatus.Stopped*** or static 0 if I/O-Linc
 
 ***
-### Motion Sensor
+### MotionSensor
 ***Auto Detected***: When sensor value is in attributes (very generic for now, will dial in with future data)
 
 ***Required***: [MotionDetected](#motiondetected)
@@ -140,6 +140,25 @@ __Default Behavior__
 __Values From__
 
 * On/Off: ***onState***
+
+***
+### Thermostat
+***Auto Detected***: When the device type is a thermostat
+
+***Required***: [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [CurrentTemperature](#currenttemperature) | [TargetTemperature](#targettemperature) | [TemperatureDisplayUnits](#temperaturedisplayunits)
+
+***Optional***: [CurrentRelativeHumidity](#currentrelativehumidity) | [TargetRelativeHumidity](#targetrelativehumidity) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [Name](#name)
+
+__Default Behavior__
+
+* If server config has set ***Temps shown in*** then convert F to C or show C natively
+* If device attribute **hvacMode** then thermostat.setHvacMode
+* If device attribute **coolSetPoint** or **heatSetPoint** then custom action to control set points
+
+__Values From__
+
+* Mode: ***hvacMode***
+* Set Temp: ***heatSetPoint*** or ***coolSetPoint***
 
 ***
 ## Characteristics
