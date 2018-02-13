@@ -1,6 +1,6 @@
 # HomeKit Bridge RESTFul API
 
-The API has been designed for just one client: the Homebridge script.  While this API could be used by other plugins, it is not designed for that and there is actually another plugin for that purpose that will be released soon.  What follows here are the methods for the HomeKit Bridge RESTFul  API.
+The API has been designed for just one client: the Homebridge script.  While this API could be used by other plugins, it is not designed for that and devs are ground-up rewriting the entire web server and API system in Indigo so using this for anything other than **HomeKit Bridge** doesn't really make sense.  What follows here are the methods for the HomeKit Bridge RESTFul  API.
 
 ***
 ## Overview
