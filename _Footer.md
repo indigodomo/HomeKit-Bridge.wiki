@@ -1,6 +1,12 @@
 **HomeKit Bridge for Indigo**
 Copyright (c) 2018 Colorado4Wheeler
 
+**HomeKit Indigo Version 2 Homebridge Script**
+Copyright (c) 2018 Webdeck
+
+**Indigo**
+Copyright (c) Perceptive Automation
+
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
 the Free Software Foundation, either version 3 of the License, or
