@@ -115,13 +115,13 @@ Once you have added your Indigo objects to the list you may want to edit or audi
 
 If you want to edit or delete any item on the list you simply need to highlight it, select the action you wish to take and click the ***GO*** button.  In order to edit you can only select one object, while deleting allows you to select as many objects as you wish to delete (with standard Mac controls such as CMD-A or CMD-Click available to you).
 
-You can also select to Delete and Exclude an item from the list, which will remove it from the list and hide it from all **HomeKit Bridge** dialogs for HomeKit devices.  The list of hidden items can be managed via the plugin menu.
+You can also select to Delete and Exclude an item from the list, which will remove it from the list and exclude it from all **HomeKit Bridge** dialogs for HomeKit devices.  The list of excluded items can be managed via the plugin menu.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-delete-and-hide-command-beta.png)
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-delete-and-exclude-command-beta.png)
 
 Another option you have is to Delete and Hide, which will remove the object from the selection but also remove it from the Action or Device list while this configuration dialog is open, allowing you to do things such as Fill and then hide things you don't want to have and then Fill again to add new items.  Once you save or cancel the dialog that cache is flushed so the items will be available again on subsequent edits.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-delete-and-exclude-command-beta.png)
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-delete-and-hide-command-beta.png)
 
 When you edit an object on the list it will gray out the other controls and you will be unable to save the server config until you have completed your edit.
 
