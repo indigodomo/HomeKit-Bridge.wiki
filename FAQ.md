@@ -18,6 +18,12 @@ The current roadmap has a plan to ***investigate*** the possibility of adding mo
 
 This is a safety precaution to let you know that you have permanently hidden objects in **HomeKit Bridge** that will never be shown on any device or action group list again until unhidden.  You get this message each time you start the plugin so that you don't forget that one time you are looking for device and cannot find it on your list that it's in your hidden items.  You can [manage your hidden items in the plugin menu](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Excluded-Objects).
 
+### Where Do I Find The Log Files?
+
+In the vast majority of the cases you can simply rely on the console log that Indigo provides for you already (in Indigo go to Window -> Event Log to see it) but the plugin actually logs considerably more to the log files, you won't see these messages unless you turn on debug or thread debug logging via the plugin preferences.  However, if you want to see **every** log item without turning on debug logging you can view them in the standard Indigo log folder (replace the version with your version of Indigo):
+
+`Indigo 7/logs/com.eps.indigoplugin.homekit-bridge`
+
 ### How long will this be in active development before a stable release?
 
 The current plan is to have a full release of this by May, but plans can change when we are talking about free software development!  If we follow the present roadmap then the current plan is:
