@@ -14,6 +14,10 @@ In the early development of this plugin you will only be able to use what has be
 
 The current roadmap has a plan to ***investigate*** the possibility of adding more complex device definitions that the user can play with, but it's only a wish list item right now.  The reason is that when that time comes the decision has to be made whether or not adding the functionality will in any way compromise the core philosophy of the plugin to only be a server.  If the same can be achieved using a wrapper in a different plugin then that may be where this ends up, if it makes more sense to allow advanced users the ability to hyper tweak the device mapping then that will happen.
 
+### Why Do I Get a "HIDDEN ITEMS WARNING" when I start **HomeKit Bridge**?
+
+This is a safety precaution to let you know that you have permanently hidden objects in **HomeKit Bridge** that will never be shown on any device or action group list again until unhidden.  You get this message each time you start the plugin so that you don't forget that one time you are looking for device and cannot find it on your list that it's in your hidden items.  You can [manage your hidden items in the plugin menu](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Hidden-Objects-Management).
+
 ### How long will this be in active development before a stable release?
 
 The current plan is to have a full release of this by May, but plans can change when we are talking about free software development!  If we follow the present roadmap then the current plan is:
