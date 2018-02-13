@@ -6,7 +6,7 @@ If you have a large Indigo device library or a lot of devices that you just neve
 
 ## Hiding Objects
 
-You can hide objects in two ways.  One is from the server configuration using the Delete and Exclude command on the Include list and the other is to select them here.
+You can hide objects in two ways.  One is from the [server configuration using the Delete and Exclude command on the Include list](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Server-Device#managing-the-list) and the other is to select them here.
 
 Start by selecting the object type you wish to hide and the list below it will show you the objects that are not yet hidden.  Using standard Mac list controls you can select as many items on the list that you want to hide and then click Hide These Items.  You will now see your hidden items below.
 
