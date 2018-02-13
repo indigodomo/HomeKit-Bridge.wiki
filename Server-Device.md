@@ -117,6 +117,8 @@ If you want to edit or delete any item on the list you simply need to highlight 
 
 You can also select to Delete and Exclude an item from the list, which will remove it from the list and hide it from all **HomeKit Bridge** dialogs for HomeKit devices.  The list of hidden items can be managed via the plugin menu.
 
+Another option you have is to Delete and Hide, which will remove the object from the selection but also remove it from the Action or Device list while this configuration dialog is open, allowing you to do things such as Fill and then hide things you don't want to have and then Fill again to add new items.  Once you save or cancel the dialog that cache is flushed so the items will be available again on subsequent edits.
+
 ![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-5-beta.png)
 
 You will notice that when you reach the 99 object limit that most of the Include section is grayed out, this is so you cannot add any more objects.  When you edit an object you are actually deleting it entirely and putting yourself back at the 98 object state so everything will no longer be gray, when you save it you'll get the message about the 99 object limit and it will save to the list, sorted in the manner you selected.
