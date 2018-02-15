@@ -10,21 +10,23 @@ By default Complications are enabled to make it easier on the end user.  Instead
 
 You can enable or disable this behavior in the plugin preferences.  You can also leave the behavior enabled and turn off the dialogs if you have a lot of devices with complications and don't want to be reminded about adding a complication.
 
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/raw/master/images/plugin-prefs-beta-1.png)
+
 ## Adding A Complicated Object
 
 When you select an object that has complications and the behavior is enabled in the plugin preferences, the plugin will automatically detect the complication based on the type of device.  
 
 For instance when you choose a thermostat device:
 
-IMAGE OF DIALOG
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/raw/master/images/complications-dialog-beta-1.png)
 
 You see that the complication is going to add two devices instead of one.  They both will have the same alias name that you specify but, in this case, the fan device will have "(Fan)" appended to the name so you can tell the difference between the two.  The suffix cannot be changed at this time.
 
-IMAGE OF DEVICE LIST
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/raw/master/images/complications-dialog-beta-2.png)
 
 If your complication is going to mean that you have more than the maximum 99 devices on your HomeKit server you will get a warning about this as well:
 
-IMAGE OF DIALOG
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/raw/master/images/complications-dialog-beta-3.png)
 
 In which case you will be unable to use the complication but the object will be added as if there were no complications.
 
