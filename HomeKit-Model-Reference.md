@@ -7,7 +7,7 @@ What follows is our definition of the [Services](#services) and [Characteristics
 ***
 ## Services
 
-**Index**: [Fanv2](fanv2) | [GarageDoorOpener](garagedooropener) | [Lightbulb](lightbulb) | [LockMechanism](lockmechanism) | [MotionSensor](motionsensor) | [Outlet](outlet) | [Switch](switch) | [Thermostat](thermostat)
+**Index**: [Fanv2](#fanv2) | [GarageDoorOpener](#garagedooropener) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [MotionSensor](#motionsensor) | [Outlet](#outlet) | [Switch](#switch) | [Thermostat](#thermostat)
 
 ***
 
@@ -151,7 +151,7 @@ __Default Indigo Values__:
 
 ## Characteristics
 
-**Index**: [Active](active) | [Brightness](brightness) | [ColorTemperature](colortemperature) | [CoolingThresholdTemperature](coolingthresholdtemperature) | [CurrentDoorState](currentdoorstate) | [CurrentFanState](currentfanstate) | [CurrentHeatingCoolingState](currentheatingcoolingstate) | [CurrentRelativeHumidity](currentrelativehumidity) | [CurrentTemperature](currenttemperature) | [HeatingThresholdTemperature](heatingthresholdtemperature) | [Hue](hue) | [LockCurrentState](lockcurrentstate) | [LockPhysicalControls](lockphysicalcontrols) | [LockTargetState](locktargetstate) | [MotionDetected](motiondetected) | [Name](name) | [ObstructionDetected](obstructiondetected) | [On](on) | [OutletInUse](outletinuse) | [RotationDirection](rotationdirection) | [RotationSpeed](rotationspeed) | [Saturation](saturation) | [StatusActive](statusactive) | [StatusFault](statusfault) | [StatusLowBattery](statuslowbattery) | [StatusTampered](statustampered) | [SwingMode](swingmode) | [TargetDoorState](targetdoorstate) | [TargetFanState](targetfanstate) | [TargetHeatingCoolingState](targetheatingcoolingstate) | [TargetRelativeHumidity](targetrelativehumidity) | [TargetTemperature](targettemperature) | [TemperatureDisplayUnits](temperaturedisplayunits)
+**Index**: [Active](#active) | [Brightness](#brightness) | [ColorTemperature](#colortemperature) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentTemperature](#currenttemperature) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [Hue](#hue) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [On](#on) | [OutletInUse](#outletinuse) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TemperatureDisplayUnits](#temperaturedisplayunits)
 
 ***
 
@@ -491,4 +491,3 @@ __Default Indigo Values__:
 	validValues = [0, 1] ([celsius, fahrenheit])
 	readonly = False
 	notify = True
-
