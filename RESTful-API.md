@@ -10,6 +10,7 @@ This RESTFul implementation is not based on published standards and is completel
 * cmd: What you want the API to do
 * serverId: the Indigo device ID for the server (passed in the config.json file for Homebridge)
 * objId: The Indigo ID for the item being controlled (Device, Action Group, Variable, etc)
+* jkey: The serialized unique key given to each device added to a server
 
 There may be additional query parameters for specific commands.  All RESTFul queries are GET queries.  You'll find the port for the server located in the config.json file as apiPort and you should use 127.0.0.1 as the IP address as the plugin will NOT support remote servers at this point.
 
@@ -31,30 +32,26 @@ You would get the following:
 
 	[
 		{
+			"versByte": "", 
 			"name": "Basement Bar", 
-			"hkservice": "Lightbulb", 
-			"url": "/HomeKit?objId=1010303036&serverId=1794022133", 
+			"hkservice": "Switch", 
+			"url": "/HomeKit?objId=1010303036&serverId=1794022133&jkey=7f6ab27d7fd8b5a45e48ad0fa63c5e4642b298e95e11d89ff8d0156b54aadbb1", 
 			"hkcharacteristics": [
 				{
 					"readonly": false, 
 					"name": "On", 
 					"value": false, 
 					"notify": false
-				}, 
-				{
-					"readonly": false, 
-					"name": "Brightness", 
-					"value": 0, 
-					"notify": true
 				}
 			], 
 			"object": "Device", 
 			"alias": "Bar", 
+			"deviceId": 1010303036, 
 			"action": [
-				"On", 
-				"Brightness"
+				"On"
 			], 
-			"id": 1010303036
+			"type": "SwitchLinc Dimmer", 
+			"id": "7f6ab27d7fd8b5a45e48ad0fa63c5e4642b298e95e11d89ff8d0156b54aadbb1"
 		}
 	]
 
@@ -67,7 +64,10 @@ You can see from the returned JSON data the following information:
 * **object**: The object type for Indigo (i.e., Device, Action Group, Variable, etc)
 * **alias**: The name that HomeKit will use to reference this device and that will be seen in the UI
 * **action**: Available characteristic actions that can be taken on the object
-* **id**: The Indigo object ID associated with the item
+* **deviceId**: The Indigo object ID associated with the item
+* **id**: The unique serialized key given to the object
+* **type**: The model that HomeKit will display
+* **versBye**: The firmware that HomeKit will display
 
 ***
 ## deviceList
@@ -93,16 +93,17 @@ Retrieves all the information about any given object being used as a HomeKit dev
 
 The command is: 
 
-     http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= getInfo&objId=[INDIGO_ID_FOR_OBJECT]&serverId=[INDIGO_ID_FOR_HK_SERVER]
+     http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= getInfo&objId=[INDIGO_ID_FOR_OBJECT]&serverId=[INDIGO_ID_FOR_HK_SERVER]&jkey=[UNIQUE_SERIALIZED_KEY]
 
 * **INDIGO_IP**: IP address for the Indigo server, derived from the config.json
 * **API_PORT**: Port assigned to the web server running the RESTful API, derived from plugin preferences
 * **INDIGO_ID_FOR_OBJECT**: The Indigo ID for the object being queried
 * **INDIGO_ID_FOR_HK_SERVER**: The object ID assigned by Indigo for the plugin's HomeKit Bridge Server that this device is included in.  This is important because it is possible for one device to be included in multiple servers.
+* **UNIQUE_SERIALIZED_KEY**: The unique serialized key given to the object
 
 **EXAMPLE**
 
-     http://10.1.200.3:8558/HomeKit?cmd=getInfo&objId=1010303036&serverId=1794022133
+     http://10.1.200.3:8558/HomeKit?cmd=getInfo&objId=1010303036&serverId=1794022133&jkey=7f6ab27d7fd8b5a45e48ad0fa63c5e4642b298e95e11d89ff8d0156b54aadbb1
 
 ***
 ## setCharacteristic
@@ -111,14 +112,15 @@ Updates Indigo to reflect any change made to a HomeKit device.
 
 The command is: 
 
-     http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= setCharacteristic&objId=[INDIGO_ID_FOR_OBJECT]&serverId=[INDIGO_ID_FOR_HK_SERVER]&[CHARACTERISTIC]=[VALUE]...&[CHARACTERISTIC]=[VALUE]
+     http://[INDIGO_IP]:[API_PORT]/HomeKit?cmd= setCharacteristic&objId=[INDIGO_ID_FOR_OBJECT]&serverId=[INDIGO_ID_FOR_HK_SERVER]&jkey=[UNIQUE_SERIALIZED_KEY]&[CHARACTERISTIC]=[VALUE]...&[CHARACTERISTIC]=[VALUE]
 
 * **INDIGO_IP**: IP address for the Indigo server, derived from the config.json
 * **API_PORT**: Port assigned to the web server running the RESTful API, derived from plugin preferences
 * **INDIGO_ID_FOR_OBJECT**: The Indigo ID for the object being queried
 * **INDIGO_ID_FOR_HK_SERVER**: The object ID assigned by Indigo for the plugin's HomeKit Bridge Server that this device is included in.  This is important because it is possible for one device to be included in multiple servers.
 * **CHARACTERISTIC=VALUE PAIRS**: For each characteristic you are modifying, add an additional query parameter.  It's OK that these are passed as strings because the plugin will translate that to the proper Indigo value for that characteristic
+* **UNIQUE_SERIALIZED_KEY**: The unique serialized key given to the object
 
 **EXAMPLE**
 
-     http://10.1.200.3:8558/HomeKit?cmd=setCharacteristic&objId=1010303036&serverId=1794022133&On=false&Brightness=0
+     http://10.1.200.3:8558/HomeKit?cmd=setCharacteristic&objId=1010303036&serverId=1794022133&jkey=7f6ab27d7fd8b5a45e48ad0fa63c5e4642b298e95e11d89ff8d0156b54aadbb1&On=false&Brightness=0
