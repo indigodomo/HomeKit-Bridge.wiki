@@ -165,204 +165,337 @@ __Values From__
 
 ### Active
 
-		value = 0 # inactive
-		maxValue = 1
-		minValue = 0
-		validValues = [0, 1]
-		readonly = False
-		notify = True
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([active, inactive])
+	readonly = False
+	notify = True
+
 
 ***
 ### Brightness
 
-		value = 0
-		maxValue = 100
-		minValue = 0
-		minStep = 1
-		readonly = False
-		notify = True
+	value = 0
+	maxValue = 100
+	minValue = 0
+	readonly = False
+	notify = True
+
 
 ***
 ### ColorTemperature
-		value = 140
-		minValue = 140
-		maxValue = 500
-		minStep = 1	
-		readonly = False
-		notify = True	
-		
+
+	value = 140
+	maxValue = 500
+	minValue = 140
+	readonly = False
+	notify = True
+
+
+***
+### CoolingThresholdTemperature
+
+	value = 0.0
+	maxValue = 35
+	minValue = 10
+	readonly = False
+	notify = True
+
+
 ***
 ### CurrentDoorState
-		value = 0 # open [closed, opening, closing, stopped]
-		maxValue = 4
-		minValue = 0
-		validValues = [0, 1, 2, 3, 4]
-		readonly = True
-		notify = True	
-				
+
+	value = 0
+	maxValue = 4
+	minValue = 0
+	validValues = [0, 1, 2, 3, 4] ([open, closed, opening, closing, stopped])
+	readonly = True
+	notify = True
+
+
 ***
 ### CurrentFanState
-		value = 0
-		maxValue = 2
-		minValue = 0
-		validValues = [0, 1, 2]
-		readonly = True
-		notify = True			
+
+	value = 0
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1, 2] ([inactive, idle, blowing air])
+	readonly = True
+	notify = True
+
+
+***
+### CurrentHeatingCoolingState
+
+	value = 0
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1, 2] ([off, heat cool])
+	readonly = True
+	notify = True
+
+
+***
+### CurrentRelativeHumidity
+
+	value = 0.0
+	maxValue = 100
+	minValue = 0
+	readonly = True
+	notify = True
+
+
+***
+### CurrentTemperature
+
+	value = 0.0
+	maxValue = 100
+	minValue = 0
+	readonly = True
+	notify = True
+
+
+***
+### HeatingThresholdTemperature
+
+	value = 0.0
+	maxValue = 25
+	minValue = 0
+	readonly = False
+	notify = True
+
 
 ***
 ### Hue
-		value = 0.0
-		maxValue = 360
-		minValue = 0
-		minStep = 1
-		readonly = False
-		notify = True
+
+	value = 0.0
+	maxValue = 360
+	minValue = 0
+	readonly = False
+	notify = True
+
 
 ***
 ### LockCurrentState
-		value = 0 # Unsecured [Secured, Jammed, Unknown]
-		maxValue = 3
-		minValue = 0
-		validValues = [0, 1, 2, 3]		
-		readonly = True
-		notify = True
-		
+
+	value = 0
+	maxValue = 3
+	minValue = 0
+	validValues = [0, 1, 2, 3] ([unsecured, secured, jammed, unknown])
+	readonly = True
+	notify = True
+
+
 ***
 ### LockPhysicalControls
-		value = 0 # lock disabled [lock enabled]
-		maxValue = 1
-		minValue = 0
-		validValues = [0, 1]
-		readonly = False
-		notify = True			
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([lock disabled, lock enabled])
+	readonly = False
+	notify = True
+
 
 ***
 ### LockTargetState
-		value = 0 # Unsecured [Secured]
-		maxValue = 1
-		minValue = 0
-		validValues = [0, 1]	
-		readonly = False
-		notify = True	
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([unsecured, secured])
+	readonly = False
+	notify = True
+
 
 ***
 ### MotionDetected
-		value = False
-		validValues = [True, False]
-		readonly = True
-		notify = False		
+
+	value = False
+	validValues = [True, False]
+	readonly = True
+	notify = False
+
 
 ***
 ### Name
-		value = ""	
-		readonly = False
-		notify = False
-		
+
+	value = 
+	readonly = False
+	notify = False
+
+
 ***
 ### ObstructionDetected
-		value = False
-		validValues = [True, False]
-		readonly = True
-		notify = False			
+
+	value = False
+	validValues = [True, False]
+	readonly = True
+	notify = False
+
 
 ***
 ### On
-		value = False
-		validValues = [True, False]
-		readonly = False
-		notify = False		
+
+	value = False
+	validValues = [True, False]
+	readonly = False
+	notify = False
+
 
 ***
 ### OutletInUse
-		value = False
-		validValues = [True, False]	
-		readonly = True
-		notify = True		
-		
+
+	value = False
+	validValues = [True, False]
+	readonly = True
+	notify = True
+
+
 ***
 ### RotationDirection
-		value = 0 # clockwise [counter-clockwise]
-		maxValue = 1
-		minValue = 0
-		validValues = [0, 1]
-		readonly = False
-		notify = True		
-		
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([clockwise, counter clockwise])
+	readonly = False
+	notify = True
+
+
 ***
 ### RotationSpeed
-		value = 0.0
-		maxValue = 100
-		minValue = 0
-		minStep = 1
-		readonly = False
-		notify = True			
+
+	value = 0.0
+	maxValue = 100
+	minValue = 0
+	readonly = False
+	notify = True
+
 
 ***
 ### Saturation
-		value = 0.0
-		maxValue = 100
-		minValue = 0
-		minStep = 1
-		readonly = False
-		notify = True
-		
+
+	value = 0.0
+	maxValue = 100
+	minValue = 0
+	readonly = False
+	notify = True
+
+
 ***
 ### StatusActive
-		value = True
-		validValues = [True, False]
-		readonly = True
-		notify = False	
+
+	value = True
+	validValues = [True, False]
+	readonly = True
+	notify = False
+
 
 ***
 ### StatusFault
-		value = 0 # no fault [fault]
-		maxValue = 1
-		minValue = 0
-		validValues = [0, 1]
-		readonly = True
-		notify = True		
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([no fault, fault])
+	readonly = True
+	notify = True
+
 
 ***
 ### StatusLowBattery
-		value = 0 # normal [low]
-		maxValue = 1
-		minValue = 0
-		validValues = [0, 1]
-		readonly = True
-		notify = True	
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([normal, low])
+	readonly = True
+	notify = True
+
 
 ***
-### StatusTampered		
-		value = 0 # not tampered [tampered]
-		maxValue = 1
-		minValue = 0
-		validValues = [0, 1]
-		readonly = True
-		notify = True	
-		
+### StatusTampered
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([not tampered, tampered])
+	readonly = True
+	notify = True
+
+
 ***
 ### SwingMode
-		value = 0 # disabled [enabled]
-		maxValue = 1
-		minValue = 0
-		validValues = [0, 1]
-		readonly = False
-		notify = True			
-		
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([disabled, enabled])
+	readonly = False
+	notify = True
+
+
 ***
 ### TargetDoorState
-		value = 0 # open [closed]
-		maxValue = 1
-		minValue = 0
-		validValues = [0, 1]
-		readonly = True
-		notify = True	
-				
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([open, closed])
+	readonly = False
+	notify = True
+
+
 ***
 ### TargetFanState
-		value = 0 # inactive
-		maxValue = 1
-		minValue = 0
-		validValues = [0, 1]
-		readonly = False
-		notify = True		
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([manual, auto])
+	readonly = False
+	notify = True
+
+
+***
+### TargetHeatingCoolingState
+
+	value = 0
+	maxValue = 3
+	minValue = 0
+	validValues = [0, 1, 2, 3] ([off, heat, cool, auto])
+	readonly = False
+	notify = True
+
+
+***
+### TargetRelativeHumidity
+
+	value = 0.0
+	maxValue = 100
+	minValue = 0
+	readonly = False
+	notify = True
+
+
+***
+### TargetTemperature
+
+	value = 0.0
+	maxValue = 35
+	minValue = 10
+	readonly = False
+	notify = True
+
+
+***
+### TemperatureDisplayUnits
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([celsius, fahrenheit])
+	readonly = False
+	notify = True
