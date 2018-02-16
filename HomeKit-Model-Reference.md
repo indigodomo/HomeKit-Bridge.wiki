@@ -2,166 +2,158 @@
 
 In HomeKit's world, each thing we consider a "device" in Indigo is called a service in HomeKit and each piece of data or action that the service can perform is a characteristic.
 
-What follows is our definition of the services and characteristics that **HomeKit Bridge** implements.
+What follows is our definition of the [Services](#services) and [Characteristics](#characteristics) that **HomeKit Bridge** implements.
 
+***
 ## Services
 
-### Fan Version 2
-***Auto Detected***: When speed index is present in attributes
-
-***Required***: [Active](#active)
-
-***Optional***: [CurrentFanState](#currentfanstate) | [TargetFanState](#targetfanstate) | [LockPhysicalControls](#lockphysicalcontrols) | [Name](#name) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [SwingMode](#swingmode)
-
-__Default Behavior__
-
-* If device has attribute ***onState*** then Indigo on/off commands
-* If device has attribute ***speedIndex*** then Indigo set speed value between 0 and Indigo 100
-
-__Values From__
-
-* Active: ***onState***
-* RotationSpeed: ***speedIndex***
-* CurrentFanState: ***onState***
-* TargetFanState: ***onState***
-* LockPhysicalControls: ***TBD***
-* Name: ***TBD***
-* RotationDirection: ***TBD***
-* SwingMode: ***TBD***
+**Index**: [Fanv2](fanv2) | [GarageDoorOpener](garagedooropener) | [Lightbulb](lightbulb) | [LockMechanism](lockmechanism) | [MotionSensor](motionsensor) | [Outlet](outlet) | [Switch](switch) | [Thermostat](thermostat)
 
 ***
 
-### Lightbulb
-***Auto Detected***: When the device supports on/off and dim
+### Fanv2
 
-***Required***: [On](#on)
+**Device**: Fan Version 2
 
-***Optional***: [Brightness](#brightness) | [Hue](#hue) | [Saturation](#saturation) | [Name](#name) | [ColorTemperature](#colortemperature)
+**Required**: [Active](#active)
 
-__Default Behavior__
+**Optional**: [LockPhysicalControls](#lockphysicalcontrols) | [Name](#name) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [CurrentFanState](#currentfanstate) | [SwingMode](#swingmode) | [TargetFanState](#targetfanstate)
 
-* If device has attribute ***onState*** then Indigo on/off commands
-* If device has attribute ***brightness*** then Indigo on at 100, Indigo off at 0 and Indigo set brightness between 1 and 99
+__Default Indigo Values__:
 
-__Values From__
+* Active: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* LockPhysicalControls: **TBD**
+* Name: **TBD**
+* RotationDirection: **TBD**
+* RotationSpeed: **speedLevel** (SpeedControlDevice) | **brightness** (DimmerDevice)
+* CurrentFanState: **TBD**
+* SwingMode: **TBD**
+* TargetFanState: **TBD**
 
-* On/Off: ***onState***
-* Brightness: ***brightness***
-* Hue: ***TBD***
-* Saturation: ***TBD***
-* ColorTemperature: ***TBD***
 
 ***
 ### GarageDoorOpener
-***Auto Detected***: Very manufacturer specific, IOLinc will look for the model being I/O-Linc Controller (very generic) and the myQ will see if the device is part of com.flyingdiver.indigoplugin.myq
 
-***Required***: [CurrentDoorState](#currentdoorstate) | [TargetDoorState](#targetdoorstate) | [ObstructionDetected](#obstructiondetected)
+**Device**: Garage Door Opener
 
-***Optional***: [LockCurrentState](#lockcurrentstate) | [LockTargetState](#locktargetstate) | [Name](#name)
+**Required**: [ObstructionDetected](#obstructiondetected) | [TargetDoorState](#targetdoorstate) | [CurrentDoorState](#currentdoorstate)
 
-__Default Behavior__
+**Optional**: [LockTargetState](#locktargetstate) | [Name](#name) | [LockCurrentState](#lockcurrentstate)
 
-* If device detected as I/O-Linc and has attribute ***binaryInput1*** then Indigo IO Device set binary input command
-* If device detected as myQ then plugin action
+__Default Indigo Values__:
 
-__Values From__
+* ObstructionDetected: **TBD**
+* TargetDoorState: **binaryInput1** (MultiIODevice) | **onState** (all)
+* CurrentDoorState: **binaryInput1** (MultiIODevice) | **onState** (all)
+* LockTargetState: **TBD**
+* Name: **TBD**
+* LockCurrentState: **TBD**
 
-* CurrentDoorState: ***binaryInput1***
-* TargetDoorState: ***binaryInput1***
-* ObstructionDetected: ***doorStatus.Stopped*** or static 0 if I/O-Linc
-
-***
-### MotionSensor
-***Auto Detected***: When sensor value is in attributes (very generic for now, will dial in with future data)
-
-***Required***: [MotionDetected](#motiondetected)
-
-***Optional***: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusTampered](#statustampered) | [Name](#name) | [StatusLowBattery](#statuslowbattery)
-
-__Default Behavior__
-
-* No actions taken as this is a read only device
-
-__Values From__
-
-* MotionDetected: ***onState***
-* StatusActive: ***TBD***
-* StatusFault: ***TBD***
-* StatusTampered: ***onState*** This currently is only mapped when using a Fibaro FGMS001 device, the plugin will find the matching Tilt/Tamper device for the motion sensor and use the ***onState*** of that device to determine the tamper state
-* Name: ***TBD***
-* StatusLowBattery: ***batteryLevel*** Only when the [plugin preferences](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Plugin-Preferences#low-battery-warning-) are configured for a battery level and the Indigo device being mapped reports a battery level
 
 ***
-### Outlet
-***Auto Detected***: Loose auto detection based on finding the word "Outlet" in model and lack of dim ability
+### Lightbulb
 
-***Required***: [On](#on) | [OutletInUse](outletinuse)
+**Device**: Lightbulb
 
-***Optional***: N/A
+**Required**: [On](#on)
 
-__Default Behavior__
+**Optional**: [Hue](#hue) | [Saturation](#saturation) | [ColorTemperature](#colortemperature) | [Name](#name) | [Brightness](#brightness)
 
-* If device has attribute ***onState*** then Indigo on/off commands
+__Default Indigo Values__:
 
-__Values From__
+* On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* Hue: **TBD**
+* Saturation: **TBD**
+* ColorTemperature: **TBD**
+* Name: **TBD**
+* Brightness: **speedLevel** (SpeedControlDevice) | **brightness** (DimmerDevice)
 
-* On/Off: ***onState***
-* In Use: ***onState*** upon success
 
 ***
 ### LockMechanism
-***Auto Detected***: Device is part of the Indigo Zwave lock plugin
 
-***Required***: [LockCurrentState](#lockcurrentstate) | [LockTargetState](#locktargetstate)
+**Device**: Lock Mechanism
 
-***Optional***: [Name](#name)
+**Required**: [LockTargetState](#locktargetstate) | [LockCurrentState](#lockcurrentstate)
 
-__Default Behavior__
+**Optional**: [Name](#name)
 
-* If device has attribute ***onState*** then Indigo on/off (lock/unlock) commands
+__Default Indigo Values__:
 
-__Values From__
+* LockTargetState: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* LockCurrentState: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* Name: **TBD**
 
-* On/Off: ***onState***
-* Target: ***onState*** upon success
+
+***
+### MotionSensor
+
+**Device**: Motion Sensor
+
+**Required**: [MotionDetected](#motiondetected)
+
+**Optional**: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusTampered](#statustampered) | [Name](#name) | [StatusLowBattery](#statuslowbattery)
+
+__Default Indigo Values__:
+
+* MotionDetected: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* StatusActive: **TBD**
+* StatusFault: **TBD**
+* StatusTampered: **TBD**
+* Name: **TBD**
+* StatusLowBattery: **Calculated** (lowbattery)
+
+
+***
+### Outlet
+
+**Device**: Outlet
+
+**Required**: [On](#on) | [OutletInUse](#outletinuse)
+
+**Optional**: None
+
+__Default Indigo Values__:
+
+* On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* OutletInUse: **Calculated** (inuse)
+
 
 ***
 ### Switch
-***Auto Detected***: When the device supports on/off but not dim
 
-***Required***: [On](#on)
+**Device**: Switch
 
-***Optional***: N/A
+**Required**: [On](#on)
 
-__Default Behavior__
+**Optional**: None
 
-* If device has attribute ***onState*** then Indigo on/off commands
+__Default Indigo Values__:
 
-__Values From__
+* On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
 
-* On/Off: ***onState***
 
 ***
 ### Thermostat
-***Auto Detected***: When the device type is a thermostat
 
-***Required***: [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [CurrentTemperature](#currenttemperature) | [TargetTemperature](#targettemperature) | [TemperatureDisplayUnits](#temperaturedisplayunits)
+**Device**: Thermostat
 
-***Optional***: [CurrentRelativeHumidity](#currentrelativehumidity) | [TargetRelativeHumidity](#targetrelativehumidity) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [Name](#name)
+**Required**: 
 
-__Default Behavior__
+**Optional**: None
 
-* If server config has set ***Temps shown in*** then convert F to C or show C natively
-* If device attribute **hvacMode** then thermostat.setHvacMode
-* If device attribute **coolSetPoint** or **heatSetPoint** then custom action to control set points
+__Default Indigo Values__:
 
-__Values From__
 
-* Mode: ***hvacMode***
-* Set Temp: ***heatSetPoint*** or ***coolSetPoint***
 
 ***
+
+
 ## Characteristics
+
+**Index**: [Active](active) | [Brightness](brightness) | [ColorTemperature](colortemperature) | [CoolingThresholdTemperature](coolingthresholdtemperature) | [CurrentDoorState](currentdoorstate) | [CurrentFanState](currentfanstate) | [CurrentHeatingCoolingState](currentheatingcoolingstate) | [CurrentRelativeHumidity](currentrelativehumidity) | [CurrentTemperature](currenttemperature) | [HeatingThresholdTemperature](heatingthresholdtemperature) | [Hue](hue) | [LockCurrentState](lockcurrentstate) | [LockPhysicalControls](lockphysicalcontrols) | [LockTargetState](locktargetstate) | [MotionDetected](motiondetected) | [Name](name) | [ObstructionDetected](obstructiondetected) | [On](on) | [OutletInUse](outletinuse) | [RotationDirection](rotationdirection) | [RotationSpeed](rotationspeed) | [Saturation](saturation) | [StatusActive](statusactive) | [StatusFault](statusfault) | [StatusLowBattery](statuslowbattery) | [StatusTampered](statustampered) | [SwingMode](swingmode) | [TargetDoorState](targetdoorstate) | [TargetFanState](targetfanstate) | [TargetHeatingCoolingState](targetheatingcoolingstate) | [TargetRelativeHumidity](targetrelativehumidity) | [TargetTemperature](targettemperature) | [TemperatureDisplayUnits](temperaturedisplayunits)
+
+***
 
 ### Active
 
@@ -499,3 +491,4 @@ __Values From__
 	validValues = [0, 1] ([celsius, fahrenheit])
 	readonly = False
 	notify = True
+
