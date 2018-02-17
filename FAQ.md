@@ -4,9 +4,13 @@
 
 Yes.  This program has been designed to run alongside either or both of these previous forays into HomeKit so that you can easily and gently migrate your current HomeKit integration to HomeKit Bridge and away from the previous generations.  To that end, you can use Wrappers and Aliases from HBB as devices for HomeKit bridge.
 
+***
+
 ### What will be replacing Wrappers and Aliases from Homebridge Buddy?
 
 Eventually [Device Extensions](http://www.indigodomo.com/pluginstore/126/) will be taking on that role but in a different way.  More details on this will be forthcoming but just know that Wrappers and Aliases are not going away and will be, in fact, expanded and enhanced in the very near future.
+
+***
 
 ### Can I customize the way that Indigo devices get mapped to HomeKit devices?
 
@@ -14,9 +18,13 @@ In the early development of this plugin you will only be able to use what has be
 
 The current roadmap has a plan to ***investigate*** the possibility of adding more complex device definitions that the user can play with, but it's only a wish list item right now.  The reason is that when that time comes the decision has to be made whether or not adding the functionality will in any way compromise the core philosophy of the plugin to only be a server.  If the same can be achieved using a wrapper in a different plugin then that may be where this ends up, if it makes more sense to allow advanced users the ability to hyper tweak the device mapping then that will happen.
 
+***
+
 ### Why Do I Get a "HIDDEN ITEMS WARNING" when I start **HomeKit Bridge**?
 
 This is a safety precaution to let you know that you have permanently hidden objects in **HomeKit Bridge** that will never be shown on any device or action group list again until unhidden.  You get this message each time you start the plugin so that you don't forget that one time you are looking for device and cannot find it on your list that it's in your hidden items.  You can [manage your hidden items in the plugin menu](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Excluded-Objects).
+
+***
 
 ### My HomeKit device 'X' doesn't show the battery percentage even though the plugin says it should, what's wrong?
 
@@ -24,17 +32,23 @@ In most cases in HomeKit you don't get a battery **level**, you get a **low batt
 
 Battery level is only supported in a handful of devices at the moment in HomeKit.
 
+***
+
 ### Where Do I Find The Log Files?
 
 In the vast majority of the cases you can simply rely on the console log that Indigo provides for you already (in Indigo go to Window -> Event Log to see it) but the plugin actually logs considerably more to the log files, you won't see these messages unless you turn on debug or thread debug logging via the plugin preferences.  However, if you want to see **every** log item without turning on debug logging you can view them in the standard Indigo log folder (replace the version with your version of Indigo):
 
-`Indigo 7/logs/com.eps.indigoplugin.homekit-bridge`
+     Indigo 7/logs/com.eps.indigoplugin.homekit-bridge
+
+***
 
 ### Where do I find the Homebridge configuration?
 
 You should never really have to manage Homebridge on your own, but if there is a scenario that you think you need to remove the server folder or otherwise play with the configuration you will find it in this location (replace the version with your version of Indigo):
 
-`/Library/Application Support/Perceptive Automation/Indigo 7/Preferences/Plugins/com.eps.indigoplugin.homekit-bridge`
+     /Library/Application Support/Perceptive Automation/Indigo 7/Preferences/Plugins/com.eps.indigoplugin.homekit-bridge
+
+***
 
 ### How long will this be in active development before a stable release?
 
@@ -48,9 +62,13 @@ The current plan is to have a full release of this by May, but plans can change 
 * April 6, 2018: Release Candidate
 * May 4, 2018: Version 1.0.0
 
+***
+
 ### Getting "Accessory Already Added"
 
 This can happen if something when wrong when you tried to add your Homebridge server to HomeKit or if your HomeKit database has gotten corrupt.  The easiest way to resolve this is to change one character of the username and try to add it again.  To do this follow [these instructions](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Server-Device#advanced-server-parameters) to change one character of the Homebridge username.
+
+***
 
 ### Why does the CPU spike randomly?
 
