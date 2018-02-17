@@ -18,6 +18,12 @@ The current roadmap has a plan to ***investigate*** the possibility of adding mo
 
 This is a safety precaution to let you know that you have permanently hidden objects in **HomeKit Bridge** that will never be shown on any device or action group list again until unhidden.  You get this message each time you start the plugin so that you don't forget that one time you are looking for device and cannot find it on your list that it's in your hidden items.  You can [manage your hidden items in the plugin menu](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Excluded-Objects).
 
+### My HomeKit device 'X' doesn't show the battery percentage even though the plugin says it should, what's wrong?
+
+In most cases in HomeKit you don't get a battery **level**, you get a **low battery warning**, and that is dependent on the [plugin prefs for the battery](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Plugin-Preferences#low-battery-warning-) % you set the plugin threshold for (default is 20%). So because if you are at 80% battery you have not tripped the low battery warning. Set your prefs to 90% or something and you'll see an exclamation mark on the icon and you'll get the low battery warning in the details. 
+
+Battery level is only supported in a handful of devices at the moment in HomeKit.
+
 ### Where Do I Find The Log Files?
 
 In the vast majority of the cases you can simply rely on the console log that Indigo provides for you already (in Indigo go to Window -> Event Log to see it) but the plugin actually logs considerably more to the log files, you won't see these messages unless you turn on debug or thread debug logging via the plugin preferences.  However, if you want to see **every** log item without turning on debug logging you can view them in the standard Indigo log folder (replace the version with your version of Indigo):
