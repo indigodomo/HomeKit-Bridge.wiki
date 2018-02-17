@@ -93,6 +93,10 @@ Once added it will appear in the list according to the [sort order you selected]
 
 ***HomeKit Type***: Under most circumstances you should leave this at the detected type.  Each type defined in **HomeKit Bridge** has been specifically mapped so that the HomeKit device can control the Indigo object properly.  In future versions you will be able to further define this but for now if you choose an incompatible type then that device won't work in HomeKit and may actually generate errors in **HomeKit Bridge**.  Some obvious exceptions would be that a Light Bulb (dimmer device) could be classified as a Switch (on/off only) or an Outlet (on/off only) if you simply wanted the HomeKit graphic to be different but the core functionality to be the same - these devices are mostly interchangeable.
 
+***Invert On/Off State***: You can invert the on/off state of certain Indigo devices that have an On/Off ability.  This only changes how it appears in HomeKit in that it will show in HomeKit as On when Indigo shows it as Off or Off when Indigo shows it as On.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-7-beta.png)
+
 ***Add To HomeKit***: Once you have given a name and type to your device, click this button to add it to the list of objects being sent to HomeKit.
 
 ### Adding Objects In Bulk (Fill)
