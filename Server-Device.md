@@ -79,6 +79,8 @@ You have to primary options for adding Indigo objects, either filling up the ser
 
 While this method gives you the most flexibility and control of your HomeKit devices, it also takes the longest amount of time because each object has to be "defined".  For some this is going to be the most desirable method of adding objects because you control the name and device type that it will be and you aren't bulk adding a lot of devices that you may never use in HomeKit.
 
+When you select the checkbox **Only show objects that are not being sent to HomeKit** you are telling the plugin to hide _any_ object that has been added to _any_ **HomeKit Bridge** server, thus allowing you to only see objects that have yet to be sent to HomeKit.  If you have used a device on _this_ server it will also be automatically hidden as you cannot send the same object twice to HomeKit on the same sever (but you can send the same device across multiple servers).
+
 ![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-1-beta.png)
 
 Once added it will appear in the list according to the [sort order you selected](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Server-Device/_edit#sorting-the-list).
