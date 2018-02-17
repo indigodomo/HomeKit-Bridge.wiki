@@ -30,6 +30,12 @@ In the vast majority of the cases you can simply rely on the console log that In
 
 `Indigo 7/logs/com.eps.indigoplugin.homekit-bridge`
 
+### Where do I find the Homebridge configuration?
+
+You should never really have to manage Homebridge on your own, but if there is a scenario that you think you need to remove the server folder or otherwise play with the configuration you will find it in this location (replace the version with your version of Indigo):
+
+`/Library/Application Support/Perceptive Automation/Indigo 7/Preferences/Plugins/com.eps.indigoplugin.homekit-bridge`
+
 ### How long will this be in active development before a stable release?
 
 The current plan is to have a full release of this by May, but plans can change when we are talking about free software development!  If we follow the present roadmap then the current plan is:
