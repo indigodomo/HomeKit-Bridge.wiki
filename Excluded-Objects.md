@@ -4,7 +4,7 @@ If you have a large Indigo device library or a lot of devices that you just neve
 
 ![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/menu-manage-hidden-objects-beta.png)
 
-## Hiding Objects
+## Excluding Objects
 
 You can exclude objects in two ways.  One is from the [server configuration using the Delete and Exclude command on the Include list](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Server-Device#managing-the-list) and the other is to select them here.
 
