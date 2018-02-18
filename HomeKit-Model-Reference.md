@@ -7,10 +7,27 @@ What follows is our definition of the [Services](#services) and [Characteristics
 ***
 ## Services
 
-**Index**: [ContactSensor](#contactsensor) | [Fanv2](#fanv2) | [GarageDoorOpener](#garagedooropener) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [Outlet](#outlet) | [Speaker](#speaker) | [Switch](#switch) | [Thermostat](#thermostat)
+**Index**: [BatteryService](#batteryservice) | [ContactSensor](#contactsensor) | [Fanv2](#fanv2) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [Outlet](#outlet) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [Thermostat](#thermostat)
 
 ***
 
+### BatteryService
+
+**Device**: Battery Service (Unsupported)
+
+**Required**: [BatteryLevel](#batterylevel) | [ChargingState](#chargingstate) | [StatusLowBattery](#statuslowbattery)
+
+**Optional**: [Name](#name)
+
+__Default Indigo Values__:
+
+* BatteryLevel: **batteryLevel** (all)
+* ChargingState: **TBD**
+* StatusLowBattery: **Calculated** (lowbattery)
+* Name: **TBD**
+
+
+***
 ### ContactSensor
 
 **Device**: Contact Sensor
@@ -70,6 +87,63 @@ __Default Indigo Values__:
 
 
 ***
+### HumiditySensor
+
+**Device**: Humidity Sensor
+
+**Required**: [CurrentRelativeHumidity](#currentrelativehumidity)
+
+**Optional**: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusTampered](#statustampered) | [Name](#name) | [StatusLowBattery](#statuslowbattery)
+
+__Default Indigo Values__:
+
+* CurrentRelativeHumidity: **sensorValue** (all) | **relativeHumidity** (Device.com.fogbert.indigoplugin.wunderground.wunderground) | **humidityInput1** (ThermostatDevice)
+* StatusActive: **TBD**
+* StatusFault: **TBD**
+* StatusTampered: **TBD**
+* Name: **TBD**
+* StatusLowBattery: **Calculated** (lowbattery)
+
+
+***
+### LeakSensor
+
+**Device**: Leak Sensor
+
+**Required**: [LeakDetected](#leakdetected)
+
+**Optional**: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusTampered](#statustampered) | [Name](#name) | [StatusLowBattery](#statuslowbattery)
+
+__Default Indigo Values__:
+
+* LeakDetected: **onState** (all)
+* StatusActive: **TBD**
+* StatusFault: **TBD**
+* StatusTampered: **TBD**
+* Name: **TBD**
+* StatusLowBattery: **Calculated** (lowbattery)
+
+
+***
+### LightSensor
+
+**Device**: Light Sensor
+
+**Required**: [CurrentAmbientLightLevel](#currentambientlightlevel)
+
+**Optional**: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusTampered](#statustampered) | [Name](#name) | [StatusLowBattery](#statuslowbattery)
+
+__Default Indigo Values__:
+
+* CurrentAmbientLightLevel: **sensorValue** (all)
+* StatusActive: **TBD**
+* StatusFault: **TBD**
+* StatusTampered: **TBD**
+* Name: **TBD**
+* StatusLowBattery: **Calculated** (lowbattery)
+
+
+***
 ### Lightbulb
 
 **Device**: Lightbulb
@@ -80,7 +154,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **status.disconnected** (Device.com.perceptiveautomation.indigoplugin.airfoilpro.speaker) | **fanIsOn** (ThermostatDevice)
+* On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **status.connected** (Device.com.perceptiveautomation.indigoplugin.airfoilpro.speaker) | **fanIsOn** (ThermostatDevice)
 * Hue: **TBD**
 * Saturation: **TBD**
 * ColorTemperature: **TBD**
@@ -107,7 +181,7 @@ __Default Indigo Values__:
 ***
 ### Microphone
 
-**Device**: Microphone
+**Device**: Microphone (Unsupported)
 
 **Required**: [Mute](#mute)
 
@@ -155,9 +229,28 @@ __Default Indigo Values__:
 
 
 ***
+### SmokeSensor
+
+**Device**: Smoke Sensor
+
+**Required**: [SmokeDetected](#smokedetected)
+
+**Optional**: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusTampered](#statustampered) | [Name](#name) | [StatusLowBattery](#statuslowbattery)
+
+__Default Indigo Values__:
+
+* SmokeDetected: **onState** (all)
+* StatusActive: **TBD**
+* StatusFault: **TBD**
+* StatusTampered: **TBD**
+* Name: **TBD**
+* StatusLowBattery: **Calculated** (lowbattery)
+
+
+***
 ### Speaker
 
-**Device**: Speaker
+**Device**: Speaker (Unsupported)
 
 **Required**: [Mute](#mute)
 
@@ -202,7 +295,7 @@ __Default Indigo Values__:
 
 ## Characteristics
 
-**Index**: [Active](#active) | [Brightness](#brightness) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentTemperature](#currenttemperature) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [Hue](#hue) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [On](#on) | [OutletInUse](#outletinuse) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [Volume](#volume)
+**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentTemperature](#currenttemperature) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [Hue](#hue) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [On](#on) | [OutletInUse](#outletinuse) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [Volume](#volume)
 
 ***
 
@@ -217,11 +310,32 @@ __Default Indigo Values__:
 
 
 ***
+### BatteryLevel
+
+	value = 0
+	maxValue = 100
+	minValue = 0
+	readonly = True
+	notify = True
+
+
+***
 ### Brightness
 
 	value = 0
 	maxValue = 100
 	minValue = 0
+	readonly = False
+	notify = True
+
+
+***
+### ChargingState
+
+	value = 0
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1, 2] ([not charging, charging, not chargable])
 	readonly = False
 	notify = True
 
@@ -254,6 +368,16 @@ __Default Indigo Values__:
 	maxValue = 35
 	minValue = 10
 	readonly = False
+	notify = True
+
+
+***
+### CurrentAmbientLightLevel
+
+	value = 0.0
+	maxValue = 100
+	minValue = 0.0001
+	readonly = True
 	notify = True
 
 
@@ -326,6 +450,17 @@ __Default Indigo Values__:
 	value = 0.0
 	maxValue = 360
 	minValue = 0
+	readonly = False
+	notify = True
+
+
+***
+### LeakDetected
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([leak not detected, leak detected])
 	readonly = False
 	notify = True
 
@@ -443,6 +578,17 @@ __Default Indigo Values__:
 	value = 0.0
 	maxValue = 100
 	minValue = 0
+	readonly = False
+	notify = True
+
+
+***
+### SmokeDetected
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([smoke not detected, smoke detected])
 	readonly = False
 	notify = True
 
