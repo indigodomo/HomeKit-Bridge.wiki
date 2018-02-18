@@ -26,6 +26,16 @@ This is a safety precaution to let you know that you have permanently hidden obj
 
 ***
 
+### Why do some of my servers have a status of "Blind Stop"?
+
+When you shut down Indigo there is a time limit until Indigo forcibly kills the plugin and if you have more than one or two servers then when you restart **HomeKit Bridge** or disable it then it could take longer than Indigo likes to shut everything down cleanly.  Instead the plugin will issue a "Blind Stop" to all servers, which is to say that we are telling them to shut down but are not waiting around to see if it was successful (99.9% of the time it is).
+
+If you _disable_ the plugin then you may see the "Blind Stop" status because the plugin never restarted and thus never changed the status to "Running" again.  If you _restart_ the plugin and see that then it's possible that you started up faster than the plugin could shut down the servers, in which case you can simply turn them on or off and they will resume their proper status.
+
+When you restart your plugin one of the first things it will do is check the running status of your servers, so in the vast majority of instances you should never see this status.
+
+***
+
 ### Why do some of the HomeKit device types have (unsupported) after them in the server configuration?
 
 All of the devices in **HomeKit Bridge** have been added from the [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/gen/HomeKitTypes.js#L1291) repository, which is the primary device library for [Homebridge](https://github.com/nfarina/homebridge) (which is what the integration to HomeKit is based upon).  To that end, these are devices that have been farmed from the Apple API as valid devices but Apple may not yet have implemented them all in HomeKit.  They have been added to the plugin because the hope is that in the future they _will_ be implemented in HomeKit and when they are then **HomeKit Bridge** is ready to use them.
