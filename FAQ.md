@@ -1,5 +1,19 @@
 # Frequently Asked Questions
 
+### How long will this be in active development before a stable release?
+
+The current plan is to have a full release of this by May, but plans can change when we are talking about free software development!  If we follow the present roadmap then the current plan is:
+
+* **COMPLETED**: February 9, 2018: 1st closed BETA, limited devices
+* **IN PROGRESS**: February 10-22, 2018: Additional bug fix closed BETA releases
+* February 23, 2018: Full closed BETA, additional devices and bug fixes and enhancements
+* March 9, 2018: Public BETA, additional devices, device editing ability
+* March 23, 2018: Public BETA, additional devices, bug fixes, user requested enhancements
+* April 6, 2018: Release Candidate
+* May 4, 2018: Version 1.0.0
+
+***
+
 ### Can I run this at the same time as Homebridge Buddy and/or Homebridge-Indigo?
 
 Yes.  This program has been designed to run alongside either or both of these previous forays into HomeKit so that you can easily and gently migrate your current HomeKit integration to HomeKit Bridge and away from the previous generations.  To that end, you can use Wrappers and Aliases from HBB as devices for HomeKit bridge.
@@ -65,20 +79,6 @@ In the vast majority of the cases you can simply rely on the console log that In
 You should never really have to manage Homebridge on your own, but if there is a scenario that you think you need to remove the server folder or otherwise play with the configuration you will find it in this location (replace the version with your version of Indigo):
 
      /Library/Application Support/Perceptive Automation/Indigo 7/Preferences/Plugins/com.eps.indigoplugin.homekit-bridge
-
-***
-
-### How long will this be in active development before a stable release?
-
-The current plan is to have a full release of this by May, but plans can change when we are talking about free software development!  If we follow the present roadmap then the current plan is:
-
-* February 9, 2018: 1st closed BETA, limited devices
-* February 10-22, 2018: Additional bug fix closed BETA releases
-* February 23, 2018: Full closed BETA, additional devices and bug fixes and enhancements
-* March 9, 2018: Public BETA, additional devices, device editing ability
-* March 23, 2018: Public BETA, additional devices, bug fixes, user requested enhancements
-* April 6, 2018: Release Candidate
-* May 4, 2018: Version 1.0.0
 
 ***
 
