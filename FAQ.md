@@ -56,7 +56,7 @@ Battery level is only supported in a handful of devices at the moment in HomeKit
 
 In the vast majority of the cases you can simply rely on the console log that Indigo provides for you already (in Indigo go to Window -> Event Log to see it) but the plugin actually logs considerably more to the log files, you won't see these messages unless you turn on debug or thread debug logging via the plugin preferences.  However, if you want to see **every** log item without turning on debug logging you can view them in the standard Indigo log folder (replace the version with your version of Indigo):
 
-     Indigo 7/logs/com.eps.indigoplugin.homekit-bridge
+     /Library/Application Support/Perceptive Automation/Indigo 7/logs/com.eps.indigoplugin.homekit-bridge
 
 ***
 
