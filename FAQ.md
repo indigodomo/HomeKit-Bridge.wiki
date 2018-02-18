@@ -26,6 +26,14 @@ This is a safety precaution to let you know that you have permanently hidden obj
 
 ***
 
+### Why do some of the HomeKit device types have (unsupported) after them in the server configuration?
+
+All of the devices in **HomeKit Bridge** have been added from the [HAP-NodeJS](https://github.com/KhaosT/HAP-NodeJS/blob/master/lib/gen/HomeKitTypes.js#L1291) repository, which is the primary device library for [Homebridge](https://github.com/nfarina/homebridge) (which is what the integration to HomeKit is based upon).  To that end, these are devices that have been farmed from the Apple API as valid devices but Apple may not yet have implemented them all in HomeKit.  They have been added to the plugin because the hope is that in the future they _will_ be implemented in HomeKit and when they are then **HomeKit Bridge** is ready to use them.
+
+You can use these devices at any point, HomeKit will simply add "Not Supported" on the icon.  You can leave them on your server in perpetuity as well, and when you install a release that supports that device type they will light up and work.  There is no harm in having these in HomeKit for now.
+
+***
+
 ### My HomeKit device 'X' doesn't show the battery percentage even though the plugin says it should, what's wrong?
 
 In most cases in HomeKit you don't get a battery **level**, you get a **low battery warning**, and that is dependent on the [plugin prefs for the battery](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Plugin-Preferences#low-battery-warning-) % you set the plugin threshold for (default is 20%). So because if you are at 80% battery you have not tripped the low battery warning. Set your prefs to 90% or something and you'll see an exclamation mark on the icon and you'll get the low battery warning in the details. 
