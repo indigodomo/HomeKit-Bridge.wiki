@@ -7,7 +7,7 @@ What follows is our definition of the [Services](#services) and [Characteristics
 ***
 ## Services
 
-**Index**: [BatteryService](#batteryservice) | [ContactSensor](#contactsensor) | [Fanv2](#fanv2) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [Outlet](#outlet) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [Thermostat](#thermostat)
+**Index**: [BatteryService](#batteryservice) | [ContactSensor](#contactsensor) | [Fanv2](#fanv2) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [Outlet](#outlet) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat)
 
 ***
 
@@ -278,16 +278,43 @@ __Default Indigo Values__:
 
 
 ***
+### TemperatureSensor
+
+**Device**: Temperature Sensor
+
+**Required**: [CurrentTemperature](#currenttemperature)
+
+**Optional**: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusTampered](#statustampered) | [Name](#name) | [StatusLowBattery](#statuslowbattery)
+
+__Default Indigo Values__:
+
+* CurrentTemperature: **sensorValue** (SensorDevice) | **Calculated** (wuTemperature) | **Calculated** (thermTemperature) | **Calculated** (wsTemperature)
+* StatusActive: **TBD**
+* StatusFault: **TBD**
+* StatusTampered: **TBD**
+* Name: **TBD**
+* StatusLowBattery: **Calculated** (lowbattery)
+
+
+***
 ### Thermostat
 
 **Device**: Thermostat
 
-**Required**: 
+**Required**: [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [TargetTemperature](#targettemperature) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [CurrentTemperature](#currenttemperature) | [TargetHeatingCoolingState](#targetheatingcoolingstate)
 
-**Optional**: None
+**Optional**: [TargetRelativeHumidity](#targetrelativehumidity) | [Name](#name) | [CurrentRelativeHumidity](#currentrelativehumidity)
 
 __Default Indigo Values__:
 
+* CurrentHeatingCoolingState: **Calculated** (thermHVACMode)
+* TargetTemperature: **Calculated** (thermTemperatureSetPoint)
+* TemperatureDisplayUnits: **Calculated** (serverCorFSetting)
+* CurrentTemperature: **Calculated** (thermTemperature)
+* TargetHeatingCoolingState: **Calculated** (thermHVACMode)
+* TargetRelativeHumidity: **TBD**
+* Name: **TBD**
+* CurrentRelativeHumidity: **humidityInput1** (ThermostatDevice)
 
 
 ***
