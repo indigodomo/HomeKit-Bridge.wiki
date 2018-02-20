@@ -5,6 +5,7 @@ In addition to the functions that the server provides, there are also additional
 **Index**:
 * [Move Items Between Servers](#move-items-between-servers)
 * [Managing Excluded Objects](#managing-your-excluded-objects)
+* [Advanced Plugin Actions: Migrate From Homebridge Buddy](#migrate-from-homebridge-buddy)
 
 ***
 
@@ -40,3 +41,48 @@ Start by selecting the object type you wish to exclude and the list below it wil
 ### Including Previously Excluded Objects
 
 Using standard Mac list controls select as many objects as you want and click Include These Items to have them appear in **HomeKit Bridge** dialogs again.  You can use the sort dropdown to change if you want to see them by their Indigo name or by their Indigo type first and then their Indigo name.
+
+***
+
+## Advanced Plugin Actions
+
+### Migrate From Homebridge Buddy
+
+This **Plugin Action** allows for a simple one-click migration for users of Homebridge Buddy.  This will read in all devices you have configured directly on the server as well as any Wrapper or Alias devices that are attached to the server and create a **HomeKit Bridge** server with all of the same devices defined as the same alias names and same device types.
+
+This action will run automatically when you start **HomeKit Bridge** the first time if you do not have any **HomeKit Bridge** servers and have Homebridge Buddy servers in your Indigo.
+
+This will always create a folder called **HomeKit Bridge** in Indigo and any servers created using this migration method will appear there.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/adv-plugin-actions-hbb-migration-beta.png)
+
+Once the migration has completed feel free to edit the server to change device types or alias names on the migrated items.
+
+	   HomeKit Bridge                  Migrating from Homebridge Buddy to HomeKit Bridge, this will not migrate custom or guest servers...
+	   HomeKit Bridge                     Migrating 'Homebridge Server'...
+	   HomeKit Bridge                        adding 'Family Room Thermostat' as a lightbulb
+	   HomeKit Bridge                        adding 'Rec Room' as a lightbulb
+	   HomeKit Bridge                        adding 'Staircase Light' as a switch
+	   HomeKit Bridge                        adding 'Greatroom Fibaro Temp' as a lightbulb
+	   HomeKit Bridge                        adding 'Office Floor Lamp' as a lightbulb
+	   HomeKit Bridge                        adding 'Cynical Cache Plugin' as a switch
+	   HomeKit Bridge                        adding 'Armoir' as a lightbulb
+	   HomeKit Bridge                        adding 'Back Curtains' as a window covering
+	   HomeKit Bridge                        adding 'Bar' as a lightbulb
+	   HomeKit Bridge                        adding 'Basement Echo' as a lightbulb
+	   HomeKit Bridge                        adding 'Bathroom Fan' as a switch
+	   HomeKit Bridge                        adding 'Bedroom Curtains' as a window covering
+	   HomeKit Bridge                        adding 'Bedroom Deck' as a lightbulb
+	   HomeKit Bridge                        adding 'Bedroom Entry' as a lightbulb
+	   HomeKit Bridge                        adding 'Ceiling' as a switch
+	   HomeKit Bridge                        adding 'Ceiling Fan' as a lightbulb
+	   HomeKit Bridge                        adding 'Christmas' as a switch
+	   HomeKit Bridge                        adding 'Couch' as a lightbulb
+	   HomeKit Bridge                        adding 'Couch Floor' as a lightbulb
+	   HomeKit Bridge                        adding 'Couch Table' as a lightbulb
+	   HomeKit Bridge                        adding 'Curtains' as a window covering
+	   HomeKit Bridge                        adding 'Desk' as a switch
+	   
+	   ...
+	   
+	   HomeKit Bridge                  Homebridge Buddy migration has completed, you will find any servers that were created in a folder called 'HomeKit Bridge' in your devices.
