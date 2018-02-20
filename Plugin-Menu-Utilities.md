@@ -1,0 +1,38 @@
+# Plugin Menu Utilities
+
+In addition to the functions that the server provides, there are also additional functions available to you on the plugin menu that help you to manage your **HomeKit Bridge** plugin.
+
+**Index**:
+* Move Items Between Servers
+* Managing Excluded Objects
+
+## Move Items Between Servers
+
+Because you can run multiple servers you may find yourself needing to move an object between two servers and this utility helps you do that easily without the need for you to recreate your object on the new server and delete it from the old one.
+
+The use of this function is fairly self explanatory, you select a source and destination server and the list of items on the source are presented so you can select which objects you wish to move, then click Execute when done.
+
+If the destination server already references the object you want to move then it will be noted on the list as being _Unmovable_ and it will remain on the source server.  If the destination server already has an object with the same name as an object you are moving then the list will note _Will Rename_ and that object will have **Copy** (or Copy 2, Copy 3, etc) added to the end of its name to differentiate it from the other device(s) bearing that name.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/menu-move-items-between-servers-beta.png)
+
+***
+
+
+## Managing Your Excluded Objects
+
+If you have a large Indigo device library or a lot of devices that you just never want to use with HomeKit then this feature allows you to tag any of your devices or action groups as excluded so they never show up in any **HomeKit Bridge** dialog for sending to HomeKit.  Likewise you can use this feature to show objects that you have previously excluded.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/menu-manage-hidden-objects-beta.png)
+
+### Excluding Objects
+
+You can exclude objects in two ways.  One is from the [server configuration using the Delete and Exclude command on the Include list](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Server-Device#managing-the-list) and the other is to select them here.
+
+Start by selecting the object type you wish to exclude and the list below it will show you the objects that are not yet excluded.  Using standard Mac list controls you can select as many items on the list that you want to exclude and then click Hide These Items.  You will now see your excluded items below.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/manage-hidden-objects-screen-beta.png)
+
+### Including Previously Excluded Objects
+
+Using standard Mac list controls select as many objects as you want and click Include These Items to have them appear in **HomeKit Bridge** dialogs again.  You can use the sort dropdown to change if you want to see them by their Indigo name or by their Indigo type first and then their Indigo name.
