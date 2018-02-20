@@ -125,3 +125,11 @@ Once the migration has completed feel free to edit the server to change device t
 	...
 	   
 	HomeKit Bridge                  Homebridge Buddy migration has completed, you will find any servers that were created in a folder called 'HomeKit Bridge' in your devices.
+
+You'll notice some devices may have a suffix in parenthesis, this indicates that it's type was determined by something other than the original configuration:
+* _assumed_: No type was specified and the plugin couldn't determine the type but it supports being this type
+* _autodetected_: No type was specified and the plugin determined that the HomeKit type should be this
+
+You will also see an additional statement below any devices that normally may detect as a particular HomeKit type but that HomeKit type is not yet fully implemented in HomeKit or Homebridge:
+
+     normally 'Kitchen Echo Dot' would be a Speaker but that is not yet supported
