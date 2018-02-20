@@ -6,6 +6,8 @@ In addition to the functions that the server provides, there are also additional
 * [Move Items Between Servers](#move-items-between-servers)
 * [Managing Excluded Objects](#managing-your-excluded-objects)
 
+***
+
 ## Move Items Between Servers
 
 Because you can run multiple servers you may find yourself needing to move an object between two servers and this utility helps you do that easily without the need for you to recreate your object on the new server and delete it from the old one.
