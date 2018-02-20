@@ -88,6 +88,12 @@ This can happen if something went wrong when you tried to add your Homebridge se
 
 ***
 
+### What is the difference between a motion sensor and an occupancy sensor?
+
+A motion sensor detects motion while an occupancy sensor can detect multiple states of attributes such as motion, sound, temperature and infrared.  The key difference is that motion tells you when something moved but an occupancy sensor can tell you if whatever moved is still in the proximity of the sensor, even if it is still.
+
+***
+
 ### Why does the CPU spike randomly?
 
 First off, let's define "spike".  It's unlikely that your CPU hits much more than 0.6% of CPU (0.3% actual on a dual CPU system), so in the grand scheme of things it's probably not too bad.  But it's a spike nonetheless.  Think about what **HomeKit Bridge** is doing: listening for anything from HomeKit and then updating Indigo and also listening for anything from Indigo, then checking if that action is tied to an object that is being sent to HomeKit and THEN if all that is true send an update to HomeKit.  That can take a bit of CPU to get there.
