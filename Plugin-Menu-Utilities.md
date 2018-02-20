@@ -10,11 +10,13 @@ In addition to the functions that the server provides, there are also additional
 
 Because you can run multiple servers you may find yourself needing to move an object between two servers and this utility helps you do that easily without the need for you to recreate your object on the new server and delete it from the old one.
 
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/menu-move-items-between-servers-beta.png)
+
 The use of this function is fairly self explanatory, you select a source and destination server and the list of items on the source are presented so you can select which objects you wish to move, then click Execute when done.
 
 If the destination server already references the object you want to move then it will be noted on the list as being _Unmovable_ and it will remain on the source server.  If the destination server already has an object with the same name as an object you are moving then the list will note _Will Rename_ and that object will have **Copy** (or Copy 2, Copy 3, etc) added to the end of its name to differentiate it from the other device(s) bearing that name.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/menu-move-items-between-servers-beta.png)
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/menu-move-items-between-servers-screen-beta.png)
 
 ***
 
