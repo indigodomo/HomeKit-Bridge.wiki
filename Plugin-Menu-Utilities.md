@@ -3,8 +3,8 @@
 In addition to the functions that the server provides, there are also additional functions available to you on the plugin menu that help you to manage your **HomeKit Bridge** plugin.
 
 **Index**:
-* Move Items Between Servers
-* Managing Excluded Objects
+* [Move Items Between Servers](#move-items-between-servers)
+* [Managing Excluded Objects](#managing-your-excluded-objects)
 
 ## Move Items Between Servers
 
