@@ -18,6 +18,8 @@ The current plan is to have a full release of this by May, but plans can change 
 
 Yes.  This program has been designed to run alongside either or both of these previous forays into HomeKit so that you can easily and gently migrate your current HomeKit integration to HomeKit Bridge and away from the previous generations.  To that end, you can use Wrappers and Aliases from HBB as devices for HomeKit bridge.
 
+It should also be noted that you can [Automatically Migrate From Homebridge Buddy and Homebridge-Indigo to **HomeKit Bridge**](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Plugin-Menu-Utilities#advanced-plugin-actions).
+
 ***
 
 ### What will be replacing Wrappers and Aliases from Homebridge Buddy?
