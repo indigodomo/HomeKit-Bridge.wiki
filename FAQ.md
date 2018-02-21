@@ -47,9 +47,9 @@ The current roadmap has a plan to ***investigate*** the possibility of adding mo
 
 ***
 
-### Why Do I Get a "HIDDEN ITEMS WARNING" when I start **HomeKit Bridge**?
+### Why Do I Get a "EXCLUDED ITEMS WARNING" when I start **HomeKit Bridge**?
 
-This is a safety precaution to let you know that you have permanently hidden objects in **HomeKit Bridge** that will never be shown on any device or action group list again until unhidden.  You get this message each time you start the plugin so that you don't forget that one time you are looking for device and cannot find it on your list that it's in your hidden items.  You can [manage your hidden items in the plugin menu](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Excluded-Objects).
+This is a safety precaution to let you know that you have permanently excluded objects in **HomeKit Bridge** that will never be shown on any device or action group list again until included again.  You get this message each time you start the plugin so that you don't forget that one time you are looking for device and cannot find it on your list that it's in your excluded items.  You can [manage your hidden items in the plugin menu](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Plugin-Menu-Utilities#managing-your-excluded-objects).
 
 ***
 
