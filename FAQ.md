@@ -5,7 +5,7 @@
 The current plan is to have a full release of this by May, but plans can change when we are talking about free software development!  If we follow the present roadmap then the current plan is:
 
 * **COMPLETED**: February 9, 2018: 1st closed BETA, limited devices
-* **IN PROGRESS**: February 10-22, 2018: Additional bug fix closed BETA releases
+* **FINAL STAGES**: February 10-22, 2018: Additional bug fix closed BETA releases
 * February 23, 2018: Full closed BETA, additional devices and bug fixes and enhancements
 * March 9, 2018: Public BETA, additional devices, device editing ability
 * March 23, 2018: Public BETA, additional devices, bug fixes, user requested enhancements
