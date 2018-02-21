@@ -28,6 +28,16 @@ Eventually [Device Extensions](http://www.indigodomo.com/pluginstore/126/) will 
 
 ***
 
+### I've added my servers and they show as running but no accessories show up in HomeKit.  What gives?
+
+First off, **slow down and don't panic!**  HomeKit is not instantaneous in it's detection of accessories and it may take a moment before they show up.  Go grab a drink and come back in a moment to see if they show up now.
+
+If you recently added and then deleted an accessory in HomeKit then it may just be in limbo, again give it a few minutes to catch up.
+
+If it's still not there then try changing the username by one character and restarting the server, sometimes this is all it takes to prime the pump and get the server to be seen by HomeKit.  Worst case scenario is that you may have to create a new server and see if **that** comes up and if it does then you can [transfer the devices from the non working server to the working server](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Plugin-Menu-Utilities#move-items-between-servers).
+
+***
+
 ### Can I customize the way that Indigo devices get mapped to HomeKit devices?
 
 In the early development of this plugin you will only be able to use what has been defaulted in the plugin.  This is to say that you can specify that your Light Bulb is a Lock but if it doesn't have the proper Indigo lock states then don't expect it to work.  
