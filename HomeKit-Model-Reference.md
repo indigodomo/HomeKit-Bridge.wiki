@@ -7,7 +7,7 @@ What follows is our definition of the [Services](#services) and [Characteristics
 ***
 ## Services
 
-**Index**: [BatteryService](#batteryservice) | [ContactSensor](#contactsensor) | [Fanv2](#fanv2) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [Outlet](#outlet) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat)
+**Index**: [BatteryService](#batteryservice) | [ContactSensor](#contactsensor) | [Door](#door) | [Fanv2](#fanv2) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [OccupancySensor](#occupancysensor) | [Outlet](#outlet) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat) | [Window](#window) | [WindowCovering](#windowcovering)
 
 ***
 
@@ -44,6 +44,25 @@ __Default Indigo Values__:
 * StatusTampered: **TBD**
 * Name: **TBD**
 * StatusLowBattery: **Calculated** (lowbattery)
+
+
+***
+### Door
+
+**Device**: Door
+
+**Required**: [CurrentPosition](#currentposition) | [TargetPosition](#targetposition) | [PositionState](#positionstate)
+
+**Optional**: [HoldPosition](#holdposition) | [ObstructionDetected](#obstructiondetected) | [Name](#name)
+
+__Default Indigo Values__:
+
+* CurrentPosition: **brightness** (all)
+* TargetPosition: **brightness** (all)
+* PositionState: **TBD**
+* HoldPosition: **TBD**
+* ObstructionDetected: **TBD**
+* Name: **TBD**
 
 
 ***
@@ -214,6 +233,25 @@ __Default Indigo Values__:
 
 
 ***
+### OccupancySensor
+
+**Device**: Occupancy Sensor
+
+**Required**: [OccupancyDetected](#occupancydetected)
+
+**Optional**: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusTampered](#statustampered) | [Name](#name) | [StatusLowBattery](#statuslowbattery)
+
+__Default Indigo Values__:
+
+* OccupancyDetected: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* StatusActive: **TBD**
+* StatusFault: **TBD**
+* StatusTampered: **TBD**
+* Name: **TBD**
+* StatusLowBattery: **Calculated** (lowbattery)
+
+
+***
 ### Outlet
 
 **Device**: Outlet
@@ -318,11 +356,53 @@ __Default Indigo Values__:
 
 
 ***
+### Window
+
+**Device**: Window
+
+**Required**: [CurrentPosition](#currentposition) | [TargetPosition](#targetposition) | [PositionState](#positionstate)
+
+**Optional**: [HoldPosition](#holdposition) | [ObstructionDetected](#obstructiondetected) | [Name](#name)
+
+__Default Indigo Values__:
+
+* CurrentPosition: **brightness** (all)
+* TargetPosition: **brightness** (all)
+* PositionState: **TBD**
+* HoldPosition: **TBD**
+* ObstructionDetected: **TBD**
+* Name: **TBD**
+
+
+***
+### WindowCovering
+
+**Device**: Window Covering
+
+**Required**: [CurrentPosition](#currentposition) | [TargetPosition](#targetposition) | [PositionState](#positionstate)
+
+**Optional**: [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [ObstructionDetected](#obstructiondetected) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [HoldPosition](#holdposition) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [Name](#name)
+
+__Default Indigo Values__:
+
+* CurrentPosition: **brightness** (all)
+* TargetPosition: **brightness** (all)
+* PositionState: **TBD**
+* CurrentHorizontalTiltAngle: **TBD**
+* CurrentVerticalTiltAngle: **TBD**
+* ObstructionDetected: **TBD**
+* TargetHorizontalTiltAngle: **TBD**
+* HoldPosition: **TBD**
+* TargetVerticalTiltAngle: **TBD**
+* Name: **TBD**
+
+
+***
 
 
 ## Characteristics
 
-**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentTemperature](#currenttemperature) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [Hue](#hue) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [On](#on) | [OutletInUse](#outletinuse) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [Volume](#volume)
+**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentPosition](#currentposition) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentTemperature](#currenttemperature) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [HoldPosition](#holdposition) | [Hue](#hue) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [OccupancyDetected](#occupancydetected) | [On](#on) | [OutletInUse](#outletinuse) | [PositionState](#positionstate) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [TargetPosition](#targetposition) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [Volume](#volume)
 
 ***
 
@@ -442,6 +522,26 @@ __Default Indigo Values__:
 
 
 ***
+### CurrentHorizontalTiltAngle
+
+	value = 0
+	maxValue = 90
+	minValue = -90
+	readonly = True
+	notify = True
+
+
+***
+### CurrentPosition
+
+	value = 0
+	maxValue = 100
+	minValue = 0
+	readonly = True
+	notify = True
+
+
+***
 ### CurrentRelativeHumidity
 
 	value = 0.0
@@ -455,8 +555,18 @@ __Default Indigo Values__:
 ### CurrentTemperature
 
 	value = 0.0
-	maxValue = 100
-	minValue = 0
+	maxValue = 1000
+	minValue = -1000
+	readonly = True
+	notify = True
+
+
+***
+### CurrentVerticalTiltAngle
+
+	value = 0
+	maxValue = 90
+	minValue = -90
 	readonly = True
 	notify = True
 
@@ -469,6 +579,15 @@ __Default Indigo Values__:
 	minValue = 0
 	readonly = False
 	notify = True
+
+
+***
+### HoldPosition
+
+	value = True
+	validValues = [True, False]
+	readonly = True
+	notify = False
 
 
 ***
@@ -561,6 +680,15 @@ __Default Indigo Values__:
 
 
 ***
+### OccupancyDetected
+
+	value = False
+	validValues = [True, False]
+	readonly = True
+	notify = False
+
+
+***
 ### On
 
 	value = False
@@ -574,6 +702,17 @@ __Default Indigo Values__:
 
 	value = False
 	validValues = [True, False]
+	readonly = True
+	notify = True
+
+
+***
+### PositionState
+
+	value = 2
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1, 2] ([decreasing, increasing, stopped])
 	readonly = True
 	notify = True
 
@@ -707,6 +846,26 @@ __Default Indigo Values__:
 
 
 ***
+### TargetHorizontalTiltAngle
+
+	value = 0
+	maxValue = 90
+	minValue = -90
+	readonly = False
+	notify = True
+
+
+***
+### TargetPosition
+
+	value = 0
+	maxValue = 100
+	minValue = 0
+	readonly = True
+	notify = True
+
+
+***
 ### TargetRelativeHumidity
 
 	value = 0.0
@@ -720,8 +879,18 @@ __Default Indigo Values__:
 ### TargetTemperature
 
 	value = 0.0
-	maxValue = 35
-	minValue = 10
+	maxValue = 100
+	minValue = -100
+	readonly = False
+	notify = True
+
+
+***
+### TargetVerticalTiltAngle
+
+	value = 0
+	maxValue = 90
+	minValue = -90
 	readonly = False
 	notify = True
 
