@@ -54,6 +54,8 @@ This action will run automatically when you start **HomeKit Bridge** the first t
 
 This will always create a folder called **HomeKit Bridge** in Indigo and any servers created using this migration method will appear there.
 
+_It should be noted that Homebridge Buddy Alias devices will not migrate since their function is negated by this plugin.  The alias devices will appear in the plugin just as they did in Homebridge Buddy except the plugin will reference the native device rather than the alias.  Once migrated you can remove your alias devices safely._
+
 ![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/adv-plugin-actions-hbb-migration-beta.png)
 
 Once the migration has completed feel free to edit the server to change device types or alias names on the migrated items.
