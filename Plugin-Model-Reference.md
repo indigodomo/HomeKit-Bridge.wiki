@@ -4,6 +4,21 @@ This is not for the feint of heart and very much still under construction.  The 
 
 ## Special Functions
 
+### special_onStateToFullBrightness
+
+Characteristic: **Any 0 to 100 characteristics**
+
+Property: 
+* **onState** attribute (only if present and not None)
+
+References: 
+* **onState** 
+
+Value: 
+* Returns **0** if **onState** is False and **100** if **onState** is True
+
+***
+
 ### special_lowbattery
 
 Characteristic: **StatusLowBattery**
