@@ -38,7 +38,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* ContactSensorState: **binaryOutput1** (MultiIODevice) | **Calculated** (invertedOnState) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* ContactSensorState: **Calculated** (invertedOnState) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **convertedBoolean** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -57,8 +57,8 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CurrentPosition: **brightness** (all)
-* TargetPosition: **brightness** (all)
+* CurrentPosition: **brightness** (all) | **Calculated** (onStateToFullBrightness)
+* TargetPosition: **brightness** (all) | **Calculated** (onStateToFullBrightness)
 * PositionState: **TBD**
 * HoldPosition: **TBD**
 * ObstructionDetected: **TBD**
@@ -366,8 +366,8 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CurrentPosition: **brightness** (all)
-* TargetPosition: **brightness** (all)
+* CurrentPosition: **brightness** (all) | **Calculated** (onStateToFullBrightness)
+* TargetPosition: **brightness** (all) | **Calculated** (onStateToFullBrightness)
 * PositionState: **TBD**
 * HoldPosition: **TBD**
 * ObstructionDetected: **TBD**
@@ -385,8 +385,8 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CurrentPosition: **brightness** (all)
-* TargetPosition: **brightness** (all)
+* CurrentPosition: **brightness** (all) | **Calculated** (onStateToFullBrightness)
+* TargetPosition: **brightness** (all) | **Calculated** (onStateToFullBrightness)
 * PositionState: **TBD**
 * CurrentHorizontalTiltAngle: **TBD**
 * CurrentVerticalTiltAngle: **TBD**
@@ -861,7 +861,7 @@ __Default Indigo Values__:
 	value = 0
 	maxValue = 100
 	minValue = 0
-	readonly = True
+	readonly = False
 	notify = True
 
 
