@@ -81,6 +81,8 @@ While this method gives you the most flexibility and control of your HomeKit dev
 
 When you select the checkbox **Only show objects that are not being sent to HomeKit** you are telling the plugin to hide _any_ object that has been added to _any_ **HomeKit Bridge** server, thus allowing you to only see objects that have yet to be sent to HomeKit.  If you have used a device on _this_ server it will also be automatically hidden as you cannot send the same object twice to HomeKit on the same sever (but you can send the same device across multiple servers).
 
+You may see a suffix on some of the HomeKit device types, these indicate that the device may not be 100% supported.  _Unsupported_ indicates that the HomeKit model defines this device but if you add it then it will appear in Apple's Home app as "Unsupported" and may not appear in other apps at all, while _3rd Party Only_ means that Apples Home app does not support it but it works in other apps such as the non-Apple version of Home and Elgato Eve.
+
 **_Note_** _If your HomeKit device type has "**(Plugin API Restricted)**" that means that the device is part of a plugin that has implemented the Indigo Voice API system and that it only allows you to use one of the listed types for your device.  You will be unable to select any device that the plugin developer has not specified because their device may require certain behaviors that would be unsupported under other device types.  This is **not** a restriction of **HomeKit Bridge**_.
 
 ![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-1-beta.png)
