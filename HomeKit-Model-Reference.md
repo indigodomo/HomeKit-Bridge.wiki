@@ -7,7 +7,7 @@ What follows is our definition of the [Services](#services) and [Characteristics
 ***
 ## Services
 
-**Index**: [BatteryService](#batteryservice) | [ContactSensor](#contactsensor) | [Door](#door) | [Fanv2](#fanv2) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [OccupancySensor](#occupancysensor) | [Outlet](#outlet) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat) | [Window](#window) | [WindowCovering](#windowcovering)
+**Index**: [BatteryService](#batteryservice) | [CarbonDioxideSensor](#carbondioxidesensor) | [ContactSensor](#contactsensor) | [Door](#door) | [Fanv2](#fanv2) | [FilterMaintenance](#filtermaintenance) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [OccupancySensor](#occupancysensor) | [Outlet](#outlet) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat) | [Window](#window) | [WindowCovering](#windowcovering)
 
 ***
 
@@ -25,6 +25,27 @@ __Default Indigo Values__:
 * ChargingState: **TBD**
 * StatusLowBattery: **Calculated** (lowbattery)
 * Name: **TBD**
+
+
+***
+### CarbonDioxideSensor
+
+**Device**: Carbon Dioxide (CO2) Sensor
+
+**Required**: [CarbonDioxideDetected](#carbondioxidedetected)
+
+**Optional**: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [Name](#name) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [CarbonDioxideLevel](#carbondioxidelevel) | [CarbonDioxidePeakLevel](#carbondioxidepeaklevel)
+
+__Default Indigo Values__:
+
+* CarbonDioxideDetected: **onState** (all)
+* StatusActive: **TBD**
+* StatusFault: **TBD**
+* Name: **TBD**
+* StatusLowBattery: **Calculated** (lowbattery)
+* StatusTampered: **TBD**
+* CarbonDioxideLevel: **sensorValue** (SensorDevice) | **brightness** (DimmerDevice)
+* CarbonDioxidePeakLevel: **TBD**
 
 
 ***
@@ -84,6 +105,22 @@ __Default Indigo Values__:
 * CurrentFanState: **TBD**
 * SwingMode: **TBD**
 * TargetFanState: **TBD**
+
+
+***
+### FilterMaintenance
+
+**Device**: Filter Maintenance (Unsupported)
+
+**Required**: [FilterChangeIndication](#filterchangeindication)
+
+**Optional**: [ResetFilterIndication](#resetfilterindication) | [FilterLifeLevel](#filterlifelevel)
+
+__Default Indigo Values__:
+
+* FilterChangeIndication: **onState** (all)
+* ResetFilterIndication: **Calculated** (deReplaceFilter)
+* FilterLifeLevel: **brightness** (all) | **sensorValue** (SensorDevice)
 
 
 ***
@@ -402,7 +439,7 @@ __Default Indigo Values__:
 
 ## Characteristics
 
-**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentPosition](#currentposition) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentTemperature](#currenttemperature) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [HoldPosition](#holdposition) | [Hue](#hue) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [OccupancyDetected](#occupancydetected) | [On](#on) | [OutletInUse](#outletinuse) | [PositionState](#positionstate) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [TargetPosition](#targetposition) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [Volume](#volume)
+**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [CarbonDioxideDetected](#carbondioxidedetected) | [CarbonDioxideLevel](#carbondioxidelevel) | [CarbonDioxidePeakLevel](#carbondioxidepeaklevel) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentPosition](#currentposition) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentTemperature](#currenttemperature) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [FilterChangeIndication](#filterchangeindication) | [FilterLifeLevel](#filterlifelevel) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [HoldPosition](#holdposition) | [Hue](#hue) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [OccupancyDetected](#occupancydetected) | [On](#on) | [OutletInUse](#outletinuse) | [PositionState](#positionstate) | [ResetFilterIndication](#resetfilterindication) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [TargetPosition](#targetposition) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [Volume](#volume)
 
 ***
 
@@ -431,6 +468,37 @@ __Default Indigo Values__:
 
 	value = 0
 	maxValue = 100
+	minValue = 0
+	readonly = False
+	notify = True
+
+
+***
+### CarbonDioxideDetected
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([levels normal, levels abnormal])
+	readonly = True
+	notify = True
+
+
+***
+### CarbonDioxideLevel
+
+	value = 0.0
+	maxValue = 10000
+	minValue = 0
+	readonly = False
+	notify = True
+
+
+***
+### CarbonDioxidePeakLevel
+
+	value = 0.0
+	maxValue = 10000
 	minValue = 0
 	readonly = False
 	notify = True
@@ -567,6 +635,27 @@ __Default Indigo Values__:
 	value = 0
 	maxValue = 90
 	minValue = -90
+	readonly = True
+	notify = True
+
+
+***
+### FilterChangeIndication
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([filter OK, change filter])
+	readonly = False
+	notify = True
+
+
+***
+### FilterLifeLevel
+
+	value = 0.0
+	maxValue = 100
+	minValue = 0
 	readonly = True
 	notify = True
 
@@ -714,6 +803,17 @@ __Default Indigo Values__:
 	minValue = 0
 	validValues = [0, 1, 2] ([decreasing, increasing, stopped])
 	readonly = True
+	notify = True
+
+
+***
+### ResetFilterIndication
+
+	value = 1
+	maxValue = 1
+	minValue = 1
+	validValues = [1] ([reset filter indication])
+	readonly = False
 	notify = True
 
 
