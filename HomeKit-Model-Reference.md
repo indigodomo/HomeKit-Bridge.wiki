@@ -7,13 +7,15 @@ What follows is our definition of the [Services](#services) and [Characteristics
 ***
 ## Services
 
-**Index**: [BatteryService](#batteryservice) | [CarbonDioxideSensor](#carbondioxidesensor) | [ContactSensor](#contactsensor) | [Door](#door) | [Fanv2](#fanv2) | [FilterMaintenance](#filtermaintenance) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [OccupancySensor](#occupancysensor) | [Outlet](#outlet) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat) | [Window](#window) | [WindowCovering](#windowcovering)
+**Index**: [BatteryService](#batteryservice) | [CarbonDioxideSensor](#carbondioxidesensor) | [ContactSensor](#contactsensor) | [Door](#door) | [Fanv2](#fanv2) | [FilterMaintenance](#filtermaintenance) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [IrrigationSystem](#irrigationsystem) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [OccupancySensor](#occupancysensor) | [Outlet](#outlet) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat) | [Window](#window) | [WindowCovering](#windowcovering)
 
 ***
 
 ### BatteryService
 
-**Device**: Battery Service (Unsupported)
+**Device**: Battery Service (3rd Party Only)
+
+**Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
 
 **Required**: [BatteryLevel](#batterylevel) | [ChargingState](#chargingstate) | [StatusLowBattery](#statuslowbattery)
 
@@ -110,7 +112,9 @@ __Default Indigo Values__:
 ***
 ### FilterMaintenance
 
-**Device**: Filter Maintenance (Unsupported)
+**Device**: Filter Maintenance (3rd Party Only)
+
+**Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
 
 **Required**: [FilterChangeIndication](#filterchangeindication)
 
@@ -159,6 +163,27 @@ __Default Indigo Values__:
 * StatusTampered: **TBD**
 * Name: **TBD**
 * StatusLowBattery: **Calculated** (lowbattery)
+
+
+***
+### IrrigationSystem
+
+**Device**: Irrigation System
+
+**Notes**: This service will automatically refresh back to HomeKit every 5 seconds if it is connected to an Indigo irrigation controller and if the controller has an active zone running so it can inform HomeKit of the number of remaining seconds left on the __current zone__.
+
+**Required**: [Active](#active) | [ProgramMode](#programmode) | [InUse](#inuse)
+
+**Optional**: [StatusFault](#statusfault) | [RemainingDuration](#remainingduration) | [Name](#name)
+
+__Default Indigo Values__:
+
+* Active: **onState** (all) | **activeZone** (SprinklerDevice)
+* ProgramMode: **Calculated** (sprinklerProgramMode)
+* InUse: **onState** (all) | **activeZone** (SprinklerDevice)
+* StatusFault: **TBD**
+* RemainingDuration: **Calculated** (sprinklerRemainingDuration)
+* Name: **TBD**
 
 
 ***
@@ -237,7 +262,9 @@ __Default Indigo Values__:
 ***
 ### Microphone
 
-**Device**: Microphone (Unsupported)
+**Device**: Microphone (3rd Party Only)
+
+**Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
 
 **Required**: [Mute](#mute)
 
@@ -325,7 +352,9 @@ __Default Indigo Values__:
 ***
 ### Speaker
 
-**Device**: Speaker (Unsupported)
+**Device**: Speaker (3rd Party Only)
+
+**Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
 
 **Required**: [Mute](#mute)
 
@@ -439,7 +468,7 @@ __Default Indigo Values__:
 
 ## Characteristics
 
-**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [CarbonDioxideDetected](#carbondioxidedetected) | [CarbonDioxideLevel](#carbondioxidelevel) | [CarbonDioxidePeakLevel](#carbondioxidepeaklevel) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentPosition](#currentposition) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentTemperature](#currenttemperature) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [FilterChangeIndication](#filterchangeindication) | [FilterLifeLevel](#filterlifelevel) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [HoldPosition](#holdposition) | [Hue](#hue) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [OccupancyDetected](#occupancydetected) | [On](#on) | [OutletInUse](#outletinuse) | [PositionState](#positionstate) | [ResetFilterIndication](#resetfilterindication) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [TargetPosition](#targetposition) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [Volume](#volume)
+**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [CarbonDioxideDetected](#carbondioxidedetected) | [CarbonDioxideLevel](#carbondioxidelevel) | [CarbonDioxidePeakLevel](#carbondioxidepeaklevel) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentPosition](#currentposition) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentTemperature](#currenttemperature) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [FilterChangeIndication](#filterchangeindication) | [FilterLifeLevel](#filterlifelevel) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [HoldPosition](#holdposition) | [Hue](#hue) | [InUse](#inuse) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [OccupancyDetected](#occupancydetected) | [On](#on) | [OutletInUse](#outletinuse) | [PositionState](#positionstate) | [ProgramMode](#programmode) | [RemainingDuration](#remainingduration) | [ResetFilterIndication](#resetfilterindication) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [TargetPosition](#targetposition) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [Volume](#volume)
 
 ***
 
@@ -690,6 +719,17 @@ __Default Indigo Values__:
 
 
 ***
+### InUse
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([not in use, in use])
+	readonly = True
+	notify = True
+
+
+***
 ### LeakDetected
 
 	value = 0
@@ -802,6 +842,27 @@ __Default Indigo Values__:
 	maxValue = 2
 	minValue = 0
 	validValues = [0, 1, 2] ([decreasing, increasing, stopped])
+	readonly = True
+	notify = True
+
+
+***
+### ProgramMode
+
+	value = 0
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1, 2] ([no program scheduled, program scheduled, manual mode])
+	readonly = True
+	notify = True
+
+
+***
+### RemainingDuration
+
+	value = 0
+	maxValue = 43200
+	minValue = 0
 	readonly = True
 	notify = True
 
