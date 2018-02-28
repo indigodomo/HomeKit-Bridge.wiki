@@ -7,10 +7,30 @@ What follows is our definition of the [Services](#services) and [Characteristics
 ***
 ## Services
 
-**Index**: [BatteryService](#batteryservice) | [CarbonDioxideSensor](#carbondioxidesensor) | [ContactSensor](#contactsensor) | [Door](#door) | [Fanv2](#fanv2) | [FilterMaintenance](#filtermaintenance) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [IrrigationSystem](#irrigationsystem) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [OccupancySensor](#occupancysensor) | [Outlet](#outlet) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat) | [Window](#window) | [WindowCovering](#windowcovering)
+**Index**: [AirPurifier](#airpurifier) | [BatteryService](#batteryservice) | [CarbonDioxideSensor](#carbondioxidesensor) | [CarbonMonoxideSensor](#carbonmonoxidesensor) | [ContactSensor](#contactsensor) | [Door](#door) | [Doorbell](#doorbell) | [Fanv2](#fanv2) | [Faucet](#faucet) | [FilterMaintenance](#filtermaintenance) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [IrrigationSystem](#irrigationsystem) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [OccupancySensor](#occupancysensor) | [Outlet](#outlet) | [SecuritySystem](#securitysystem) | [Slat](#slat) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat) | [Valve](#valve) | [Window](#window) | [WindowCovering](#windowcovering)
 
 ***
 
+### AirPurifier
+
+**Device**: Air Purifier
+
+**Required**: [Active](#active) | [TargetAirPurifierState](#targetairpurifierstate) | [CurrentAirPurifierState](#currentairpurifierstate)
+
+**Optional**: [LockPhysicalControls](#lockphysicalcontrols) | [RotationSpeed](#rotationspeed) | [Name](#name) | [SwingMode](#swingmode)
+
+__Default Indigo Values__:
+
+* Active: **onState** (all)
+* TargetAirPurifierState: **onState** (all)
+* CurrentAirPurifierState: **onState** (all)
+* LockPhysicalControls: **TBD**
+* RotationSpeed: **brightness** (all)
+* Name: **TBD**
+* SwingMode: **TBD**
+
+
+***
 ### BatteryService
 
 **Device**: Battery Service (3rd Party Only)
@@ -48,6 +68,27 @@ __Default Indigo Values__:
 * StatusTampered: **TBD**
 * CarbonDioxideLevel: **sensorValue** (SensorDevice) | **brightness** (DimmerDevice)
 * CarbonDioxidePeakLevel: **TBD**
+
+
+***
+### CarbonMonoxideSensor
+
+**Device**: Carbon Monoxide (CO) Sensor
+
+**Required**: [CarbonMonoxideDetected](#carbonmonoxidedetected)
+
+**Optional**: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [CarbonMonoxideLevel](#carbonmonoxidelevel) | [Name](#name) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [CarbonMonoxidePeakLevel](#carbonmonoxidepeaklevel)
+
+__Default Indigo Values__:
+
+* CarbonMonoxideDetected: **onState** (all)
+* StatusActive: **TBD**
+* StatusFault: **TBD**
+* CarbonMonoxideLevel: **sensorValue** (SensorDevice) | **brightness** (DimmerDevice)
+* Name: **TBD**
+* StatusLowBattery: **Calculated** (lowbattery)
+* StatusTampered: **TBD**
+* CarbonMonoxidePeakLevel: **TBD**
 
 
 ***
@@ -89,6 +130,25 @@ __Default Indigo Values__:
 
 
 ***
+### Doorbell
+
+**Device**: Doorbell (Experimental & Unsupported)
+
+**Notes**: This service is completely experimental as it relies on an undocumented HomeKit method that is still being decoded, consider this unusable until further notice and only appears in the plugin for development testing
+
+**Required**: [ProgrammableSwitchEvent](#programmableswitchevent)
+
+**Optional**: [Volume](#volume) | [Name](#name) | [Brightness](#brightness)
+
+__Default Indigo Values__:
+
+* ProgrammableSwitchEvent: **onState** (all)
+* Volume: **TBD**
+* Name: **TBD**
+* Brightness: **brightness** (all)
+
+
+***
 ### Fanv2
 
 **Device**: Fan Version 2
@@ -107,6 +167,22 @@ __Default Indigo Values__:
 * CurrentFanState: **TBD**
 * SwingMode: **TBD**
 * TargetFanState: **TBD**
+
+
+***
+### Faucet
+
+**Device**: Faucet
+
+**Required**: [Active](#active)
+
+**Optional**: [StatusFault](#statusfault) | [Name](#name)
+
+__Default Indigo Values__:
+
+* Active: **onState** (all)
+* StatusFault: **TBD**
+* Name: **TBD**
 
 
 ***
@@ -331,6 +407,46 @@ __Default Indigo Values__:
 
 
 ***
+### SecuritySystem
+
+**Device**: Security System
+
+**Required**: [SecuritySystemTargetState](#securitysystemtargetstate) | [SecuritySystemCurrentState](#securitysystemcurrentstate)
+
+**Optional**: [StatusTampered](#statustampered) | [StatusFault](#statusfault) | [SecuritySystemAlarmType](#securitysystemalarmtype) | [Name](#name)
+
+__Default Indigo Values__:
+
+* SecuritySystemTargetState: **onState** (all)
+* SecuritySystemCurrentState: **onState** (all)
+* StatusTampered: **TBD**
+* StatusFault: **TBD**
+* SecuritySystemAlarmType: **TBD**
+* Name: **TBD**
+
+
+***
+### Slat
+
+**Device**: Slat (3rd Party Only)
+
+**Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
+
+**Required**: [CurrentSlatState](#currentslatstate) | [SlatType](#slattype)
+
+**Optional**: [TargetTiltAngle](#targettiltangle) | [Name](#name) | [SwingMode](#swingmode) | [CurrentTiltAngle](#currenttiltangle)
+
+__Default Indigo Values__:
+
+* CurrentSlatState: **onState** (all)
+* SlatType: **TBD**
+* TargetTiltAngle: **TBD**
+* Name: **TBD**
+* SwingMode: **TBD**
+* CurrentTiltAngle: **TBD**
+
+
+***
 ### SmokeSensor
 
 **Device**: Smoke Sensor
@@ -422,6 +538,30 @@ __Default Indigo Values__:
 
 
 ***
+### Valve
+
+**Device**: Valve
+
+**Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
+
+**Required**: [Active](#active) | [ValveType](#valvetype) | [InUse](#inuse)
+
+**Optional**: [StatusFault](#statusfault) | [Name](#name) | [ServiceLabelIndex](#servicelabelindex) | [IsConfigured](#isconfigured) | [SetDuration](#setduration) | [RemainingDuration](#remainingduration)
+
+__Default Indigo Values__:
+
+* Active: **onState** (all)
+* ValveType: **TBD**
+* InUse: **onState** (all)
+* StatusFault: **TBD**
+* Name: **TBD**
+* ServiceLabelIndex: **TBD**
+* IsConfigured: **TBD**
+* SetDuration: **TBD**
+* RemainingDuration: **TBD**
+
+
+***
 ### Window
 
 **Device**: Window
@@ -468,7 +608,7 @@ __Default Indigo Values__:
 
 ## Characteristics
 
-**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [CarbonDioxideDetected](#carbondioxidedetected) | [CarbonDioxideLevel](#carbondioxidelevel) | [CarbonDioxidePeakLevel](#carbondioxidepeaklevel) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentPosition](#currentposition) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentTemperature](#currenttemperature) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [FilterChangeIndication](#filterchangeindication) | [FilterLifeLevel](#filterlifelevel) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [HoldPosition](#holdposition) | [Hue](#hue) | [InUse](#inuse) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [OccupancyDetected](#occupancydetected) | [On](#on) | [OutletInUse](#outletinuse) | [PositionState](#positionstate) | [ProgramMode](#programmode) | [RemainingDuration](#remainingduration) | [ResetFilterIndication](#resetfilterindication) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [TargetPosition](#targetposition) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [Volume](#volume)
+**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [CarbonDioxideDetected](#carbondioxidedetected) | [CarbonDioxideLevel](#carbondioxidelevel) | [CarbonDioxidePeakLevel](#carbondioxidepeaklevel) | [CarbonMonoxideDetected](#carbonmonoxidedetected) | [CarbonMonoxideLevel](#carbonmonoxidelevel) | [CarbonMonoxidePeakLevel](#carbonmonoxidepeaklevel) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAirPurifierState](#currentairpurifierstate) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentPosition](#currentposition) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentSlatState](#currentslatstate) | [CurrentTemperature](#currenttemperature) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [FilterChangeIndication](#filterchangeindication) | [FilterLifeLevel](#filterlifelevel) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [HoldPosition](#holdposition) | [Hue](#hue) | [InUse](#inuse) | [IsConfigured](#isconfigured) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [OccupancyDetected](#occupancydetected) | [On](#on) | [OutletInUse](#outletinuse) | [PositionState](#positionstate) | [ProgramMode](#programmode) | [ProgrammableSwitchEvent](#programmableswitchevent) | [RemainingDuration](#remainingduration) | [ResetFilterIndication](#resetfilterindication) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SecuritySystemAlarmType](#securitysystemalarmtype) | [SecuritySystemCurrentState](#securitysystemcurrentstate) | [SecuritySystemTargetState](#securitysystemtargetstate) | [ServiceLabelIndex](#servicelabelindex) | [SetDuration](#setduration) | [SlatType](#slattype) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetAirPurifierState](#targetairpurifierstate) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [TargetPosition](#targetposition) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TargetTiltAngle](#targettiltangle) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [ValveType](#valvetype) | [Volume](#volume)
 
 ***
 
@@ -534,6 +674,37 @@ __Default Indigo Values__:
 
 
 ***
+### CarbonMonoxideDetected
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([levels normal, levels abnormal])
+	readonly = True
+	notify = True
+
+
+***
+### CarbonMonoxideLevel
+
+	value = 0.0
+	maxValue = 100
+	minValue = 0
+	readonly = False
+	notify = True
+
+
+***
+### CarbonMonoxidePeakLevel
+
+	value = 0.0
+	maxValue = 100
+	minValue = 0
+	readonly = False
+	notify = True
+
+
+***
 ### ChargingState
 
 	value = 0
@@ -572,6 +743,17 @@ __Default Indigo Values__:
 	maxValue = 35
 	minValue = 10
 	readonly = False
+	notify = True
+
+
+***
+### CurrentAirPurifierState
+
+	value = 0
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1, 2] ([inactive, idle, purifying air])
+	readonly = True
 	notify = True
 
 
@@ -645,6 +827,17 @@ __Default Indigo Values__:
 	maxValue = 100
 	minValue = 0
 	readonly = True
+	notify = True
+
+
+***
+### CurrentSlatState
+
+	value = 0
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1, 2] ([fixed, jammed, swinging])
+	readonly = False
 	notify = True
 
 
@@ -726,6 +919,17 @@ __Default Indigo Values__:
 	minValue = 0
 	validValues = [0, 1] ([not in use, in use])
 	readonly = True
+	notify = True
+
+
+***
+### IsConfigured
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([not configured, is configured])
+	readonly = False
 	notify = True
 
 
@@ -858,6 +1062,17 @@ __Default Indigo Values__:
 
 
 ***
+### ProgrammableSwitchEvent
+
+	value = 0
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1, 2] ([single press, double press, long press])
+	readonly = True
+	notify = True
+
+
+***
 ### RemainingDuration
 
 	value = 0
@@ -906,6 +1121,70 @@ __Default Indigo Values__:
 	maxValue = 100
 	minValue = 0
 	readonly = False
+	notify = True
+
+
+***
+### SecuritySystemAlarmType
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([no alarm, alarm])
+	readonly = True
+	notify = True
+
+
+***
+### SecuritySystemCurrentState
+
+	value = 0
+	maxValue = 4
+	minValue = 0
+	validValues = [0, 1, 2, 3, 4] ([stay armed, away armed, night armed, disarmed, alarm triggered])
+	readonly = True
+	notify = True
+
+
+***
+### SecuritySystemTargetState
+
+	value = 0
+	maxValue = 4
+	minValue = 0
+	validValues = [0, 1, 2, 3] ([stay arm, away arm, night arm, disarm])
+	readonly = False
+	notify = True
+
+
+***
+### ServiceLabelIndex
+
+	value = 1
+	maxValue = 255
+	minValue = 1
+	readonly = False
+	notify = False
+
+
+***
+### SetDuration
+
+	value = 0
+	maxValue = 43200
+	minValue = 0
+	readonly = False
+	notify = True
+
+
+***
+### SlatType
+
+	value = 0
+	maxValue = 1
+	minValue = 0
+	validValues = [0, 1] ([horizontal, vertical])
+	readonly = True
 	notify = True
 
 
@@ -969,6 +1248,17 @@ __Default Indigo Values__:
 	maxValue = 1
 	minValue = 0
 	validValues = [0, 1] ([disabled, enabled])
+	readonly = False
+	notify = True
+
+
+***
+### TargetAirPurifierState
+
+	value = 0
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1] ([manual, auto])
 	readonly = False
 	notify = True
 
@@ -1047,6 +1337,16 @@ __Default Indigo Values__:
 
 
 ***
+### TargetTiltAngle
+
+	value = 0
+	maxValue = 90
+	minValue = -90
+	readonly = False
+	notify = True
+
+
+***
 ### TargetVerticalTiltAngle
 
 	value = 0
@@ -1064,6 +1364,17 @@ __Default Indigo Values__:
 	minValue = 0
 	validValues = [0, 1] ([celsius, fahrenheit])
 	readonly = False
+	notify = True
+
+
+***
+### ValveType
+
+	value = 0
+	maxValue = 3
+	minValue = 0
+	validValues = [0, 1, 2, 3] ([generic, irrigation, shower head, water faucet])
+	readonly = True
 	notify = True
 
 
