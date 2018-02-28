@@ -417,8 +417,8 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* SecuritySystemTargetState: **onState** (all)
-* SecuritySystemCurrentState: **onState** (all)
+* SecuritySystemTargetState: **onState** (all) | **Calculated** (dscKeypadState)
+* SecuritySystemCurrentState: **onState** (all) | **Calculated** (dscKeypadState)
 * StatusTampered: **TBD**
 * StatusFault: **TBD**
 * SecuritySystemAlarmType: **TBD**
