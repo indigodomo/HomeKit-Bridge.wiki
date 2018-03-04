@@ -151,7 +151,7 @@ __Default Indigo Values__:
 ***
 ### Fanv2
 
-**Device**: Fan Version 2
+**Device**: Fan
 
 **Required**: [Active](#active)
 
@@ -172,7 +172,9 @@ __Default Indigo Values__:
 ***
 ### Faucet
 
-**Device**: Faucet
+**Device**: Faucet (3rd Party Only)
+
+**Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
 
 **Required**: [Active](#active)
 
@@ -312,9 +314,9 @@ __Default Indigo Values__:
 __Default Indigo Values__:
 
 * On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **status.connected** (Device.com.perceptiveautomation.indigoplugin.airfoilpro.speaker) | **fanIsOn** (ThermostatDevice)
-* Hue: **TBD**
-* Saturation: **TBD**
-* ColorTemperature: **TBD**
+* Hue: **hsbkHue** (DimmerDevice.com.autologplugin.indigoplugin.lifxcontroller.lifxDevice) | **Calculated** (HSL) | **hue** (DimmerDevice.com.nathansheldon.indigoplugin.HueLights.hueBulb)
+* Saturation: **hsbkSaturation** (DimmerDevice.com.autologplugin.indigoplugin.lifxcontroller.lifxDevice) | **Calculated** (HSL) | **saturation** (DimmerDevice.com.nathansheldon.indigoplugin.HueLights.hueBulb)
+* ColorTemperature: **hsbkKelvin** (DimmerDevice.com.autologplugin.indigoplugin.lifxcontroller.lifxDevice) | **Calculated** (HSL) | **colorTemp** (DimmerDevice.com.nathansheldon.indigoplugin.HueLights.hueBulb)
 * Name: **TBD**
 * Brightness: **speedLevel** (SpeedControlDevice) | **volume** (Device.com.perceptiveautomation.indigoplugin.airfoilpro.speaker) | **brightness** (DimmerDevice)
 
@@ -719,7 +721,7 @@ __Default Indigo Values__:
 ### ColorTemperature
 
 	value = 140
-	maxValue = 500
+	maxValue = 15000
 	minValue = 140
 	readonly = False
 	notify = True
@@ -905,8 +907,8 @@ __Default Indigo Values__:
 ### Hue
 
 	value = 0.0
-	maxValue = 360
-	minValue = 0
+	maxValue = 360.0
+	minValue = 0.0
 	readonly = False
 	notify = True
 
@@ -1118,8 +1120,8 @@ __Default Indigo Values__:
 ### Saturation
 
 	value = 0.0
-	maxValue = 100
-	minValue = 0
+	maxValue = 100.0
+	minValue = 0.0
 	readonly = False
 	notify = True
 
