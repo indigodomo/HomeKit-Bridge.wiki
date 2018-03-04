@@ -46,6 +46,10 @@ Using standard Mac list controls select as many objects as you want and click In
 
 ## Advanced Plugin Actions
 
+### Show Homebridge Log
+
+This **Device Action** will output the contents of the Homebridge server log for the server selected in the device combobox.
+
 ### Simulated HomeKit Device Data Dump
 
 This **Plugin Action** will allow you to see how HomeKit will see your selected device when it is acting as a particular HomeKit device.  This can be a very good diagnostic tool to figure out why your device may not be working properly as the information that will be sent to your log is essentially what HomeKit will see, so if the values are incorrect in this utility they will be incorrect in HomeKit as well.
