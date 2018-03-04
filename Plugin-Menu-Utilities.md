@@ -46,6 +46,74 @@ Using standard Mac list controls select as many objects as you want and click In
 
 ## Advanced Plugin Actions
 
+### Simulated HomeKit Device Data Dump
+
+This **Plugin Action** will allow you to see how HomeKit will see your selected device when it is acting as a particular HomeKit device.  This can be a very good diagnostic tool to figure out why your device may not be working properly as the information that will be sent to your log is essentially what HomeKit will see, so if the values are incorrect in this utility they will be incorrect in HomeKit as well.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/adv-plugin-actions-simulation-beta.png)
+
+* **Device**: The Indigo device to simulate
+* **HomeKit Type**: What you want this device to be in HomeKit
+* **Invert On/Off**: So you can see what happens if you invert the On/Off state (requires the device has On/Off ability natively)
+* **Include device data dump**: This will output the full device data as well as the simulation data, this may be handy when reporting and issue where it's unclear why a device may be reporting to HomeKit incorrectly
+
+Once you set the options and select _Execute Action_ you should see something similar to the following:
+
+	   HomeKit Bridge                  Simulating HomeKit values for Bar
+	   HomeKit Bridge                  ##### DEVICE SIMULATION DATA #####
+	   HomeKit Bridge                  Service : 
+		alias : Bar
+		model : 
+		subModel : 
+		indigoType : indigo.DimmerDevice
+		pluginType : indigo.DimmerDevice.com.eps.indigoplugin.homebridge.Homebridge-Wrapper
+		type : Lightbulb
+		desc : Lightbulb
+		objId : 853670142
+		required : (List)
+			On : False
+		optional : (List)
+			Hue
+			Saturation
+			ColorTemperature
+			Name
+			Brightness : 0
+		native : True
+		requiresPlugin : (List)
+		actions : (List)
+			Action : (HomeKitAction)
+				Characteristic : On
+				When : equal
+				Value : False (bool)
+				Value2 : 0 (bool)
+				Command : device.turnOff
+				Arguments : [853670142]
+				monitors : {853670142: 'attr_onState'}
+			Action : (HomeKitAction)
+				Characteristic : On
+				When : equal
+				Value : True (bool)
+				Value2 : 0 (bool)
+				Command : device.turnOn
+				Arguments : [853670142]
+				monitors : {853670142: 'attr_onState'}
+			Action : (HomeKitAction)
+				Characteristic : Brightness
+				When : between
+				Value : 0 (int)
+				Value2 : 100 (int)
+				Command : dimmer.setBrightness
+				Arguments : [853670142, '=value=']
+				monitors : {853670142: 'attr_brightness'}
+		loadOptional : False
+		characterDict : (Dict)
+			On : False
+			Brightness : 0
+
+
+***
+
+
 ### Migrate From Homebridge Buddy
 
 This **Plugin Action** allows for a simple one-click migration for users of Homebridge-Indigo and Homebridge Buddy.  This will read in all devices you have configured directly on the server as well as any Wrapper or Alias devices that are attached to the server and create a **HomeKit Bridge** server with all of the same devices defined as the same alias names and same device types.
