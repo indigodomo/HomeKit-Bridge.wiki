@@ -8,10 +8,10 @@ The current plan is to have a full release of this by May, but plans can change 
 * **COMPLETED**: February 10-25, 2018: Additional bug fix closed BETA releases
 * **COMPLETED**: February 25, 2018: Open BETA pre-release, additional devices and bug fixes and enhancements
 * **IN PROGRESS**: Final closed BETA, additional devices, device editing ability (tentative)
-* March 9, 2018: Public BETA, additional devices
-* March 16, 2018: Public BETA, additional devices, bug fixes, user requested enhancements
-* March 23, 2018: Release Candidate
-* April 20, 2018: Version 1.0.0
+* March 16, 2018: Public BETA, additional devices
+* March 23, 2018: Public BETA, additional devices, bug fixes, user requested enhancements
+* April 20, 2018: Release Candidate
+* April 27, 2018: Version 1.0.0
 
 ***
 
