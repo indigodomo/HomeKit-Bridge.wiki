@@ -46,6 +46,20 @@ Using standard Mac list controls select as many objects as you want and click In
 
 ## Advanced Plugin Actions
 
+### Rebuild Homebridge Folder
+
+If the Homebridge folder becomes corrupt it may be necessary to rebuild the server folder structure and this utility will do just that.  If your server won't start for unknown reasons then you can try this to resolve the problem.  The only loss in doing this are the historic Homebridge logs, you may want to view the logs first in case there is another problem that is preventing your server from operating properly.
+
+Under normal operation you should see the following in your Homebridge folder (assuming a server ID of `1369872168`):
+
+	accessories (FOLDER)
+	com.webdeck.homebridge.1369872168.plist
+	config.json
+	homebridge.log (ONLY IF THE SERVER HAS SUCCESSFULLY TRIED TO START)
+	persist (FOLDER)
+
+If you do not then that may indicate that there is a problem that requires this utility.
+
 ### Show Homebridge Log
 
 This **Device Action** will output the contents of the Homebridge server log for the server selected in the device combobox.
