@@ -68,7 +68,7 @@ This **Device Action** will output the contents of the Homebridge server log for
 
 This **Plugin Action** will allow you to see how HomeKit will see your selected device when it is acting as a particular HomeKit device.  This can be a very good diagnostic tool to figure out why your device may not be working properly as the information that will be sent to your log is essentially what HomeKit will see, so if the values are incorrect in this utility they will be incorrect in HomeKit as well.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/adv-plugin-actions-simulation-beta.png)
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/adv-plugin-actions-simulation-beta2.png)
 
 * **Device**: The Indigo device to simulate
 * **HomeKit Type**: What you want this device to be in HomeKit
@@ -142,7 +142,7 @@ This will always create a folder called **HomeKit Bridge** in Indigo and any ser
 
 _It should be noted that Homebridge Buddy Alias devices will not migrate since their function is negated by this plugin.  The alias devices will appear in the plugin just as they did in Homebridge Buddy except the plugin will reference the native device rather than the alias.  Once migrated you can remove your alias devices safely._
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/adv-plugin-actions-hbb-migration-beta.png)
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/adv-plugin-actions-hbb-migration-beta2.png)
 
 Once the migration has completed feel free to edit the server to change device types or alias names on the migrated items.
 
