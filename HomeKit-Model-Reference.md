@@ -7,7 +7,7 @@ What follows is our definition of the [Services](#services) and [Characteristics
 ***
 ## Services
 
-**Index**: [AirPurifier](#airpurifier) | [BatteryService](#batteryservice) | [CarbonDioxideSensor](#carbondioxidesensor) | [CarbonMonoxideSensor](#carbonmonoxidesensor) | [ContactSensor](#contactsensor) | [Door](#door) | [Doorbell](#doorbell) | [Fanv2](#fanv2) | [Faucet](#faucet) | [FilterMaintenance](#filtermaintenance) | [GarageDoorOpener](#garagedooropener) | [HumiditySensor](#humiditysensor) | [IrrigationSystem](#irrigationsystem) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [OccupancySensor](#occupancysensor) | [Outlet](#outlet) | [SecuritySystem](#securitysystem) | [Slat](#slat) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat) | [Valve](#valve) | [Window](#window) | [WindowCovering](#windowcovering)
+**Index**: [AirPurifier](#airpurifier) | [AirQualitySensor](#airqualitysensor) | [BatteryService](#batteryservice) | [CameraRTPStreamManagement](#camerartpstreammanagement) | [CarbonDioxideSensor](#carbondioxidesensor) | [CarbonMonoxideSensor](#carbonmonoxidesensor) | [ContactSensor](#contactsensor) | [Door](#door) | [Doorbell](#doorbell) | [Fan](#fan) | [Fanv2](#fanv2) | [Faucet](#faucet) | [FilterMaintenance](#filtermaintenance) | [GarageDoorOpener](#garagedooropener) | [HeaterCooler](#heatercooler) | [HumidifierDehumidifier](#humidifierdehumidifier) | [HumiditySensor](#humiditysensor) | [IrrigationSystem](#irrigationsystem) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [OccupancySensor](#occupancysensor) | [Outlet](#outlet) | [SecuritySystem](#securitysystem) | [Slat](#slat) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat) | [Valve](#valve) | [Window](#window) | [WindowCovering](#windowcovering)
 
 ***
 
@@ -31,6 +31,33 @@ __Default Indigo Values__:
 
 
 ***
+### AirQualitySensor
+
+**Device**: Air Quality Sensor
+
+**Required**: [AirQuality](#airquality)
+
+**Optional**: [StatusActive](#statusactive) | [StatusFault](#statusfault) | [CarbonMonoxideLevel](#carbonmonoxidelevel) | [Name](#name) | [OzoneDensity](#ozonedensity) | [StatusTampered](#statustampered) | [StatusLowBattery](#statuslowbattery) | [NitrogenDioxideDensity](#nitrogendioxidedensity) | [CarbonDioxideLevel](#carbondioxidelevel) | [VOCDensity](#vocdensity) | [PM2_5Density](#pm2_5density) | [SulphurDioxideDensity](#sulphurdioxidedensity) | [PM10Density](#pm10density)
+
+__Default Indigo Values__:
+
+* AirQuality: **sensorValue** (SensorDevice)
+* StatusActive: **TBD**
+* StatusFault: **TBD**
+* CarbonMonoxideLevel: **TBD**
+* Name: **TBD**
+* OzoneDensity: **TBD**
+* StatusTampered: **TBD**
+* StatusLowBattery: **Calculated** (lowbattery)
+* NitrogenDioxideDensity: **TBD**
+* CarbonDioxideLevel: **TBD**
+* VOCDensity: **TBD**
+* PM2_5Density: **TBD**
+* SulphurDioxideDensity: **TBD**
+* PM10Density: **TBD**
+
+
+***
 ### BatteryService
 
 **Device**: Battery Service (3rd Party Only)
@@ -46,6 +73,28 @@ __Default Indigo Values__:
 * BatteryLevel: **batteryLevel** (all)
 * ChargingState: **TBD**
 * StatusLowBattery: **Calculated** (lowbattery)
+* Name: **TBD**
+
+
+***
+### CameraRTPStreamManagement
+
+**Device**: Camera RTP Stream Management
+
+**Notes**: This service is completely experimental as it relies on video encoding that has not yet been figured out, consider this unusable until further notice and only appears in the plugin for development testing
+
+**Required**: [SelectedRTPStreamConfiguration](#selectedrtpstreamconfiguration) | [SetupEndpoints](#setupendpoints) | [SupportedAudioStreamConfiguration](#supportedaudiostreamconfiguration) | [StreamingStatus](#streamingstatus) | [SupportedVideoStreamConfiguration](#supportedvideostreamconfiguration) | [SupportedRTPConfiguration](#supportedrtpconfiguration)
+
+**Optional**: [Name](#name)
+
+__Default Indigo Values__:
+
+* SelectedRTPStreamConfiguration: **batteryLevel** (all)
+* SetupEndpoints: **Calculated** (lowbattery)
+* SupportedAudioStreamConfiguration: **TBD**
+* StreamingStatus: **TBD**
+* SupportedVideoStreamConfiguration: **batteryLevel** (all)
+* SupportedRTPConfiguration: **Calculated** (lowbattery)
 * Name: **TBD**
 
 
@@ -149,6 +198,25 @@ __Default Indigo Values__:
 
 
 ***
+### Fan
+
+**Device**: Fan (Original)
+
+**Notes**: This fan acts pretty much just like the Fanv2, except it has fewer capabilities.  There may be reasons to hold on to it and that may become apparent in the future but consider this a device that may be depreciated and may not be included in future versions.
+
+**Required**: [On](#on)
+
+**Optional**: [RotationDirection](#rotationdirection) | [Name](#name) | [RotationSpeed](#rotationspeed)
+
+__Default Indigo Values__:
+
+* On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* RotationDirection: **TBD**
+* Name: **TBD**
+* RotationSpeed: **speedLevel** (SpeedControlDevice) | **brightness** (DimmerDevice)
+
+
+***
 ### Fanv2
 
 **Device**: Fan
@@ -217,11 +285,59 @@ __Default Indigo Values__:
 __Default Indigo Values__:
 
 * ObstructionDetected: **TBD**
-* TargetDoorState: **binaryInput1** (MultiIODevice) | **onState** (all)
-* CurrentDoorState: **binaryInput1** (MultiIODevice) | **onState** (all)
+* TargetDoorState: **binaryInput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all)
+* CurrentDoorState: **binaryInput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all)
 * LockTargetState: **TBD**
 * Name: **TBD**
 * LockCurrentState: **TBD**
+
+
+***
+### HeaterCooler
+
+**Device**: Heater / Cooler
+
+**Required**: [Active](#active) | [CurrentHeaterCoolerState](#currentheatercoolerstate) | [TargetHeaterCoolerState](#targetheatercoolerstate) | [CurrentTemperature](#currenttemperature)
+
+**Optional**: [LockPhysicalControls](#lockphysicalcontrols) | [Name](#name) | [RotationSpeed](#rotationspeed) | [SwingMode](#swingmode) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [CoolingThresholdTemperature](#coolingthresholdtemperature)
+
+__Default Indigo Values__:
+
+* Active: **onState** (all)
+* CurrentHeaterCoolerState: **Calculated** (thermHVACMode)
+* TargetHeaterCoolerState: **Calculated** (thermHVACMode)
+* CurrentTemperature: **Calculated** (thermTemperature)
+* LockPhysicalControls: **TBD**
+* Name: **TBD**
+* RotationSpeed: **speedLevel** (SpeedControlDevice) | **brightness** (DimmerDevice)
+* SwingMode: **TBD**
+* HeatingThresholdTemperature: **TBD**
+* TemperatureDisplayUnits: **Calculated** (serverCorFSetting)
+* CoolingThresholdTemperature: **TBD**
+
+
+***
+### HumidifierDehumidifier
+
+**Device**: Humidifier / Dehumidifier
+
+**Required**: [Active](#active) | [CurrentHumidifierDehumidifierState](#currenthumidifierdehumidifierstate) | [TargetHumidifierDehumidifierState](#targethumidifierdehumidifierstate) | [CurrentRelativeHumidity](#currentrelativehumidity)
+
+**Optional**: [LockPhysicalControls](#lockphysicalcontrols) | [Name](#name) | [RotationSpeed](#rotationspeed) | [RelativeHumidityHumidifierThreshold](#relativehumidityhumidifierthreshold) | [SwingMode](#swingmode) | [RelativeHumidityDehumidifierThreshold](#relativehumiditydehumidifierthreshold) | [WaterLevel](#waterlevel)
+
+__Default Indigo Values__:
+
+* Active: **onState** (all)
+* CurrentHumidifierDehumidifierState: **TBD**
+* TargetHumidifierDehumidifierState: **TBD**
+* CurrentRelativeHumidity: **sensorValue** (all) | **relativeHumidity** (Device.com.fogbert.indigoplugin.wunderground.wunderground) | **humidityInput1** (ThermostatDevice)
+* LockPhysicalControls: **TBD**
+* Name: **TBD**
+* RotationSpeed: **speedLevel** (SpeedControlDevice) | **brightness** (DimmerDevice)
+* RelativeHumidityHumidifierThreshold: **TBD**
+* SwingMode: **TBD**
+* RelativeHumidityDehumidifierThreshold: **TBD**
+* WaterLevel: **TBD**
 
 
 ***
@@ -332,8 +448,8 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* LockTargetState: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
-* LockCurrentState: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* LockTargetState: **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* LockCurrentState: **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
 * Name: **TBD**
 
 
@@ -366,7 +482,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* MotionDetected: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* MotionDetected: **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -385,7 +501,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* OccupancyDetected: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* OccupancyDetected: **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -459,7 +575,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* SmokeDetected: **onState** (all)
+* SmokeDetected: **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -496,7 +612,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* On: **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
 
 
 ***
@@ -510,7 +626,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CurrentTemperature: **sensorValue** (SensorDevice) | **Calculated** (wuTemperature) | **Calculated** (thermTemperature) | **Calculated** (wsTemperature)
+* CurrentTemperature: **Calculated** (sensorTemperature) | **Calculated** (wuTemperature) | **Calculated** (thermTemperature) | **Calculated** (wsTemperature)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -610,7 +726,7 @@ __Default Indigo Values__:
 
 ## Characteristics
 
-**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [CarbonDioxideDetected](#carbondioxidedetected) | [CarbonDioxideLevel](#carbondioxidelevel) | [CarbonDioxidePeakLevel](#carbondioxidepeaklevel) | [CarbonMonoxideDetected](#carbonmonoxidedetected) | [CarbonMonoxideLevel](#carbonmonoxidelevel) | [CarbonMonoxidePeakLevel](#carbonmonoxidepeaklevel) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAirPurifierState](#currentairpurifierstate) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentPosition](#currentposition) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentSlatState](#currentslatstate) | [CurrentTemperature](#currenttemperature) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [FilterChangeIndication](#filterchangeindication) | [FilterLifeLevel](#filterlifelevel) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [HoldPosition](#holdposition) | [Hue](#hue) | [InUse](#inuse) | [IsConfigured](#isconfigured) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [ObstructionDetected](#obstructiondetected) | [OccupancyDetected](#occupancydetected) | [On](#on) | [OutletInUse](#outletinuse) | [PositionState](#positionstate) | [ProgramMode](#programmode) | [ProgrammableSwitchEvent](#programmableswitchevent) | [RemainingDuration](#remainingduration) | [ResetFilterIndication](#resetfilterindication) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SecuritySystemAlarmType](#securitysystemalarmtype) | [SecuritySystemCurrentState](#securitysystemcurrentstate) | [SecuritySystemTargetState](#securitysystemtargetstate) | [ServiceLabelIndex](#servicelabelindex) | [SetDuration](#setduration) | [SlatType](#slattype) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [SwingMode](#swingmode) | [TargetAirPurifierState](#targetairpurifierstate) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [TargetPosition](#targetposition) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TargetTiltAngle](#targettiltangle) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [ValveType](#valvetype) | [Volume](#volume)
+**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [CarbonDioxideDetected](#carbondioxidedetected) | [CarbonDioxideLevel](#carbondioxidelevel) | [CarbonDioxidePeakLevel](#carbondioxidepeaklevel) | [CarbonMonoxideDetected](#carbonmonoxidedetected) | [CarbonMonoxideLevel](#carbonmonoxidelevel) | [CarbonMonoxidePeakLevel](#carbonmonoxidepeaklevel) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAirPurifierState](#currentairpurifierstate) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeaterCoolerState](#currentheatercoolerstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentHumidifierDehumidifierState](#currenthumidifierdehumidifierstate) | [CurrentPosition](#currentposition) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentSlatState](#currentslatstate) | [CurrentTemperature](#currenttemperature) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [FilterChangeIndication](#filterchangeindication) | [FilterLifeLevel](#filterlifelevel) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [HoldPosition](#holdposition) | [Hue](#hue) | [InUse](#inuse) | [IsConfigured](#isconfigured) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [NitrogenDioxideDensity](#nitrogendioxidedensity) | [ObstructionDetected](#obstructiondetected) | [OccupancyDetected](#occupancydetected) | [On](#on) | [OutletInUse](#outletinuse) | [OzoneDensity](#ozonedensity) | [PM10Density](#pm10density) | [PM2_5Density](#pm2_5density) | [PositionState](#positionstate) | [ProgramMode](#programmode) | [ProgrammableSwitchEvent](#programmableswitchevent) | [RelativeHumidityDehumidifierThreshold](#relativehumiditydehumidifierthreshold) | [RelativeHumidityHumidifierThreshold](#relativehumidityhumidifierthreshold) | [RemainingDuration](#remainingduration) | [ResetFilterIndication](#resetfilterindication) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SecuritySystemAlarmType](#securitysystemalarmtype) | [SecuritySystemCurrentState](#securitysystemcurrentstate) | [SecuritySystemTargetState](#securitysystemtargetstate) | [SelectedRTPStreamConfiguration](#selectedrtpstreamconfiguration) | [ServiceLabelIndex](#servicelabelindex) | [SetDuration](#setduration) | [SetupEndpoints](#setupendpoints) | [SlatType](#slattype) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [StreamingStatus](#streamingstatus) | [SulphurDioxideDensity](#sulphurdioxidedensity) | [SupportedAudioStreamConfiguration](#supportedaudiostreamconfiguration) | [SupportedRTPConfiguration](#supportedrtpconfiguration) | [SupportedVideoStreamConfiguration](#supportedvideostreamconfiguration) | [SwingMode](#swingmode) | [TargetAirPurifierState](#targetairpurifierstate) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeaterCoolerState](#targetheatercoolerstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [TargetHumidifierDehumidifierState](#targethumidifierdehumidifierstate) | [TargetPosition](#targetposition) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TargetTiltAngle](#targettiltangle) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [VOCDensity](#vocdensity) | [ValveType](#valvetype) | [Volume](#volume) | [WaterLevel](#waterlevel)
 
 ***
 
@@ -792,6 +908,17 @@ __Default Indigo Values__:
 
 
 ***
+### CurrentHeaterCoolerState
+
+	value = 1
+	maxValue = 3
+	minValue = 0
+	validValues = [0, 1, 2, 3] ([inactive, idle, heating, cooling])
+	readonly = True
+	notify = True
+
+
+***
 ### CurrentHeatingCoolingState
 
 	value = 0
@@ -808,6 +935,17 @@ __Default Indigo Values__:
 	value = 0
 	maxValue = 90
 	minValue = -90
+	readonly = True
+	notify = True
+
+
+***
+### CurrentHumidifierDehumidifierState
+
+	value = 0
+	maxValue = 3
+	minValue = 0
+	validValues = [0, 1, 2, 3] ([inactive, idle, humidifying, dehumidifying])
 	readonly = True
 	notify = True
 
@@ -1006,6 +1144,16 @@ __Default Indigo Values__:
 
 
 ***
+### NitrogenDioxideDensity
+
+	value = 0.0
+	maxValue = 1000.0
+	minValue = 0.0
+	readonly = True
+	notify = True
+
+
+***
 ### ObstructionDetected
 
 	value = False
@@ -1042,6 +1190,36 @@ __Default Indigo Values__:
 
 
 ***
+### OzoneDensity
+
+	value = 0.0
+	maxValue = 1000.0
+	minValue = 0.0
+	readonly = True
+	notify = True
+
+
+***
+### PM10Density
+
+	value = 0.0
+	maxValue = 1000.0
+	minValue = 0.0
+	readonly = True
+	notify = True
+
+
+***
+### PM2_5Density
+
+	value = 0.0
+	maxValue = 1000.0
+	minValue = 0.0
+	readonly = True
+	notify = True
+
+
+***
 ### PositionState
 
 	value = 2
@@ -1071,6 +1249,26 @@ __Default Indigo Values__:
 	minValue = 0
 	validValues = [0, 1, 2] ([single press, double press, long press])
 	readonly = True
+	notify = True
+
+
+***
+### RelativeHumidityDehumidifierThreshold
+
+	value = 0.0
+	maxValue = 100.0
+	minValue = 0.0
+	readonly = False
+	notify = True
+
+
+***
+### RelativeHumidityHumidifierThreshold
+
+	value = 0.0
+	maxValue = 100.0
+	minValue = 0.0
+	readonly = False
 	notify = True
 
 
@@ -1160,6 +1358,14 @@ __Default Indigo Values__:
 
 
 ***
+### SelectedRTPStreamConfiguration
+
+	value = 
+	readonly = True
+	notify = False
+
+
+***
 ### ServiceLabelIndex
 
 	value = 1
@@ -1176,6 +1382,14 @@ __Default Indigo Values__:
 	maxValue = 43200
 	minValue = 0
 	readonly = False
+	notify = True
+
+
+***
+### SetupEndpoints
+
+	value = 
+	readonly = True
 	notify = True
 
 
@@ -1244,6 +1458,48 @@ __Default Indigo Values__:
 
 
 ***
+### StreamingStatus
+
+	value = 
+	readonly = True
+	notify = True
+
+
+***
+### SulphurDioxideDensity
+
+	value = 0.0
+	maxValue = 1000.0
+	minValue = 0.0
+	readonly = True
+	notify = True
+
+
+***
+### SupportedAudioStreamConfiguration
+
+	value = 
+	readonly = True
+	notify = False
+
+
+***
+### SupportedRTPConfiguration
+
+	value = 
+	readonly = True
+	notify = False
+
+
+***
+### SupportedVideoStreamConfiguration
+
+	value = 
+	readonly = True
+	notify = False
+
+
+***
 ### SwingMode
 
 	value = 0
@@ -1288,6 +1544,17 @@ __Default Indigo Values__:
 
 
 ***
+### TargetHeaterCoolerState
+
+	value = 1
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1, 2] ([auto, heat, cool])
+	readonly = True
+	notify = True
+
+
+***
 ### TargetHeatingCoolingState
 
 	value = 0
@@ -1304,6 +1571,17 @@ __Default Indigo Values__:
 	value = 0
 	maxValue = 90
 	minValue = -90
+	readonly = False
+	notify = True
+
+
+***
+### TargetHumidifierDehumidifierState
+
+	value = 0
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1, 2] ([humidifier or dehumidifier, humidifier, dehumidifier])
 	readonly = False
 	notify = True
 
@@ -1332,8 +1610,8 @@ __Default Indigo Values__:
 ### TargetTemperature
 
 	value = 0.0
-	maxValue = 100
-	minValue = -100
+	maxValue = 35
+	minValue = 10
 	readonly = False
 	notify = True
 
@@ -1370,6 +1648,16 @@ __Default Indigo Values__:
 
 
 ***
+### VOCDensity
+
+	value = 0.0
+	maxValue = 1000.0
+	minValue = 0.0
+	readonly = True
+	notify = True
+
+
+***
 ### ValveType
 
 	value = 0
@@ -1387,4 +1675,14 @@ __Default Indigo Values__:
 	maxValue = 100
 	minValue = 0
 	readonly = False
+	notify = True
+
+
+***
+### WaterLevel
+
+	value = 0.0
+	maxValue = 100.0
+	minValue = 0.0
+	readonly = True
 	notify = True
