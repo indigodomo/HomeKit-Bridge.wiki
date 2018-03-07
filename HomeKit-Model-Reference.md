@@ -79,7 +79,7 @@ __Default Indigo Values__:
 ***
 ### CameraRTPStreamManagement
 
-**Device**: Camera RTP Stream Management
+**Device**: Camera RTP Stream Management (Experimental)
 
 **Notes**: This service is completely experimental as it relies on video encoding that has not yet been figured out, consider this unusable until further notice and only appears in the plugin for development testing
 
@@ -89,12 +89,12 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* SelectedRTPStreamConfiguration: **batteryLevel** (all)
-* SetupEndpoints: **Calculated** (lowbattery)
-* SupportedAudioStreamConfiguration: **TBD**
-* StreamingStatus: **TBD**
-* SupportedVideoStreamConfiguration: **batteryLevel** (all)
-* SupportedRTPConfiguration: **Calculated** (lowbattery)
+* SelectedRTPStreamConfiguration: **Calculated** (rtpstream)
+* SetupEndpoints: **Calculated** (endpoints)
+* SupportedAudioStreamConfiguration: **Calculated** (audio)
+* StreamingStatus: **Calculated** (streamstatus)
+* SupportedVideoStreamConfiguration: **Calculated** (video)
+* SupportedRTPConfiguration: **Calculated** (rtp)
 * Name: **TBD**
 
 
@@ -641,7 +641,7 @@ __Default Indigo Values__:
 
 **Required**: [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [TargetTemperature](#targettemperature) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [CurrentTemperature](#currenttemperature) | [TargetHeatingCoolingState](#targetheatingcoolingstate)
 
-**Optional**: [TargetRelativeHumidity](#targetrelativehumidity) | [Name](#name) | [CurrentRelativeHumidity](#currentrelativehumidity)
+**Optional**: [HeatingThresholdTemperature](#heatingthresholdtemperature) | [TargetRelativeHumidity](#targetrelativehumidity) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [Name](#name) | [CurrentRelativeHumidity](#currentrelativehumidity)
 
 __Default Indigo Values__:
 
@@ -650,7 +650,9 @@ __Default Indigo Values__:
 * TemperatureDisplayUnits: **Calculated** (serverCorFSetting)
 * CurrentTemperature: **Calculated** (thermTemperature)
 * TargetHeatingCoolingState: **Calculated** (thermHVACMode)
+* HeatingThresholdTemperature: **Calculated** (thermHeatSet)
 * TargetRelativeHumidity: **TBD**
+* CoolingThresholdTemperature: **Calculated** (thermCoolSet)
 * Name: **TBD**
 * CurrentRelativeHumidity: **humidityInput1** (ThermostatDevice)
 
