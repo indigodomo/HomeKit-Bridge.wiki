@@ -64,6 +64,10 @@ If you do not then that may indicate that there is a problem that requires this 
 
 This **Device Action** will output the contents of the Homebridge server log for the server selected in the device combobox.
 
+### Simulate HomeKit For Server Item
+
+This **Device Action** will report precisely what is being sent to HomeKit if it were sent right now.  It differs from the simulator (below) in that the simulator is a "what if" test while this tests the actual configuration of your item on the server it's connected to.
+
 ### Simulated HomeKit Device Data Dump
 
 This **Plugin Action** will allow you to see how HomeKit will see your selected device when it is acting as a particular HomeKit device.  This can be a very good diagnostic tool to figure out why your device may not be working properly as the information that will be sent to your log is essentially what HomeKit will see, so if the values are incorrect in this utility they will be incorrect in HomeKit as well.
