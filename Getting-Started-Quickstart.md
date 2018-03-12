@@ -3,12 +3,12 @@
 This page was designed to get you up and running as quickly as possible using HomeKit with Indigo.  For additional information not covered here make sure you visit the [Server Device page](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Server-Device) which goes into more detail than this guide.
 
 **Table Of Contents**
-* Before you begin
-* Installing **HomeKit Bridge**
-* Migrating from Homebridge Buddy
-* Creating a HomeKit Accessory Server
-* Publishing your devices and action groups to HomeKit
-* Adding your new accessory to your HomeKit app
+* [Before you begin](#before-you-begin)
+* [Installing **HomeKit Bridge**](#installing-homekit-bridge)
+* [Migrating from Homebridge Buddy](#migrating-from-homebridge-buddy)
+* [Creating a HomeKit Accessory Server](#creating-a-homekit-accessory-server)
+* [Publishing your devices and action groups to HomeKit](#publishing-your-devices-and-action-groups-to-homekit)
+* [Adding your new accessory to your HomeKit app](#adding-your-new-accessory-to-your-homekit-app)
 
 ## Before You Begin
 
