@@ -95,7 +95,7 @@ You should never really have to manage Homebridge on your own, but if there is a
 
 ***
 
-### Where do I find the **HomeKit Bridge preferences file?
+### Where do I find the **HomeKit Bridge** preferences file?
 
 There are rare circumstances that may require that you delete your plugin preferences for **HomeKit Bridge**.  Such instances might be if your excluded devices get corrupted or you are experiencing strange issues in the plugin and other diagnostics have not helped the problem.  Remember that when you remove this preference file that all of your excluded items will return and you **must go into your plugin configuration from the plugin menu and save them again** or your plugin may not work.  For safety you should restart your plugin after removing or renaming (the preferred method) your preference file.  You can find the file in this location, note that there will be a folder named almost the same and if you remove that then you will have to restart your plugin so it can rebuild all the server folders again (replace the version with your version of Indigo):
 
