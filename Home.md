@@ -1,4 +1,4 @@
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/logo-c-beta.png)
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/logo.png)
 
 # HomeKit Bridge
 
