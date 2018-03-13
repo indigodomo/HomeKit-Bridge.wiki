@@ -1,10 +1,6 @@
 # Server Device
 
-At the heart of **HomeKit Bridge** is the server device, it is this device that controls the entire integration.  Because of the limitations of Homebridge, a server can only handle 99 objects but the plugin allows you to create as many servers as you need so you can easily overcome this 99 object limit.
-
-Why is it **objects** rather than **devices**?  Because while to HomeKit everything is a device (technically a service and characteristics but device works too) in Indigo a device is a particular thing and we can use Indigo devices or Indigo action groups for our HomeKit devices, so it is more accurate to refer to the things we add to our HomeKit server as **objects**.
-
-The function of the server is fairly straightforward: when it's running then HomeKit and Indigo can communicate when it comes to the objects linked to that server and when it's not then HomeKit and Indigo cannot talk.  It is important to know that because it allows you to be very creative with your servers.  You could, if you want, have a server that is only controlling your security items (locks, windows, doors, garage door, etc) and use another server (or action group, etc) to turn that server off when you want to secure your house even more.
+The **HomeKit Bridge** plugin is a very simple concept: you add a device in Indigo that publishes your Indigo devices and actions to HomeKit as an accessory.  At the center of this functionality is the only device you can create in the **HomeKit Bridge** plugin and that is the HomeKit Accessory Server.
 
 ***
 ## Server Options
@@ -13,9 +9,13 @@ When you first create a server you will first see the server options.  You can s
 
 There isn't much to this, and that is by design.  The intent of this plugin, aside from connecting Indigo and HomeKit, is to make it as simple and as plug-and-play as possible.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-options-beta.png)
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-options.png)
 
-### Prefix
+### In HomeKit [Thermostats are Fahrenheit] | [Thermostats are Celsius]
+
+When you set up [Thermostats](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/HomeKit-Model-Reference#thermostat) or [Heater / Cooler](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/HomeKit-Model-Reference#heatercooler) devices, HomeKit has an option that asks you if that device is displaying in Celsius or Fahrenheit and this configuration field controls which that is.  If you have a device that needs to be converted, that is covered below when you have the option to convert your Fahrenheit devices to Celsius.
+
+### Accessory Prefix
 
 The prefix is a name that will be added to the front of your HomeKit accessories.  So if you were to give your Indigo object an alias of "Bedroom" and you have a prefix of "Cottage" then it will appear in HomeKit as "Cottage Bedroom".  
 
@@ -39,13 +39,15 @@ The values in this section directly impact the Homebridge service that links Hom
 
 By default all settings are automatically created.  **HomeKit Bridge** will verify that no other service on the Mac running Indigo is using the ports we want to use (and if a port is in use it will keep trying new ports until an available port is found) and that no other **HomeKit Bridge** Server nor Homebridge Buddy server is wanting to use a particular port or username.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-parameters-beta.png)
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-parameters-auto.png)
 
 ### Override Automatic Settings
 
 When you check this box you are able to manually specify the three primary settings that enable communication with HomeKit.  Any time you change these settings manually the service will automatically save and restart.
 
 ***It is important to note that changing the user or port will likely result in your HomeKit app not being able to communicate with Indigo any longer, requiring you to remove the HomeKit server from your HomeKit app and re-adding it.  Once this occurs it cannot be undone, if HomeKit loses connection because you changed these settings and then you change them back, HomeKit almost never recovers.***
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-parameters-manual.png)
 
 ### HB User
 
@@ -67,63 +69,90 @@ The only reason this is editable is that there may be a rare circumstance when *
 
 ***
 
-## Including Your Indigo Objects
+## Including Your Indigo Devices & Action Groups
 
-Before you can use HomeKit you must select what Indigo objects (i.e., devices or action groups) will be passed to HomeKit.  This differs greatly from Homebridge Buddy because there is no option to blanket include everything and choose to only exclude what you don't want.  Now you select what will be controlled through HomeKit.
+Before you can use HomeKit you must select what Indigo items (i.e., devices or action groups) will be passed to HomeKit.  This differs greatly from Homebridge Buddy because there is no option to blanket include everything and choose to only exclude what you don't want.  Now you select what will be controlled through HomeKit.
 
-While this section looks quite simple there is actually quite a bit of things going on behind the scene.  Just this portion of the server configuration was over 18 hours of programming!
+While this section looks quite simple there is actually quite a bit of things going on behind the scene.  Just this portion of the server configuration took many hours of programming to get dialed in!
 
-You have to primary options for adding Indigo objects, either filling up the server or selecting each one individually.  There are also nuances to the devices you select, they may require customization or another plugin in order to work.
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-manage-devices-2.png)
 
-### Adding Objects Individually
+**Option Screen**: Use this field to change which screen to view on the server configuration
 
-While this method gives you the most flexibility and control of your HomeKit devices, it also takes the longest amount of time because each object has to be "defined".  For some this is going to be the most desirable method of adding objects because you control the name and device type that it will be and you aren't bulk adding a lot of devices that you may never use in HomeKit.
+**Sort Order**: Change this field to change how the items you have added are sorted in the item list, you can view them either by the Indigo type they are (device/action) and then by name or you can sort the list by name so that your devices and actions are sorted together.
 
-When you select the checkbox **Only show objects that are not being sent to HomeKit** you are telling the plugin to hide _any_ object that has been added to _any_ **HomeKit Bridge** server, thus allowing you to only see objects that have yet to be sent to HomeKit.  If you have used a device on _this_ server it will also be automatically hidden as you cannot send the same object twice to HomeKit on the same sever (but you can send the same device across multiple servers).
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-item-list-sort.png)
 
-You may see a suffix on some of the HomeKit device types, these indicate that the device may not be 100% supported.  _Unsupported_ indicates that the HomeKit model defines this device but if you add it then it will appear in Apple's Home app as "Unsupported" and may not appear in other apps at all, while _3rd Party Only_ means that Apples Home app does not support it but it works in other apps such as the non-Apple version of Home and Elgato Eve.
+**Action**: These are the things you can do with the item list when you select one or more of the items on the list.
 
-**_Note_** _If your HomeKit device type has "**(Plugin API Restricted)**" that means that the device is part of a plugin that has implemented the Indigo Voice API system and that it only allows you to use one of the listed types for your device.  You will be unable to select any device that the plugin developer has not specified because their device may require certain behaviors that would be unsupported under other device types.  This is **not** a restriction of **HomeKit Bridge**_.
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-actions.png)
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-1-beta.png)
+## Adding A New Device or Action Group
 
-Once added it will appear in the list according to the [sort order you selected](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Server-Device/_edit#sorting-the-list).
+By default when you open your server configuration the window will be in "add mode" and ready to accept a new device.  If it's not there you simply need to change the **Action** field to `Add a device or action group` to get to this view.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-2-beta.png)
+### Add to HomeKit
 
-***Device*** and ***Action***: The device or action you want to add.  If you have Homebridge Buddy installed and have used Wrappers or Aliases, those will show up on the list with a special notation so you can pick them specifically.  In a future release there will be an option to automatically migrate your HBB items into **HomeKit Bridge**.
+This is where you will select the filter for what Indigo items you want to view that you wish to add to HomeKit.  This can be devices or actions but can also further be filtered to not show you any items that you have sent to HomeKit at all.  Because you can have multiple HomeKit Accessory Servers you may want to have different devices on different servers and by using the `Devices not shared from any server` or `Actions not shared from any server` you can filter the list so that you are only seeing things that have not been shared with HomeKit at all.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-6-beta.png)
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-add-to-homekit-menu.png)
 
-***HomeKit Name***: The name you want this device to appear as in HomeKit.  You can leave this blank and it will default to the name you use in Indigo.  However, if you are like many folks that give very descriptive names to their Indigo items, you can change that here.  Think of this as the direct replacement for Homebridge Buddy aliases where your "Front Porch Wall Sconce" could now be "Front Porch" in HomeKit.
+### Device | Action
 
-***HomeKit Type***: Under most circumstances you should leave this at the detected type.  Each type defined in **HomeKit Bridge** has been specifically mapped so that the HomeKit device can control the Indigo object properly.  In future versions you will be able to further define this but for now if you choose an incompatible type then that device won't work in HomeKit and may actually generate errors in **HomeKit Bridge**.  Some obvious exceptions would be that a Light Bulb (dimmer device) could be classified as a Switch (on/off only) or an Outlet (on/off only) if you simply wanted the HomeKit graphic to be different but the core functionality to be the same - these devices are mostly interchangeable.
+Select the device or action that you want to share with HomeKit.  If you were using Homebridge Buddy then those actions and devices will have a notation next to them so you can differentiate what you might have been using before.  
 
-***Invert On/Off State***: You can invert the on/off state of certain Indigo devices that have an On/Off ability.  This only changes how it appears in HomeKit in that it will show in HomeKit as On when Indigo shows it as Off or Off when Indigo shows it as On.
+_Note that you can only add a device or action once to the same server, this is to say that if you have a lamp that you have already added to this HomeKit server you cannot add it again as a different name or as a different type of device.  If you want to share the same item multiple times you will need to add it to a different server accessory device.  For this reason you will not see anything already added to this server on the device or action list._
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-7-beta.png)
+Once you select your device or action, more fields appear for you to configure your device or action:
 
-***Add To HomeKit***: Once you have given a name and type to your device, click this button to add it to the list of objects being sent to HomeKit.
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-add-lightbulb.png)
 
-### Adding Objects In Bulk (Fill)
+### HomeKit Name
 
-The simplest way to get all of your Indigo devices over to HomeKit is to just use the **Fill** option.  This will add previously unassigned objects to the server until the maximum number of 99 is reached.  This is to say that if you use the **Fill** option when you have four object then it will add 96 more, while if you use it when no objects have been added it will add 99 objects.
+This is the name you want your device to have when it's in HomeKit (and what you'll ask Siri to control).  Consider that you may have a long descriptive name in Indigo called "Outside Front Porch Sconce LED Light" which works great, but trying to remember all of that could be challenging, not to mention it's a real mouthful to ask Siri to control.  This field lets you give it a more friendly name, say "Porch", so you could ask Siri "Hey Siri, turn on the porch" and that seems much easier.
 
-Unlike when you add devices individually, adding in bulk means that some things have to be assumed since you aren't answering questions on each addition.  For instance, the device type will always default to what **HomeKit Bridge** detects it should be for the given device, the name will always be the same as what is displayed in Indigo and any devices that cannot be automatically mapped to a HomeKit device will be added but you'll be given a warning that you need to customize those devices and they will appear on the device list with an asterisk (*) as a visual clue.
+### HomeKit Type
 
-Once you have added all of your devices you can use the options at the bottom of the page to edit or delete any object added.
+There are a number of different HomeKit devices available to use, not all of them will be compatible with your Indigo device.  In most situations this is automatically detected for you but you can change it if you like.  Just bear in mind that if you try to use a light switch as a thermostat you will likely get unpredictable results and errors, but if you use a light switch as a switch or outlet or lightbulb it will likely work fine.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-fill-1-beta.png)
+Most HomeKit device types have been configured to work with devices that have an "On" state (most Indigo items) or "Sensor" state (most sensors) by default so you are probably safe to experiment with those kinds of Indigo devices.
 
-### Sorting The List
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-homekit-types.png)
 
-Once you have added your Indigo objects to the list you may want to edit or audit what is there.  By default your list is sorted by the object name, with each object also having a prefix of the object type.  So "Action: Zed" would appear after "Device: Alpha" because Z comes after A.  You can also sort by type and then name by changing the combobox and have "Action: Zed" appear before "Device: Alpha" because "Action" comes before "Device", this will also put all objects of the same type together on the list.
+### Invert On/Off State
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-3-beta.png)
+If your device has an "On" state then this option will be available to you and it allows you to reverse the state of your Indigo device as well as all actions sent to it when used with HomeKit.  This can be helpful in situations where your device is opposite of what HomeKit expects.  If you use a device with HomeKit that it says is On but you know is Off then try checking this box.
+
+### Temperature Value is Fahrenheit
+
+HomeKit requires that all temperatures sent to HomeKit are sent in Celsius, and it will then convert it to Fahrenheit if you have setup your HomeKit app to do so.  The problem is that most Indigo devices are not clear that they are using one measurement over the other so this checkbox allows you to specify that you are sending a Fahrenheit device to HomeKit and that it needs to be converted to Celsius first.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-add-thermostat.png)
+
+### Add To HomeKit
+
+When you have finished editing your device click this button and it will be added to the list of items shared with HomeKit.
+
+***
+
+## Editing a Device or Action Group
+
+To edit an item select `Edit (Single Item)` from the **Actions** field, and click `Do Selected Action`.  This will transform the screen to edit mode.
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-edit-1.png)
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-edit-2.png)
+
+Notice that when you are editing that the top portion of the form is locked out and you are given a warning that explains that you are editing a device.  The reason for this is that edit effectively deletes the item from the list so you can edit it and save it back (therefor it works exactly the same as add does).  When in edit mode you cannot save the server configuration until you click `Add To HomeKit`.  If you try then you will be given this warning:
+
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-edit-3.png)
+
+If you hit save again at this point then you will save all the changes you have made up to this point _except_ for the item you are editing, that item will be removed from HomeKit.  Otherwise finish your changes and `Add To HomeKit` first.
+
+***
 
 ### Managing The List
 
-If you want to edit or delete any item on the list you simply need to highlight it, select the action you wish to take and click the ***GO*** button.  In order to edit you can only select one object, while deleting allows you to select as many objects as you wish to delete (with standard Mac controls such as CMD-A or CMD-Click available to you).
+If you want to edit or delete any item on the list you simply need to highlight it, select the action you wish to take and click the `Do Selected Action` button.  In order to edit you can only select one object, while deleting allows you to select as many objects as you wish to delete (with standard Mac controls such as CMD-A or CMD-Click available to you).
 
 You can also select to Delete and Exclude an item from the list, which will remove it from the list and exclude it from all **HomeKit Bridge** dialogs for HomeKit devices.  The list of excluded items can be managed via the plugin menu.
 
@@ -132,10 +161,6 @@ You can also select to Delete and Exclude an item from the list, which will remo
 Another option you have is to Delete and Hide, which will remove the object from the selection but also remove it from the Action or Device list while this configuration dialog is open, allowing you to do things such as Fill and then hide things you don't want to have and then Fill again to add new items.  Once you save or cancel the dialog that cache is flushed so the items will be available again on subsequent edits.
 
 ![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-delete-and-hide-command-beta.png)
-
-When you edit an object on the list it will gray out the other controls and you will be unable to save the server config until you have completed your edit.
-
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-add-5-beta.png)
 
 You will notice that when you reach the 99 object limit that most of the Include section is grayed out, this is so you cannot add any more objects.  When you edit an object you are actually deleting it entirely and putting yourself back at the 98 object state so everything will no longer be gray, when you save it you'll get the message about the 99 object limit and it will save to the list, sorted in the manner you selected.
 
