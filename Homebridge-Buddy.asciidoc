@@ -8,7 +8,7 @@ There are a number of reasons to upgrade from Homebridge Buddy to **HomeKit Brid
 
 ### Devices, Devices, Devices (no, not objects)
 
-This is ***THE*** single biggest reason I ventured down this path.  In the current setup HBB only supports a tiny portion of the over 100 HomeKit devices that are out there.  It's OK squeezing my irrigation system into a strategic set of dimmers, it works fine, but I would rather have the actual irrigation control in HomeKit.  Same goes for fans: call me silly but that stupid graphic makes me happy and having a dimmer switch as my fan makes me sad and sadness apparently makes me code.  Wait until I'm depressed, I'll probably pop out an entire operating system.
+This is ***THE*** single biggest reason I ventured down this path.  In the current setup HBB only supports a tiny portion of the many HomeKit devices that are out there.  It's OK squeezing my irrigation system into a strategic set of dimmers, it works fine, but I would rather have the actual irrigation control in HomeKit.  Same goes for fans: call me silly but that stupid graphic makes me happy and having a dimmer switch as my fan makes me sad and sadness apparently makes me code.  Wait until I'm depressed, I'll probably pop out an entire operating system.
 
 ### Webdeck Is Awesome (And So Is The New Integration)
 
