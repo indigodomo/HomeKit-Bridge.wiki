@@ -1,3 +1,5 @@
+![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/logo.png)
+
 ### HomeKit Bridge Quickstart Guide
 
 This page was designed to get you up and running as quickly as possible using HomeKit with Indigo.  For additional information not covered here make sure you visit the [Server Device page](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Server-Device) which goes into more detail than this guide.
