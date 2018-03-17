@@ -9,7 +9,7 @@ When you first create a server you will first see the server options.  You can s
 
 There isn't much to this, and that is by design.  The intent of this plugin, aside from connecting Indigo and HomeKit, is to make it as simple and as plug-and-play as possible.
 
-![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-options.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-options-rev1.png)
 
 ### In HomeKit [Thermostats are Fahrenheit] | [Thermostats are Celsius]
 
@@ -22,6 +22,32 @@ The prefix is a name that will be added to the front of your HomeKit accessories
 This can be handy when you utilize multiple **HomeKit Bridge** server devices for HomeKit because it allows you to see, at a glance, which device belongs to which server.  Given the above example you could give your security server a prefix of SEC so when you look at HomeKit you can easily identify the security devices.
 
 This is not required and, generally, most people leave this blank.
+
+### Model Source and Firmware Source
+
+These fields allow you to change what appears in your HomeKit app when you view the details of a device.  You can select from any of the following options:
+
+For model:
+
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-options-model.png)
+
+For firmware:
+
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-options-firmware.png)
+
+The options you can select are:
+
+* **Indigo device model**: If the Indigo device has this attribute it will be used for this value
+* **Indigo device model & submodel**: If the Indigo device has these attributes they will be used for this value in the form of `Model: Submodel`, i.e., "Hue Bulb: Color"
+* **Indigo item name**: If you want the Indigo name of your device to be in the details so that you can refer to it when you are using an alias
+* **Indigo device type**: The native Indigo device type, such as `DimmerDevice` or `Relay`
+* **Indigo device version**: If the Indigo device has this attribute it will be used for this value, if it does not then the version of Indigo will be used instead
+* **Plugin name**: If the Indigo device is from a plugin then the full plugin name will display here, i.e., `EPS - Homebridge Buddy`
+* **Plugin device type**: If the Indigo device is from a plugin then the plugins' device type will display here, i.e., `Homebridge-Wrapper`
+* **Plugin version**: If the Indigo type is from a plugin then the plugin version will display here, otherwise it will display the Indigo version
+
+When changed the details will change:
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-options-model-firmware-homeapp.png)
 
 ### Auto Start
 
