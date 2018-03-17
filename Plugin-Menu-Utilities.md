@@ -13,13 +13,13 @@ In addition to the functions that the server provides, there are also additional
 
 Because you can run multiple servers you may find yourself needing to move an object between two servers and this utility helps you do that easily without the need for you to recreate your object on the new server and delete it from the old one.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/menu-move-items-between-servers-beta.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/menu-move-items-between-servers-beta.png)
 
 The use of this function is fairly self explanatory, you select a source and destination server and the list of items on the source are presented so you can select which objects you wish to move, then click Execute when done.
 
 If the destination server already references the object you want to move then it will be noted on the list as being _Unmovable_ and it will remain on the source server.  If the destination server already has an object with the same name as an object you are moving then the list will note _Will Rename_ and that object will have **Copy** (or Copy 2, Copy 3, etc) added to the end of its name to differentiate it from the other device(s) bearing that name.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/menu-move-items-between-servers-screen-beta.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/menu-move-items-between-servers-screen-beta.png)
 
 ***
 
@@ -28,7 +28,7 @@ If the destination server already references the object you want to move then it
 
 If you have a large Indigo device library or a lot of devices that you just never want to use with HomeKit then this feature allows you to tag any of your devices or action groups as excluded so they never show up in any **HomeKit Bridge** dialog for sending to HomeKit.  Likewise you can use this feature to show objects that you have previously excluded.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/menu-manage-hidden-objects-beta.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/menu-manage-hidden-objects-beta.png)
 
 ### Excluding Objects
 
@@ -36,7 +36,7 @@ You can exclude objects in two ways.  One is from the [server configuration usin
 
 Start by selecting the object type you wish to exclude and the list below it will show you the objects that are not yet excluded.  Using standard Mac list controls you can select as many items on the list that you want to exclude and then click Hide These Items.  You will now see your excluded items below.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/manage-hidden-objects-screen-beta.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/manage-hidden-objects-screen-beta.png)
 
 ### Including Previously Excluded Objects
 
@@ -72,7 +72,7 @@ This **Device Action** will report precisely what is being sent to HomeKit if it
 
 This **Plugin Action** will allow you to see how HomeKit will see your selected device when it is acting as a particular HomeKit device.  This can be a very good diagnostic tool to figure out why your device may not be working properly as the information that will be sent to your log is essentially what HomeKit will see, so if the values are incorrect in this utility they will be incorrect in HomeKit as well.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/adv-plugin-actions-simulation-beta2.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/adv-plugin-actions-simulation-beta2.png)
 
 * **Device**: The Indigo device to simulate
 * **HomeKit Type**: What you want this device to be in HomeKit
@@ -146,7 +146,7 @@ This will always create a folder called **HomeKit Bridge** in Indigo and any ser
 
 _It should be noted that Homebridge Buddy Alias devices will not migrate since their function is negated by this plugin.  The alias devices will appear in the plugin just as they did in Homebridge Buddy except the plugin will reference the native device rather than the alias.  Once migrated you can remove your alias devices safely._
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/adv-plugin-actions-hbb-migration-beta2.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/adv-plugin-actions-hbb-migration-beta2.png)
 
 Once the migration has completed feel free to edit the server to change device types or alias names on the migrated items.
 
