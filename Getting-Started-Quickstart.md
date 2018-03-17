@@ -1,4 +1,4 @@
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/logo.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/logo.png)
 
 ### HomeKit Bridge Quickstart Guide
 
@@ -28,7 +28,7 @@ Click on the `Source code (zip)` link to download the full Git source to your co
 
 On the computer running Indigo server double click the `EPS HomeKit Bridge.indigoPlugin` file and Indigo will prompt you to install **HomeKit Bridge**.  You should then immediately see the plugin configuration window:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/plugin-configuration.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/plugin-configuration.png)
 
 You can simply click `Save` to complete this step.
 
@@ -40,11 +40,11 @@ If you previously disabled Homebridge Buddy for the installation, you can re-ena
 
 The migration feature is located in the Advanced Plugin Actions.  To get to here click on your Plugins menu, select HomeKit Bridge and click `Advanced Plugin Actions`:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/plugin-menu-advanced-plugin-actions.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/plugin-menu-advanced-plugin-actions.png)
 
 You'll see this window:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/plugin-menu-advanced-plugin-actions-window.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/plugin-menu-advanced-plugin-actions-window.png)
 
 Drop down the field labeled `Plugin Action` at the bottom and select `Migrate From Homebridge Buddy`, then click the `Execute` button below it.
 
@@ -56,11 +56,11 @@ Once completed you'll have a series of entries in your log file regarding the im
 
 This plugin is relatively simple in that the only thing you need in order to start using HomeKit is to create a device under this plugin.  To do that you go to your devices and click `New` at the top of the list, on the window that appears you will select the Type as `HomeKit Bridge` and the Model as `HomeKit Accessory Server`:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-initial-setup.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-initial-setup.png)
 
 The first screen you'll be brought to is the Server Options window (as indicated at the top of the window for the field `Option Screen`):
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-server-options.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-server-options.png)
 
 The only thing you need to change in this area is the field labeled `HomeKit thermostats are`.  This represents if you want your HomeKit thermostats to be shown in Celsius or Fahrenheit.  This will not do any conversions between Indigo and HomeKit, it's for the HomeKit user interface (UI).
 
@@ -70,7 +70,7 @@ You may now proceed to the next step.
 
 From the server configuration window change `Option Screen` at the top of this window to `Manage Devices and Action Groups` and your screen will change to the following:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-manage-devices.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-manage-devices.png)
 
 There is a lot going on here but it's pretty simple to figure out.  Since this is a quick start we won't be going over every possible option, instead we are trying to get your first device added to HomeKit.  In that light, this window is all ready to accept your first device.
 
@@ -80,13 +80,13 @@ _A Note About Naming: Bear in mind that you are not simply creating control page
 
 Now that you have chosen a device and an alias, you are given the option to tell HomeKit what kind of device this is.  In many, if not most, cases this is automatically detected for you but your circumstances may be different so you can change the type to be any supported type:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-homekit-types.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-homekit-types.png)
 
 _A Note About HomeKit Types: You'll notice that some devices say "3rd Party Only" or "Experimental".  The 3rd party devices are devices that are not supported in Apple's Home app but are supported in other apps such as Eve.  Experimental devices are devices that do not yet work at all and are still being developed._
 
 Once you have made your selections, click `Add To HomeKit` to add the device, and you will then see it in the list above:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-item-added.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-item-added.png)
 
 You can now click `Save` and your server is ready.  It should automatically start as soon as it's been saved.
 
@@ -94,31 +94,31 @@ You can now click `Save` and your server is ready.  It should automatically star
 
 Adding to HomeKit is relatively simple.  Start by opening your HomeKit app, such as Apple's Home app.  You'll see a screen similar to the following:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/home-empty.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/home-empty.png)
 
 Click on the `Add Accessory` button to add your new server.  When you do you'll see this screen:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/home-add-accessory.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/home-add-accessory.png)
 
 Select the option at the bottom labeled `Don't Have a Code or Can't Scan`, you'll then be shown a list of accessories that have not yet been attached to HomeKit:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/home-select-accessory.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/home-select-accessory.png)
 
 Tap on the accessory that you want to add, in this case whatever you named your new server.  The app will warn you that it is an uncertified accessory, just `Add Anyway` to proceed.  It will now ask you to enter the HomeKit setup code:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/home-setup-code.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/home-setup-code.png)
 
 All **HomeKit Bridge** servers will default to the same setup code: **031-45-154**.  As soon as you type that it will accept the code and add your server:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/home-code-accepted.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/home-code-accepted.png)
 
 And you will now be asked to configure the devices attached to your new server:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/home-setup-devices.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/home-setup-devices.png)
 
 Simply click next through each device you add until complete.  In the future you won't see this window unless you add a new server as new devices will just appear inside of HomeKit.  When complete your devices should show up in your HomeKit app:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/home-screen.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/home-screen.png)
 
 Now you can either tap, tap-and-hold or dictate your commands.  "Hey Siri, turn on the bedroom".
 
