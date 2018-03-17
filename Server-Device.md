@@ -9,7 +9,7 @@ When you first create a server you will first see the server options.  You can s
 
 There isn't much to this, and that is by design.  The intent of this plugin, aside from connecting Indigo and HomeKit, is to make it as simple and as plug-and-play as possible.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-options.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-options.png)
 
 ### In HomeKit [Thermostats are Fahrenheit] | [Thermostats are Celsius]
 
@@ -39,7 +39,7 @@ The values in this section directly impact the Homebridge service that links Hom
 
 By default all settings are automatically created.  **HomeKit Bridge** will verify that no other service on the Mac running Indigo is using the ports we want to use (and if a port is in use it will keep trying new ports until an available port is found) and that no other **HomeKit Bridge** Server nor Homebridge Buddy server is wanting to use a particular port or username.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-parameters-auto.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-parameters-auto.png)
 
 ### Override Automatic Settings
 
@@ -47,7 +47,7 @@ When you check this box you are able to manually specify the three primary setti
 
 ***It is important to note that changing the user or port will likely result in your HomeKit app not being able to communicate with Indigo any longer, requiring you to remove the HomeKit server from your HomeKit app and re-adding it.  Once this occurs it cannot be undone, if HomeKit loses connection because you changed these settings and then you change them back, HomeKit almost never recovers.***
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-parameters-manual.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-parameters-manual.png)
 
 ### HB User
 
@@ -75,17 +75,17 @@ Before you can use HomeKit you must select what Indigo items (i.e., devices or a
 
 While this section looks quite simple there is actually quite a bit of things going on behind the scene.  Just this portion of the server configuration took many hours of programming to get dialed in!
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-manage-devices-2.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-manage-devices-2.png)
 
 **Option Screen**: Use this field to change which screen to view on the server configuration
 
 **Sort Order**: Change this field to change how the items you have added are sorted in the item list, you can view them either by the Indigo type they are (device/action) and then by name or you can sort the list by name so that your devices and actions are sorted together.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-item-list-sort.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-item-list-sort.png)
 
 **Action**: These are the things you can do with the item list when you select one or more of the items on the list.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-actions.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-actions.png)
 
 ## Adding A New Device or Action Group
 
@@ -95,7 +95,7 @@ By default when you open your server configuration the window will be in "add mo
 
 This is where you will select the filter for what Indigo items you want to view that you wish to add to HomeKit.  This can be devices or actions but can also further be filtered to not show you any items that you have sent to HomeKit at all.  Because you can have multiple HomeKit Accessory Servers you may want to have different devices on different servers and by using the `Devices not shared from any server` or `Actions not shared from any server` you can filter the list so that you are only seeing things that have not been shared with HomeKit at all.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-add-to-homekit-menu.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-add-to-homekit-menu.png)
 
 ### Device | Action
 
@@ -105,7 +105,7 @@ _Note that you can only add a device or action once to the same server, this is 
 
 Once you select your device or action, more fields appear for you to configure your device or action:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-add-lightbulb.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-add-lightbulb.png)
 
 ### HomeKit Name
 
@@ -117,7 +117,7 @@ There are a number of different HomeKit devices available to use, not all of the
 
 Most HomeKit device types have been configured to work with devices that have an "On" state (most Indigo items) or "Sensor" state (most sensors) by default so you are probably safe to experiment with those kinds of Indigo devices.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-homekit-types.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-homekit-types.png)
 
 ### Invert On/Off State
 
@@ -127,7 +127,7 @@ If your device has an "On" state then this option will be available to you and i
 
 HomeKit requires that all temperatures sent to HomeKit are sent in Celsius, and it will then convert it to Fahrenheit if you have setup your HomeKit app to do so.  The problem is that most Indigo devices are not clear that they are using one measurement over the other so this checkbox allows you to specify that you are sending a Fahrenheit device to HomeKit and that it needs to be converted to Celsius first.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-add-thermostat.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-add-thermostat.png)
 
 ### Add To HomeKit
 
@@ -139,12 +139,12 @@ When you have finished editing your device click this button and it will be adde
 
 To edit an item select `Edit (Single Item)` from the **Actions** field, and click `Do Selected Action`.  This will transform the screen to edit mode.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-edit-1.png)
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-edit-2.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-edit-1.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-edit-2.png)
 
 Notice that when you are editing that the top portion of the form is locked out and you are given a warning that explains that you are editing a device.  The reason for this is that edit effectively deletes the item from the list so you can edit it and save it back (therefor it works exactly the same as add does).  When in edit mode you cannot save the server configuration until you click `Add To HomeKit`.  If you try then you will be given this warning:
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-config-edit-3.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-config-edit-3.png)
 
 If you hit save again at this point then you will save all the changes you have made up to this point _except_ for the item you are editing, that item will be removed from HomeKit.  Otherwise finish your changes and `Add To HomeKit` first.
 
@@ -156,16 +156,16 @@ If you want to edit or delete any item on the list you simply need to highlight 
 
 You can also select to Delete and Exclude an item from the list, which will remove it from the list and exclude it from all **HomeKit Bridge** dialogs for HomeKit devices.  The list of excluded items can be managed via the plugin menu.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-delete-and-exclude-command-beta.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-delete-and-exclude-command-beta.png)
 
 Another option you have is to Delete and Hide, which will remove the object from the selection but also remove it from the Action or Device list while this configuration dialog is open, allowing you to do things such as Fill and then hide things you don't want to have and then Fill again to add new items.  Once you save or cancel the dialog that cache is flushed so the items will be available again on subsequent edits.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-delete-and-hide-command-beta.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-delete-and-hide-command-beta.png)
 
 You will notice that when you reach the 99 object limit that most of the Include section is grayed out, this is so you cannot add any more objects.  When you edit an object you are actually deleting it entirely and putting yourself back at the 98 object state so everything will no longer be gray, when you save it you'll get the message about the 99 object limit and it will save to the list, sorted in the manner you selected.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-fill-2-beta.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-include-fill-2-beta.png)
 
 Once you have gotten the notice that you have reached the 99 device limit, you will be unable to add any more objects to the server.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/blob/master/images/server-include-fill-3-beta.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/server-include-fill-3-beta.png)
