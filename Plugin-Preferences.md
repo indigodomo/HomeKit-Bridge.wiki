@@ -10,7 +10,7 @@ This allows **HomeKit Bridge** to raise alerts on your HomeKit when a device's b
 
 In this example your HomeKit icon will show an exclamation on the screen indicating there is a problem with the device and when you tap on it for more details it will tell you there is a low battery when your battery falls to 20% or less.
 
-![](https://github.com/Colorado4Wheeler/HomeKit-Bridge/raw/master/images/plugin-prefs-beta-1.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/plugin-prefs-beta-1.png)
 
 ## Complications
 
