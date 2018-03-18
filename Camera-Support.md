@@ -4,7 +4,11 @@
 
 ## How It Works
 
-Adding a camera to your **HomeKit Bridge** Accessory Server is just like adding any other device, except you select the `Camera RTP Stream Management` HomeKit type.  When you select a support plugin device (i.e., SecuritySpy) then this is all you need to do for it to be accessible to HomeKit.  No further configuration is needed.
+Adding a camera to your **HomeKit Bridge** Accessory Server is just like adding any other device, except you select the `Camera RTP Stream Management` HomeKit type.  When you select a supported plugin device (i.e., SecuritySpy camera device) then this is all you need to do for it to be accessible to HomeKit.  No further configuration is needed.
+
+## The Other Option
+
+There's another option you can get to via the device lookup filter that will give a warning window and a bunch of fields, **DO NOT USE THIS** because that's an ongoing development project that may or may not make it to the final product.
 
 ## Adding to HomeKit
 
