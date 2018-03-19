@@ -10,10 +10,20 @@ This allows **HomeKit Bridge** to raise alerts on your HomeKit when a device's b
 
 In this example your HomeKit icon will show an exclamation on the screen indicating there is a problem with the device and when you tap on it for more details it will tell you there is a low battery when your battery falls to 20% or less.
 
-![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/plugin-prefs-beta-1.png)
+![](https://github.com/Colorado4Wheeler/WikiDocs/blob/master/HomeKit-Bridge/plugin-prefs-beta-2.png)
 
-## Complications
+## Camera Settings
 
-By default Complications are enabled to make it easier on the end user.  Instead of adding a thermostat, for example, and then having to read the documentation or ask on the forums about where to see the fan, it will just automatically add both when a thermostat is selected from the object list.  
+Every camera and every camera system is slightly different and you may need to change some of the settings to dial in your cameras for smoother streaming.  These settings impact all cameras and if you change them you will need to reload any servers that have cameras on them for the settings to be reflected in HomeKit.
 
-You can enable or disable this behavior in the plugin preferences.  You can also leave the behavior enabled and turn off the dialogs if you have a lot of devices with complications and don't want to be reminded about adding a complication.
+### Camera Bitrate
+
+The bitrate of the camera in kbit/s that you want to stream at.  You might think higher is better, and in some cases it is, but bear in mind that if you are using something like SecuritySpy that increasing this setting could overload your SecuritySpy software and cause worse performance. 
+
+### Camera Packet Size
+
+You can use any value between 188 and 1316 in increments of 188.  By default the largest packet size is already used but you can reduce this if you find that your video is choppy.
+
+### Enable Camera Stream Debugging
+
+When checked all of your cameras will report streaming debug data to the [Homebridge Log](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Plugin-Menu-Utilities#show-homebridge-log) (found under Advanced Plugin Actions or in the config folder) so you can dial in your camera settings.
