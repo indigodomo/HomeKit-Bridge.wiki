@@ -42,7 +42,7 @@ __Default Indigo Values__:
 __Default Indigo Values__:
 
 * AirQuality: **sensorValue** (SensorDevice)
-* StatusActive: **TBD**
+* StatusActive: **onState** (all)
 * StatusFault: **TBD**
 * CarbonMonoxideLevel: **TBD**
 * Name: **TBD**
@@ -210,10 +210,10 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **Calculated** (SenseMeFanToggle) | **fanIsOn** (ThermostatDevice)
 * RotationDirection: **TBD**
 * Name: **TBD**
-* RotationSpeed: **speedLevel** (SpeedControlDevice) | **brightness** (DimmerDevice)
+* RotationSpeed: **speedLevel** (SpeedControlDevice) | **Calculated** (SenseMeFanSpeed) | **brightness** (DimmerDevice)
 
 
 ***
@@ -227,11 +227,11 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* Active: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* Active: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **Calculated** (SenseMeFanToggle) | **fanIsOn** (ThermostatDevice)
 * LockPhysicalControls: **TBD**
 * Name: **TBD**
 * RotationDirection: **TBD**
-* RotationSpeed: **speedLevel** (SpeedControlDevice) | **brightness** (DimmerDevice)
+* RotationSpeed: **speedLevel** (SpeedControlDevice) | **Calculated** (SenseMeFanSpeed) | **brightness** (DimmerDevice)
 * CurrentFanState: **TBD**
 * SwingMode: **TBD**
 * TargetFanState: **TBD**
@@ -351,7 +351,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CurrentRelativeHumidity: **sensorValue** (all) | **relativeHumidity** (Device.com.fogbert.indigoplugin.wunderground.wunderground) | **humidityInput1** (ThermostatDevice)
+* CurrentRelativeHumidity: **Humidity** (Device.com.karlwachs.piBeacon.i2cBMExx) | **sensorValue** (all) | **relativeHumidity** (Device.com.fogbert.indigoplugin.wunderground.wunderground) | **humidityInput1** (ThermostatDevice)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -429,12 +429,12 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **status.connected** (Device.com.perceptiveautomation.indigoplugin.airfoilpro.speaker) | **fanIsOn** (ThermostatDevice)
+* On: **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **status.connected** (Device.com.perceptiveautomation.indigoplugin.airfoilpro.speaker) | **binaryOutput1** (MultiIODevice) | **onState** (all) | **Calculated** (SenseMeLightToggle)
 * Hue: **hsbkHue** (DimmerDevice.com.autologplugin.indigoplugin.lifxcontroller.lifxDevice) | **Calculated** (HSL) | **hue** (DimmerDevice.com.nathansheldon.indigoplugin.HueLights.hueBulb)
 * Saturation: **hsbkSaturation** (DimmerDevice.com.autologplugin.indigoplugin.lifxcontroller.lifxDevice) | **Calculated** (HSL) | **saturation** (DimmerDevice.com.nathansheldon.indigoplugin.HueLights.hueBulb)
 * ColorTemperature: **hsbkKelvin** (DimmerDevice.com.autologplugin.indigoplugin.lifxcontroller.lifxDevice) | **Calculated** (HSL) | **colorTemp** (DimmerDevice.com.nathansheldon.indigoplugin.HueLights.hueBulb)
 * Name: **TBD**
-* Brightness: **speedLevel** (SpeedControlDevice) | **volume** (Device.com.perceptiveautomation.indigoplugin.airfoilpro.speaker) | **brightness** (DimmerDevice)
+* Brightness: **speedLevel** (SpeedControlDevice) | **Calculated** (SenseMeLightLevel) | **volume** (Device.com.perceptiveautomation.indigoplugin.airfoilpro.speaker) | **brightness** (DimmerDevice)
 
 
 ***
@@ -482,7 +482,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* MotionDetected: **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* MotionDetected: **motion** (Device.org.cynic.securityspy.camera) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -501,7 +501,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* OccupancyDetected: **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* OccupancyDetected: **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **Calculated** (piBeaconStatus) | **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -612,7 +612,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* On: **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
+* On: **recording** (Device.org.cynic.securityspy.camera) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone)
 
 
 ***
@@ -626,7 +626,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CurrentTemperature: **Calculated** (sensorTemperature) | **Calculated** (wuTemperature) | **Calculated** (thermTemperature) | **Calculated** (wsTemperature)
+* CurrentTemperature: **Temperature** (Device.com.karlwachs.piBeacon.i2cTMP102) | **temp** (Device.com.fogbert.indigoplugin.wunderground.wunderground) | **temperatureInput1** (ThermostatDevice) | **sensorValue** (SensorDevice) | **Temperature** (Device.com.karlwachs.piBeacon.i2cMS5803) | **Temperature** (Device.com.karlwachs.piBeacon.i2cBMExx) | **temperature_F** (Device.com.perceptiveautomation.indigoplugin.weathersnoop.ws3station)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -645,14 +645,14 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CurrentHeatingCoolingState: **Calculated** (thermHVACMode)
+* CurrentHeatingCoolingState: **Calculated** (nestHvacMode) | **Calculated** (thermHVACMode)
 * TargetTemperature: **Calculated** (thermTemperatureSetPoint)
 * TemperatureDisplayUnits: **Calculated** (serverCorFSetting)
-* CurrentTemperature: **Calculated** (thermTemperature)
-* TargetHeatingCoolingState: **Calculated** (thermHVACMode)
-* HeatingThresholdTemperature: **Calculated** (thermHeatSet)
+* CurrentTemperature: **temperatureInput1** (ThermostatDevice)
+* TargetHeatingCoolingState: **Calculated** (thermHVACModeSet)
+* HeatingThresholdTemperature: **heatSetpoint** (ThermostatDevice)
 * TargetRelativeHumidity: **TBD**
-* CoolingThresholdTemperature: **Calculated** (thermCoolSet)
+* CoolingThresholdTemperature: **coolSetpoint** (ThermostatDevice)
 * Name: **TBD**
 * CurrentRelativeHumidity: **humidityInput1** (ThermostatDevice)
 
@@ -1612,7 +1612,7 @@ __Default Indigo Values__:
 ### TargetTemperature
 
 	value = 0.0
-	maxValue = 35
+	maxValue = 38
 	minValue = 10
 	readonly = False
 	notify = True
