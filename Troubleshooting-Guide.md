@@ -4,7 +4,9 @@ Let's face it, this is a complicated plugin.  For all intents and purposes it is
 
 That being said, you should try to be self sufficient as much as possible, this is a free plugin and there isn't a staff on hand to answer all your questions or assist with every issue you might have.  You can make this easier all around if you try some of these common troubleshooting techniques.
 
-## Cameras Not Working
+* [Cameras Not Showing Video](#cameras-not-working)
+
+## Cameras Not Showing Video
 
 Especially if it broke between releases and there were no major updates to the camera integration you should try a few diagnostics.
 
