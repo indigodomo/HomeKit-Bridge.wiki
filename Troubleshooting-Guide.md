@@ -56,12 +56,12 @@ If there were any problems with your camera feeds they should be showing up in t
 	[2018-3-28 15:25:54] [Camera-ffmpeg] Initializing Camera-ffmpeg platform...
 	[2018-3-28 15:25:54] Loading 0 accessories...
 	[2018-3-28 15:25:54] [HomeKit Bridge Server] Listening on port 8454
-	[2018-3-28 15:25:54] Basement Camera is running on port 51431.
-	[2018-3-28 15:25:54] Driveway Camera is running on port 51432.
-	[2018-3-28 15:25:54] Front Camera is running on port 51433.
-	[2018-3-28 15:25:54] Garage Camera is running on port 51434.
-	[2018-3-28 15:25:54] Greatroom Camera is running on port 51435.
-	[2018-3-28 15:25:54] Roving Camera is running on port 51436.
+	[2018-3-28 15:25:54] Camera 1 is running on port 51431.
+	[2018-3-28 15:25:54] Camera 2 is running on port 51432.
+	[2018-3-28 15:25:54] Camera 3 is running on port 51433.
+	[2018-3-28 15:25:54] Camera 4 is running on port 51434.
+	[2018-3-28 15:25:54] Camera 5 is running on port 51435.
+	[2018-3-28 15:25:54] Camera 6 is running on port 51436.
 	[2018-3-28 15:25:54] [HomeKit Bridge Server] HomeKit Bridge request: http://127.0.0.1:8558/HomeKit?cmd=deviceList&serverId=731949716
 	[2018-3-28 15:25:56] [HomeKit Bridge Server] Discovered Device Lightbulb (ID eaf4361d458682eec5f87941ffe45f907744fcbe6ac938e8847df5f2c025046b): Camera Test Device
 	[2018-3-28 15:25:56] [HomeKit Bridge Server] Created 1 accessories
