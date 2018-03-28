@@ -4,7 +4,25 @@ Let's face it, this is a complicated plugin.  For all intents and purposes it is
 
 That being said, you should try to be self sufficient as much as possible, this is a free plugin and there isn't a staff on hand to answer all your questions or assist with every issue you might have.  You can make this easier all around if you try some of these common troubleshooting techniques.
 
+**Table of Contents**
 * [Cameras Not Showing Video](#cameras-not-working)
+* [Everything Shows as "No Response"](#everything-shows-as-no-response)
+
+***
+
+## Everything Shows as "No Response"
+
+Is it "everything" or is it **everything**?  It's easy to think it's all hung up but do you have multiple servers and can you confirm that devices across multiple servers are not responding?
+
+You have two choices when this happens.  If it's just one server that seems impacted, restart that server by going into Indigo and turning off and then turning on the server, this will validate the folder, rebuild the configuration and restart Homebridge and likely fix your problem.
+
+If it's all devices then restart the plugin and see if that resolves the issue.  It probably won't but it's worth a try.  Also try restarting your computer itself, there could be a rogue process interfering with communication.
+
+If you have tried everything then it's likely that your HomeKit data has gotten corrupted.  Nobody knows why this happens but it does happen - to some more than others.  There are folks that haven't had a glitch in years and others that cannot seem to stabilize.
+
+If your HomeKit is messed up then the first thing you should try to do is delete the accessory for your **HomeKit Bridge** servers, this should allow you to re-add them again.  Yes, it's a pain, but that works 95% of the time.
+
+If you cannot seem to keep things stable then you should remove every home you have added to HomeKit, give it an hour to propagate to all of your various HomeKit enabled iPhones, Apple TV's and iPads and then start a fresh home because it's likely that your entire setup is problematic.
 
 ***
 
