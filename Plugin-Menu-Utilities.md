@@ -79,58 +79,120 @@ This **Plugin Action** will allow you to see how HomeKit will see your selected 
 * **Invert On/Off**: So you can see what happens if you invert the On/Off state (requires the device has On/Off ability natively)
 * **Include device data dump**: This will output the full device data as well as the simulation data, this may be handy when reporting and issue where it's unclear why a device may be reporting to HomeKit incorrectly
 
-Once you set the options and select _Execute Action_ you should see something similar to the following:
+Once you set the options and select _Execute Action_ you should see something similar to the following (note the instructions for what to select if you are copy and pasting to Git or the forums, this is important to make sure the information is posted in a way that is easily read):
 
-	   HomeKit Bridge                  Simulating HomeKit values for Bar
-	   HomeKit Bridge                  ##### DEVICE SIMULATION DATA #####
-	   HomeKit Bridge                  Service : 
-		alias : Bar
-		model : 
+	   HomeKit Bridge                  Simulating HomeKit values for TV
+
+	--- SIMULATION COPY-AND-PASTE INSTRUCTIONS ---
+
+	If pasting to Git copy BETWEEN [code] and [/code] and paste to Git,
+	if pasting to the forums, copy INCLUDING [code] AND [/code] and paste
+	to the forum.
+
+
+
+	--- COPY FROM BELOW THIS LINE, NOT ABOVE ---
+
+		[code]
+		##### DEVICE DATA DUMP #####
+	
+		address : 
+		batteryLevel : None
+		buttonGroupCount : 0
+		configured : True
+		description : Virtual device
+		deviceTypeId : pseudoRelay
+		displayStateId : onOffState
+		displayStateImageSel : PowerOff
+		displayStateValRaw : False
+		displayStateValUi : off
+		enabled : True
+		energyAccumBaseTime : None
+		energyAccumTimeDelta : None
+		energyAccumTotal : None
+		energyCurLevel : None
+		errorState : 
+		folderId : 1243417866
+		globalProps : MetaProps : (dict)
+			 com.perceptiveautomation.indigoplugin.devicecollection : (dict)
+				  doToggle : false (bool)
+				  executionType : actionGroup (string)
+				  offActionGroup : 1077979551 (string)
+				  onActionGroup : 1077979551 (string)
+				  statusRequestActionGroup :  (string)
+				  statusVariable : 1877112539 (string)
+				  supportsStatusRequest : true (bool)
+				  toggleActionGroup :  (string)
+		id : 1625450171
+		lastChanged : 2018-04-02 22:58:22
+		lastSuccessfulComm : 2018-04-02 22:58:22
+		ledStates : []
+		model : Virtual On/Off Device
+		name : TV
+		onState : False
+		ownerProps : com.perceptiveautomation.indigoplugin.devicecollection : (dict)
+			 doToggle : false (bool)
+			 executionType : actionGroup (string)
+			 offActionGroup : 1077979551 (string)
+			 onActionGroup : 1077979551 (string)
+			 statusRequestActionGroup :  (string)
+			 statusVariable : 1877112539 (string)
+			 supportsStatusRequest : true (bool)
+			 toggleActionGroup :  (string)
+		pluginId : com.perceptiveautomation.indigoplugin.devicecollection
+		pluginProps : com.eps.indigoplugin.homekit-bridge : (dict)
+		protocol : Plugin
+		remoteDisplay : True
+		states : States : (dict)
+			 onOffState : off (on/off bool)
 		subModel : 
-		indigoType : indigo.DimmerDevice
-		pluginType : indigo.DimmerDevice.com.eps.indigoplugin.homebridge.Homebridge-Wrapper
-		type : Lightbulb
-		desc : Lightbulb
-		objId : 853670142
-		required : (List)
-			On : False
-		optional : (List)
-			Hue
-			Saturation
-			ColorTemperature
-			Name
-			Brightness : 0
-		native : True
-		requiresPlugin : (List)
-		actions : (List)
-			Action : (HomeKitAction)
-				Characteristic : On
-				When : equal
-				Value : False (bool)
-				Value2 : 0 (bool)
-				Command : device.turnOff
-				Arguments : [853670142]
-				monitors : {853670142: 'attr_onState'}
-			Action : (HomeKitAction)
-				Characteristic : On
-				When : equal
-				Value : True (bool)
-				Value2 : 0 (bool)
-				Command : device.turnOn
-				Arguments : [853670142]
-				monitors : {853670142: 'attr_onState'}
-			Action : (HomeKitAction)
-				Characteristic : Brightness
-				When : between
-				Value : 0 (int)
-				Value2 : 100 (int)
-				Command : dimmer.setBrightness
-				Arguments : [853670142, '=value=']
-				monitors : {853670142: 'attr_brightness'}
-		loadOptional : False
-		characterDict : (Dict)
-			On : False
-			Brightness : 0
+		supportsAllLightsOnOff : False
+		supportsAllOff : False
+		supportsStatusRequest : True
+		version : None
+	
+		##### DEVICE SIMULATION DATA #####
+	
+		Service : 
+			alias : TV
+			model : 
+			subModel : 
+			indigoType : indigo.RelayDevice
+			pluginType : indigo.RelayDevice.com.perceptiveautomation.indigoplugin.devicecollection.pseudoRelay
+			type : Switch
+			desc : Switch
+			objId : 1625450171
+			serverId : 1369872168
+			invertOnState : False
+			convertFahrenheit : False
+			required : (List)
+				On : False
+			optional : (List)
+			native : True
+			requiresPlugin : (List)
+			actions : (List)
+				Action : (HomeKitAction)
+					Characteristic : On
+					When : equal
+					Value : False (bool)
+					Value2 : 0 (bool)
+					Command : device.turnOff
+					Arguments : [1625450171]
+					monitors : {1625450171: 'attr_onState'}
+				Action : (HomeKitAction)
+					Characteristic : On
+					When : equal
+					Value : True (bool)
+					Value2 : 0 (bool)
+					Command : device.turnOn
+					Arguments : [1625450171]
+					monitors : {1625450171: 'attr_onState'}
+			loadOptional : False
+			characterDict : (Dict)
+				On : False
+	
+
+		[/code]
 
 
 ***
