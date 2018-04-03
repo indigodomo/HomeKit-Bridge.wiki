@@ -17,7 +17,7 @@ Is it "everything" or is it **everything**?  It's easy to think it's all hung up
 
 You have two choices when this happens.  If it's just one server that seems impacted, restart that server by going into Indigo and turning off and then turning on the server, this will validate the folder, rebuild the configuration and restart Homebridge and likely fix your problem.
 
-If it's all devices then restart the plugin and see if that resolves the issue.  It probably won't but it's worth a try.  Also try restarting your computer itself, there could be a rogue process interfering with communication.
+If it's all devices then restart the plugin and see if that resolves the issue.  This will almost always fix the problem because Homebridge may be hung up.  Also try restarting your computer itself, there could be a rogue process interfering with communication.  If this happens regularly you might consider using [the action to restart your server](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Actions#restart-accessory-server) or [the action to restart multiple servers](https://github.com/Colorado4Wheeler/HomeKit-Bridge/wiki/Actions#restart-all-accessory-servers) every 8-12 hours to see if this helps alleviate the problem.
 
 If you have tried everything then it's likely that your HomeKit data has gotten corrupted.  Nobody knows why this happens but it does happen - to some more than others.  There are folks that haven't had a glitch in years and others that cannot seem to stabilize.
 
