@@ -7,7 +7,7 @@ What follows is our definition of the [Services](#services) and [Characteristics
 ***
 ## Services
 
-**Index**: [AirPurifier](#airpurifier) | [AirQualitySensor](#airqualitysensor) | [BatteryService](#batteryservice) | [CameraRTPStreamManagement](#camerartpstreammanagement) | [CarbonDioxideSensor](#carbondioxidesensor) | [CarbonMonoxideSensor](#carbonmonoxidesensor) | [ContactSensor](#contactsensor) | [Door](#door) | [Doorbell](#doorbell) | [Fan](#fan) | [Fanv2](#fanv2) | [Faucet](#faucet) | [FilterMaintenance](#filtermaintenance) | [GarageDoorOpener](#garagedooropener) | [HeaterCooler](#heatercooler) | [HumidifierDehumidifier](#humidifierdehumidifier) | [HumiditySensor](#humiditysensor) | [IrrigationSystem](#irrigationsystem) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [OccupancySensor](#occupancysensor) | [Outlet](#outlet) | [SecuritySystem](#securitysystem) | [Slat](#slat) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat) | [Valve](#valve) | [Window](#window) | [WindowCovering](#windowcovering)
+**Index**: [AirPurifier](#airpurifier) | [AirQualitySensor](#airqualitysensor) | [BatteryService](#batteryservice) | [CameraRTPStreamManagement](#camerartpstreammanagement) | [CarbonDioxideSensor](#carbondioxidesensor) | [CarbonMonoxideSensor](#carbonmonoxidesensor) | [ContactSensor](#contactsensor) | [Door](#door) | [Doorbell](#doorbell) | [Fan](#fan) | [Fanv2](#fanv2) | [Faucet](#faucet) | [FilterMaintenance](#filtermaintenance) | [GarageDoorOpener](#garagedooropener) | [HeaterCooler](#heatercooler) | [HumidifierDehumidifier](#humidifierdehumidifier) | [HumiditySensor](#humiditysensor) | [IrrigationSystem](#irrigationsystem) | [LeakSensor](#leaksensor) | [LightSensor](#lightsensor) | [Lightbulb](#lightbulb) | [LockMechanism](#lockmechanism) | [Microphone](#microphone) | [MotionSensor](#motionsensor) | [OccupancySensor](#occupancysensor) | [Outlet](#outlet) | [PlaybackDeviceService](#playbackdeviceservice) | [SecuritySystem](#securitysystem) | [Slat](#slat) | [SmokeSensor](#smokesensor) | [Speaker](#speaker) | [StatelessProgrammableSwitch](#statelessprogrammableswitch) | [Switch](#switch) | [TemperatureSensor](#temperaturesensor) | [Thermostat](#thermostat) | [Valve](#valve) | [Window](#window) | [WindowCovering](#windowcovering)
 
 ***
 
@@ -41,7 +41,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* AirQuality: **sensorValue** (SensorDevice)
+* AirQuality: **sensorValue** (SensorDevice) | **convertedValue** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * StatusActive: **onState** (all)
 * StatusFault: **TBD**
 * CarbonMonoxideLevel: **TBD**
@@ -60,7 +60,7 @@ __Default Indigo Values__:
 ***
 ### BatteryService
 
-**Device**: Battery Service (3rd Party Only)
+**Device**: Battery Service (3rd Party and Siri Only)
 
 **Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
 
@@ -79,9 +79,9 @@ __Default Indigo Values__:
 ***
 ### CameraRTPStreamManagement
 
-**Device**: Camera RTP Stream Management (Experimental)
+**Device**: Camera RTP Stream
 
-**Notes**: This service is completely experimental as it relies on video encoding that has not yet been figured out, consider this unusable until further notice and only appears in the plugin for development testing
+**Notes**: Only supported for SecuritySpy and Blue Iris Indigo devices currently
 
 **Required**: [SelectedRTPStreamConfiguration](#selectedrtpstreamconfiguration) | [SetupEndpoints](#setupendpoints) | [SupportedAudioStreamConfiguration](#supportedaudiostreamconfiguration) | [StreamingStatus](#streamingstatus) | [SupportedVideoStreamConfiguration](#supportedvideostreamconfiguration) | [SupportedRTPConfiguration](#supportedrtpconfiguration)
 
@@ -109,7 +109,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CarbonDioxideDetected: **onState** (all)
+* CarbonDioxideDetected: **onState** (all) | **convertedValue** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * Name: **TBD**
@@ -130,7 +130,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CarbonMonoxideDetected: **onState** (all)
+* CarbonMonoxideDetected: **onState** (all) | **convertedValue** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * CarbonMonoxideLevel: **sensorValue** (SensorDevice) | **brightness** (DimmerDevice)
@@ -210,7 +210,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **Calculated** (SenseMeFanToggle) | **fanIsOn** (ThermostatDevice)
+* On: **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **binaryOutput1** (MultiIODevice) | **onState** (all) | **Calculated** (SenseMeFanToggle) | **convertedBoolean** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * RotationDirection: **TBD**
 * Name: **TBD**
 * RotationSpeed: **speedLevel** (SpeedControlDevice) | **Calculated** (SenseMeFanSpeed) | **brightness** (DimmerDevice)
@@ -227,7 +227,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* Active: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **Calculated** (SenseMeFanToggle) | **fanIsOn** (ThermostatDevice)
+* Active: **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **binaryOutput1** (MultiIODevice) | **onState** (all) | **Calculated** (SenseMeFanToggle) | **convertedBoolean** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * LockPhysicalControls: **TBD**
 * Name: **TBD**
 * RotationDirection: **TBD**
@@ -240,7 +240,7 @@ __Default Indigo Values__:
 ***
 ### Faucet
 
-**Device**: Faucet (3rd Party Only)
+**Device**: Faucet (3rd Party and Siri Only)
 
 **Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
 
@@ -250,7 +250,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* Active: **onState** (all)
+* Active: **onState** (all) | **convertedValue** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * StatusFault: **TBD**
 * Name: **TBD**
 
@@ -258,7 +258,7 @@ __Default Indigo Values__:
 ***
 ### FilterMaintenance
 
-**Device**: Filter Maintenance (3rd Party Only)
+**Device**: Filter Maintenance (3rd Party and Siri Only)
 
 **Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
 
@@ -351,7 +351,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CurrentRelativeHumidity: **Humidity** (Device.com.karlwachs.piBeacon.i2cBMExx) | **sensorValue** (all) | **relativeHumidity** (Device.com.fogbert.indigoplugin.wunderground.wunderground) | **humidityInput1** (ThermostatDevice)
+* CurrentRelativeHumidity: **humidityInput1** (ThermostatDevice) | **sensorValue** (all) | **relativeHumidity** (all) | **humidity** (all) | **Humidity** (all) | **convertedValue** (Device.com.eps.indigoplugin.device-extensions.epsdecon) | **d01_humidity** (Device.com.fogbert.indigoplugin.fantasticwWeather.Daily)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -391,7 +391,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* LeakDetected: **onState** (all)
+* LeakDetected: **onState** (all) | **convertedBoolean** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -410,7 +410,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CurrentAmbientLightLevel: **sensorValue** (all)
+* CurrentAmbientLightLevel: **sensorValue** (all) | **convertedValue** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -429,10 +429,10 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* On: **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **status.connected** (Device.com.perceptiveautomation.indigoplugin.airfoilpro.speaker) | **binaryOutput1** (MultiIODevice) | **onState** (all) | **Calculated** (SenseMeLightToggle)
-* Hue: **hsbkHue** (DimmerDevice.com.autologplugin.indigoplugin.lifxcontroller.lifxDevice) | **Calculated** (HSL) | **hue** (DimmerDevice.com.nathansheldon.indigoplugin.HueLights.hueBulb)
-* Saturation: **hsbkSaturation** (DimmerDevice.com.autologplugin.indigoplugin.lifxcontroller.lifxDevice) | **Calculated** (HSL) | **saturation** (DimmerDevice.com.nathansheldon.indigoplugin.HueLights.hueBulb)
-* ColorTemperature: **hsbkKelvin** (DimmerDevice.com.autologplugin.indigoplugin.lifxcontroller.lifxDevice) | **Calculated** (HSL) | **colorTemp** (DimmerDevice.com.nathansheldon.indigoplugin.HueLights.hueBulb)
+* On: **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **status.connected** (Device.com.perceptiveautomation.indigoplugin.airfoilpro.speaker) | **binaryOutput1** (MultiIODevice) | **onState** (all) | **Calculated** (SenseMeLightToggle) | **convertedBoolean** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
+* Hue: **Calculated** (HSV)
+* Saturation: **Calculated** (HSV)
+* ColorTemperature: **Calculated** (HSV)
 * Name: **TBD**
 * Brightness: **speedLevel** (SpeedControlDevice) | **Calculated** (SenseMeLightLevel) | **volume** (Device.com.perceptiveautomation.indigoplugin.airfoilpro.speaker) | **brightness** (DimmerDevice)
 
@@ -456,7 +456,7 @@ __Default Indigo Values__:
 ***
 ### Microphone
 
-**Device**: Microphone (3rd Party Only)
+**Device**: Microphone (3rd Party and Siri Only)
 
 **Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
 
@@ -482,7 +482,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* MotionDetected: **motion** (Device.org.cynic.securityspy.camera) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone)
+* MotionDetected: **motion** (Device.org.cynic.securityspy.camera) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **convertedBoolean** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -501,7 +501,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* OccupancyDetected: **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **Calculated** (piBeaconStatus) | **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone)
+* OccupancyDetected: **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **Calculated** (piBeaconStatus) | **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **convertedValue** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -522,6 +522,23 @@ __Default Indigo Values__:
 
 * On: **binaryOutput1** (MultiIODevice) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice)
 * OutletInUse: **Calculated** (inuse)
+
+
+***
+### PlaybackDeviceService
+
+**Device**: Playback Device Service (3rd Party Only)
+
+**Required**: [PlaybackState](#playbackstate)
+
+**Optional**: [MediaItemAlbumName](#mediaitemalbumname) | [MediaItemArtist](#mediaitemartist) | [MediaItemName](#mediaitemname)
+
+__Default Indigo Values__:
+
+* PlaybackState: **Calculated** (itunesPlaybackState)
+* MediaItemAlbumName: **album** (Device.com.perceptiveautomation.indigoplugin.itunes.mediaserver)
+* MediaItemArtist: **artist** (Device.com.perceptiveautomation.indigoplugin.itunes.mediaserver)
+* MediaItemName: **track** (Device.com.perceptiveautomation.indigoplugin.itunes.mediaserver)
 
 
 ***
@@ -546,7 +563,7 @@ __Default Indigo Values__:
 ***
 ### Slat
 
-**Device**: Slat (3rd Party Only)
+**Device**: Slat (3rd Party and Siri Only)
 
 **Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
 
@@ -575,7 +592,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* SmokeDetected: **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all)
+* SmokeDetected: **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **onState** (all) | **convertedBoolean** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -586,7 +603,7 @@ __Default Indigo Values__:
 ***
 ### Speaker
 
-**Device**: Speaker (3rd Party Only)
+**Device**: Speaker (3rd Party, Mute control in Home, Full Siri)
 
 **Notes**: This service is unsupported by the native Apple Home application but is supported, in varying degrees, in 3rd party HomeKit apps.  Apps tested with this service that work are the [non-Apple version of Home](https://itunes.apple.com/us/app/home-smart-home-automation/id995994352?mt=8) and [Elgato Eve](https://itunes.apple.com/us/app/elgato-eve/id917695792?mt=8).
 
@@ -602,6 +619,20 @@ __Default Indigo Values__:
 
 
 ***
+### StatelessProgrammableSwitch
+
+**Device**: Stateless Programmable Switch
+
+**Required**: [ProgrammableSwitchEvent](#programmableswitchevent)
+
+**Optional**: None
+
+__Default Indigo Values__:
+
+* ProgrammableSwitchEvent: **TBD**
+
+
+***
 ### Switch
 
 **Device**: Switch
@@ -612,7 +643,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* On: **recording** (Device.org.cynic.securityspy.camera) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone)
+* On: **recording** (Device.org.cynic.securityspy.camera) | **onState** (all) | **activeZone** (SprinklerDevice) | **fanIsOn** (ThermostatDevice) | **binaryOutput1** (MultiIODevice) | **state.open** (Device.com.frightideas.indigoplugin.dscAlarm.alarmZone) | **convertedBoolean** (Device.com.eps.indigoplugin.device-extensions.epsdecon)
 
 
 ***
@@ -626,7 +657,7 @@ __Default Indigo Values__:
 
 __Default Indigo Values__:
 
-* CurrentTemperature: **Temperature** (Device.com.karlwachs.piBeacon.i2cTMP102) | **temp** (Device.com.fogbert.indigoplugin.wunderground.wunderground) | **temperatureInput1** (ThermostatDevice) | **sensorValue** (SensorDevice) | **Temperature** (Device.com.karlwachs.piBeacon.i2cMS5803) | **Temperature** (Device.com.karlwachs.piBeacon.i2cBMExx) | **temperature_F** (Device.com.perceptiveautomation.indigoplugin.weathersnoop.ws3station)
+* CurrentTemperature: **sensorValue** (SensorDevice) | **temp** (all) | **Temperature** (all) | **convertedValue** (Device.com.eps.indigoplugin.device-extensions.epsdecon) | **temperatureInput1** (ThermostatDevice) | **temperature** (all) | **d01_temperatureHigh** (Device.com.fogbert.indigoplugin.fantasticwWeather.Daily) | **temperature_F** (Device.com.perceptiveautomation.indigoplugin.weathersnoop.ws3station)
 * StatusActive: **TBD**
 * StatusFault: **TBD**
 * StatusTampered: **TBD**
@@ -728,7 +759,7 @@ __Default Indigo Values__:
 
 ## Characteristics
 
-**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [CarbonDioxideDetected](#carbondioxidedetected) | [CarbonDioxideLevel](#carbondioxidelevel) | [CarbonDioxidePeakLevel](#carbondioxidepeaklevel) | [CarbonMonoxideDetected](#carbonmonoxidedetected) | [CarbonMonoxideLevel](#carbonmonoxidelevel) | [CarbonMonoxidePeakLevel](#carbonmonoxidepeaklevel) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAirPurifierState](#currentairpurifierstate) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeaterCoolerState](#currentheatercoolerstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentHumidifierDehumidifierState](#currenthumidifierdehumidifierstate) | [CurrentPosition](#currentposition) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentSlatState](#currentslatstate) | [CurrentTemperature](#currenttemperature) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [FilterChangeIndication](#filterchangeindication) | [FilterLifeLevel](#filterlifelevel) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [HoldPosition](#holdposition) | [Hue](#hue) | [InUse](#inuse) | [IsConfigured](#isconfigured) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [NitrogenDioxideDensity](#nitrogendioxidedensity) | [ObstructionDetected](#obstructiondetected) | [OccupancyDetected](#occupancydetected) | [On](#on) | [OutletInUse](#outletinuse) | [OzoneDensity](#ozonedensity) | [PM10Density](#pm10density) | [PM2_5Density](#pm2_5density) | [PositionState](#positionstate) | [ProgramMode](#programmode) | [ProgrammableSwitchEvent](#programmableswitchevent) | [RelativeHumidityDehumidifierThreshold](#relativehumiditydehumidifierthreshold) | [RelativeHumidityHumidifierThreshold](#relativehumidityhumidifierthreshold) | [RemainingDuration](#remainingduration) | [ResetFilterIndication](#resetfilterindication) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SecuritySystemAlarmType](#securitysystemalarmtype) | [SecuritySystemCurrentState](#securitysystemcurrentstate) | [SecuritySystemTargetState](#securitysystemtargetstate) | [SelectedRTPStreamConfiguration](#selectedrtpstreamconfiguration) | [ServiceLabelIndex](#servicelabelindex) | [SetDuration](#setduration) | [SetupEndpoints](#setupendpoints) | [SlatType](#slattype) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [StreamingStatus](#streamingstatus) | [SulphurDioxideDensity](#sulphurdioxidedensity) | [SupportedAudioStreamConfiguration](#supportedaudiostreamconfiguration) | [SupportedRTPConfiguration](#supportedrtpconfiguration) | [SupportedVideoStreamConfiguration](#supportedvideostreamconfiguration) | [SwingMode](#swingmode) | [TargetAirPurifierState](#targetairpurifierstate) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeaterCoolerState](#targetheatercoolerstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [TargetHumidifierDehumidifierState](#targethumidifierdehumidifierstate) | [TargetPosition](#targetposition) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TargetTiltAngle](#targettiltangle) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [VOCDensity](#vocdensity) | [ValveType](#valvetype) | [Volume](#volume) | [WaterLevel](#waterlevel)
+**Index**: [Active](#active) | [BatteryLevel](#batterylevel) | [Brightness](#brightness) | [CarbonDioxideDetected](#carbondioxidedetected) | [CarbonDioxideLevel](#carbondioxidelevel) | [CarbonDioxidePeakLevel](#carbondioxidepeaklevel) | [CarbonMonoxideDetected](#carbonmonoxidedetected) | [CarbonMonoxideLevel](#carbonmonoxidelevel) | [CarbonMonoxidePeakLevel](#carbonmonoxidepeaklevel) | [ChargingState](#chargingstate) | [ColorTemperature](#colortemperature) | [ContactSensorState](#contactsensorstate) | [CoolingThresholdTemperature](#coolingthresholdtemperature) | [CurrentAirPurifierState](#currentairpurifierstate) | [CurrentAmbientLightLevel](#currentambientlightlevel) | [CurrentDoorState](#currentdoorstate) | [CurrentFanState](#currentfanstate) | [CurrentHeaterCoolerState](#currentheatercoolerstate) | [CurrentHeatingCoolingState](#currentheatingcoolingstate) | [CurrentHorizontalTiltAngle](#currenthorizontaltiltangle) | [CurrentHumidifierDehumidifierState](#currenthumidifierdehumidifierstate) | [CurrentPosition](#currentposition) | [CurrentRelativeHumidity](#currentrelativehumidity) | [CurrentSlatState](#currentslatstate) | [CurrentTemperature](#currenttemperature) | [CurrentVerticalTiltAngle](#currentverticaltiltangle) | [FilterChangeIndication](#filterchangeindication) | [FilterLifeLevel](#filterlifelevel) | [HeatingThresholdTemperature](#heatingthresholdtemperature) | [HoldPosition](#holdposition) | [Hue](#hue) | [InUse](#inuse) | [IsConfigured](#isconfigured) | [LeakDetected](#leakdetected) | [LockCurrentState](#lockcurrentstate) | [LockPhysicalControls](#lockphysicalcontrols) | [LockTargetState](#locktargetstate) | [MediaItemAlbumName](#mediaitemalbumname) | [MediaItemArtist](#mediaitemartist) | [MediaItemName](#mediaitemname) | [MotionDetected](#motiondetected) | [Mute](#mute) | [Name](#name) | [NitrogenDioxideDensity](#nitrogendioxidedensity) | [ObstructionDetected](#obstructiondetected) | [OccupancyDetected](#occupancydetected) | [On](#on) | [OutletInUse](#outletinuse) | [OzoneDensity](#ozonedensity) | [PM10Density](#pm10density) | [PM2_5Density](#pm2_5density) | [PlaybackState](#playbackstate) | [PositionState](#positionstate) | [ProgramMode](#programmode) | [ProgrammableSwitchEvent](#programmableswitchevent) | [RelativeHumidityDehumidifierThreshold](#relativehumiditydehumidifierthreshold) | [RelativeHumidityHumidifierThreshold](#relativehumidityhumidifierthreshold) | [RemainingDuration](#remainingduration) | [ResetFilterIndication](#resetfilterindication) | [RotationDirection](#rotationdirection) | [RotationSpeed](#rotationspeed) | [Saturation](#saturation) | [SecuritySystemAlarmType](#securitysystemalarmtype) | [SecuritySystemCurrentState](#securitysystemcurrentstate) | [SecuritySystemTargetState](#securitysystemtargetstate) | [SelectedRTPStreamConfiguration](#selectedrtpstreamconfiguration) | [ServiceLabelIndex](#servicelabelindex) | [SetDuration](#setduration) | [SetupEndpoints](#setupendpoints) | [SlatType](#slattype) | [SmokeDetected](#smokedetected) | [StatusActive](#statusactive) | [StatusFault](#statusfault) | [StatusLowBattery](#statuslowbattery) | [StatusTampered](#statustampered) | [StreamingStatus](#streamingstatus) | [SulphurDioxideDensity](#sulphurdioxidedensity) | [SupportedAudioStreamConfiguration](#supportedaudiostreamconfiguration) | [SupportedRTPConfiguration](#supportedrtpconfiguration) | [SupportedVideoStreamConfiguration](#supportedvideostreamconfiguration) | [SwingMode](#swingmode) | [TargetAirPurifierState](#targetairpurifierstate) | [TargetDoorState](#targetdoorstate) | [TargetFanState](#targetfanstate) | [TargetHeaterCoolerState](#targetheatercoolerstate) | [TargetHeatingCoolingState](#targetheatingcoolingstate) | [TargetHorizontalTiltAngle](#targethorizontaltiltangle) | [TargetHumidifierDehumidifierState](#targethumidifierdehumidifierstate) | [TargetPosition](#targetposition) | [TargetRelativeHumidity](#targetrelativehumidity) | [TargetTemperature](#targettemperature) | [TargetTiltAngle](#targettiltangle) | [TargetVerticalTiltAngle](#targetverticaltiltangle) | [TemperatureDisplayUnits](#temperaturedisplayunits) | [VOCDensity](#vocdensity) | [ValveType](#valvetype) | [Volume](#volume) | [WaterLevel](#waterlevel)
 
 ***
 
@@ -860,7 +891,7 @@ __Default Indigo Values__:
 ### CoolingThresholdTemperature
 
 	value = 0.0
-	maxValue = 35
+	maxValue = 38
 	minValue = 10
 	readonly = False
 	notify = True
@@ -987,8 +1018,8 @@ __Default Indigo Values__:
 ### CurrentTemperature
 
 	value = 0.0
-	maxValue = 1000
-	minValue = -1000
+	maxValue = 500
+	minValue = -100
 	readonly = True
 	notify = True
 
@@ -1028,7 +1059,7 @@ __Default Indigo Values__:
 ### HeatingThresholdTemperature
 
 	value = 0.0
-	maxValue = 25
+	maxValue = 38
 	minValue = 0
 	readonly = False
 	notify = True
@@ -1116,6 +1147,30 @@ __Default Indigo Values__:
 	minValue = 0
 	validValues = [0, 1] ([unsecured, secured])
 	readonly = False
+	notify = True
+
+
+***
+### MediaItemAlbumName
+
+	value = 
+	readonly = True
+	notify = True
+
+
+***
+### MediaItemArtist
+
+	value = 
+	readonly = True
+	notify = True
+
+
+***
+### MediaItemName
+
+	value = 
+	readonly = True
 	notify = True
 
 
@@ -1222,6 +1277,17 @@ __Default Indigo Values__:
 
 
 ***
+### PlaybackState
+
+	value = 2
+	maxValue = 2
+	minValue = 0
+	validValues = [0, 1, 2] ([playing, paused, stopped])
+	readonly = False
+	notify = True
+
+
+***
 ### PositionState
 
 	value = 2
@@ -1246,7 +1312,7 @@ __Default Indigo Values__:
 ***
 ### ProgrammableSwitchEvent
 
-	value = 0
+	value = 2
 	maxValue = 2
 	minValue = 0
 	validValues = [0, 1, 2] ([single press, double press, long press])
