@@ -2,21 +2,6 @@
 
 # Frequently Asked Questions
 
-### How long will this be in active development before a stable release?
-
-The current plan is to have a full release of this by May, but plans can change when we are talking about free software development!  If we follow the present roadmap then the current plan is:
-
-* **COMPLETED**: February 9, 2018: 1st closed BETA, limited devices
-* **COMPLETED**: February 10-25, 2018: Additional bug fix closed BETA releases
-* **COMPLETED**: February 25, 2018: Open BETA pre-release, additional devices and bug fixes and enhancements
-* **COMPLETED**: Final closed BETA, additional devices, device editing ability (tentative)
-* **COMPLETED**: Public BETA, additional devices
-* **IN PROGRESS**: Public BETA, bug fixes, user requested enhancements
-* April 20, 2018: Release Candidate
-* April 27, 2018: Version 1.0.0
-
-***
-
 ### Can I run this at the same time as Homebridge Buddy and/or Homebridge-Indigo?
 
 Yes.  This program has been designed to run alongside either or both of these previous forays into HomeKit so that you can easily and gently migrate your current HomeKit integration to HomeKit Bridge and away from the previous generations.  To that end, you can use Wrappers and Aliases from HBB as devices for HomeKit bridge.
